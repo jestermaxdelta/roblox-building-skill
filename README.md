@@ -232,10 +232,14 @@ If you leave something out, Claude picks a sensible default and tells you.
 
 **Checked, not just collected.** After the research, every guide was reviewed again against the Roblox docs at the source: wrong facts were corrected, code sketches were read line by line, duplicates were merged and weak text was cut.
 
-Honest limits: prices, limits and policies on Roblox change, so the skill tells Claude to re-check those against the live docs. Tips from the community are marked as tips, not facts. Code examples were reviewed by reading but never run, so treat them as starting points to test. Reddit could not be read directly, so anything from there came through search results. Business and legal notes are facts with dates, not legal advice.
+Honest limits: prices, limits and policies on Roblox change, so the skill tells Claude to re-check those against the live docs. Tips from the community are marked as tips, not facts. Most code examples were reviewed by reading only, so treat them as starting points to test. Reddit could not be read directly, so anything from there came through search results. Business and legal notes are facts with dates, not legal advice.
 
 Full details in [CREDITS.md](CREDITS.md).
 
 ---
 
 <p align="center"><sub>Not affiliated with or endorsed by Roblox Corporation, the Blender Foundation or Figma.</sub></p>
+
+## Check this checkout
+
+Run `python scripts/check_guides.py` with Python 3.12 to check local Markdown links, linked images and file paths in SKILL.md files and the main reference index. Add `--luau /path/to/luau` to exercise the amount validator, tagged effects and spring example directly from the guide. CI uses Luau 0.750. The remaining examples still need testing in their target environment.
