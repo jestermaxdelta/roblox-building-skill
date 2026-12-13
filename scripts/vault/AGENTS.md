@@ -70,4 +70,4 @@ This folder is a playbook for designing, building, monetizing and growing Roblox
 
 ## 6. Keeping it current
 
-The vault is generated from the `roblox-game-dev-claude-skill` repository (`scripts/vault/`). To rebuild after the repo changes, run `python scripts/vault/build_vault.py <repo folder> <vault folder>` from a clone of the repo. It deletes and rewrites only the `Roblox Game Dev Playbook` folder, so do not hand-edit generated notes; keep your own notes outside it.
+The vault is generated from the `roblox-building-skill` repository (`scripts/vault/`). To rebuild after the repo changes, run `python scripts/vault/build_vault.py <repo folder> <vault folder>` from a clone of the repo. It deletes and rewrites only the `Roblox Game Dev Playbook` folder, so do not hand-edit generated notes; keep your own notes outside it.

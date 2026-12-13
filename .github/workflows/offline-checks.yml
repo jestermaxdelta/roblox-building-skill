@@ -19,3 +19,7 @@ jobs:
           echo "4590dfc8af7dfcec163ab8a0947a5f90dbdca7bb5e12e2cb169dbe8f6e878cab  $RUNNER_TEMP/luau.zip" | sha256sum -c -
           unzip "$RUNNER_TEMP/luau.zip" luau -d "$RUNNER_TEMP"
           python scripts/check_guides.py --luau "$RUNNER_TEMP/luau"
+      - name: Verify installation commands and fast routes
+        run: |
+          python scripts/check_routes.py
+          python -m unittest scripts.test_routes
