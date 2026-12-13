@@ -43,3 +43,7 @@ The 22 images in `assets/reference/` are original diagrams drawn for this skill 
 ## Trademarks
 
 Roblox and Roblox Studio are trademarks of Roblox Corporation. Blender is a trademark of the Blender Foundation. Figma is a trademark of Figma, Inc. This project is not affiliated with or endorsed by any of them.
+
+## Reusing material
+
+Each source retains its own terms and attribution requirements. Those terms apply to the material identified above. This credits page grants no additional licence for original code, text or diagrams. Ask the rights holder before republishing material whose terms are unclear.

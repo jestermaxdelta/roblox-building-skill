@@ -1,0 +1,21 @@
+name: Offline checks
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check guide references and exercise standalone examples
+        run: |
+          curl -fsSL https://github.com/luau-lang/luau/releases/download/0.750/luau-ubuntu.zip -o "$RUNNER_TEMP/luau.zip"
+          echo "4590dfc8af7dfcec163ab8a0947a5f90dbdca7bb5e12e2cb169dbe8f6e878cab  $RUNNER_TEMP/luau.zip" | sha256sum -c -
+          unzip "$RUNNER_TEMP/luau.zip" luau -d "$RUNNER_TEMP"
+          python scripts/check_guides.py --luau "$RUNNER_TEMP/luau"
