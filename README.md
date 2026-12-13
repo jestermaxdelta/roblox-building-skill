@@ -32,7 +32,7 @@ Install this one, then talk to Claude about your Roblox game like you normally w
 Type these two lines in Claude Code:
 
 ```text
-/plugin marketplace add jestermaxdelta/roblox-game-dev-claude-skill
+/plugin marketplace add jestermaxdelta/roblox-building-skill
 ```
 
 ```text
@@ -44,7 +44,7 @@ Then run `/reload-plugins` (or restart Claude Code). Done.
 On newer versions of Claude Code (2.1.275 and up) one line does both:
 
 ```text
-/plugin install roblox-dev --marketplace jestermaxdelta/roblox-game-dev-claude-skill
+/plugin install roblox-dev --marketplace jestermaxdelta/roblox-building-skill
 ```
 
 **Why the plugin is better:** it installs 14 small skills instead of one big one. When you say "my game is laggy", Claude loads only the performance skill and the guides for that topic, so answers come faster and less context is wasted.
@@ -54,7 +54,7 @@ On newer versions of Claude Code (2.1.275 and up) one line does both:
 ### Other way: as a single skill
 
 ```bash
-git clone https://github.com/jestermaxdelta/roblox-game-dev-claude-skill.git ~/.claude/skills/roblox-game-design
+git clone https://github.com/jestermaxdelta/roblox-building-skill.git ~/.claude/skills/roblox-game-design
 ```
 
 Restart Claude Code. This gives you the same knowledge as one large skill. To update it:
@@ -243,3 +243,7 @@ Full details in [CREDITS.md](CREDITS.md).
 ## Check this checkout
 
 Run `python scripts/check_guides.py` with Python 3.12 to check local Markdown links, linked images and file paths in SKILL.md files and the main reference index. Add `--luau /path/to/luau` to exercise the amount validator, tagged effects and spring example directly from the guide. CI uses Luau 0.750. The remaining examples still need testing in their target environment.
+
+Run `python scripts/check_routes.py` to check installation examples and the section references marked with § in the **Read exactly** column of each focused skill. The checker resolves aliases and templates, expands genre routes across the genre guides and reports the affected skill, line and destination when a section moves. Dynamic cookbook choices depend on the requested system and are skipped.
+
+After a repository rename, update the repository and homepage in `.claude-plugin/plugin.json`. Run `python scripts/check_routes.py --write-install` to regenerate the four commands from the plugin and marketplace manifests. Inspect the README diff before committing.
