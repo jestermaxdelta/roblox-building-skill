@@ -252,7 +252,7 @@ Pass criteria, measured on the drawn result after all scaling `[lihfolk]`: text 
 
 - Viewports for every pass `[lihfolk]`: 1920×1080, 1366×768, 1024×600, 932×430, 844×390 (notched, both landscape orientations), 667×375, plus TV at 1080p with `Large` display size and a gamepad. Automated overlap and tap checks must call the game's real placement code; a check with its own copy of the numbers drifts and goes green while players see overlaps.
 - What survives on small phones `[lihfolk]`: not shrinking (fails the text floor) and not zoom-and-pan, but a second arrangement of the same instances: pages instead of side-by-side panes, horizontal strips for tabs and filters, bigger cards in fewer columns, and store-set-restore of every touched property so switching back restores the desktop layout exactly.
-- Test matrix `[VS]`: Device Emulator, or the Device Simulator beta with Flagship, Mid-range and Entry-level phone presets, then the real 3 GB Android phone. The emulator does not show real thumbs.
+- Test matrix `[VS]`: the Device Simulator (Flagship, Mid-range and Entry-level phone presets), then the real 3 GB Android phone. The simulator does not show real thumbs.
 - **Device sweep** `[jocoding]`: `scripts/ui/ui_device_check.luau` (MIT, JoCoding-Inc) switches Studio's Device Simulator through the six presets above, reads the live `AbsolutePosition` and `AbsoluteSize` of every visible element, and returns per device: safe frame, HUD coverage and centre-box share, buttons inside the jump, resting-stick, hotbar, chat or player-list zones, buttons under 44 px on touch, text under the floors above, elements outside the safe frame, full-screen backdrops that stop short, and overlaps between ScreenGuis. Run it through the Studio MCP `execute_luau` in Play with the Client datamodel (`StudioDeviceSimulatorService` is plugin-only, works in Edit and Play Client and errors on the Play server `[official]`); in Edit it sees `StarterGui` only. It adds three probe ScreenGuis and changes the simulated device, then removes the probes and restores the device. Run it idle with panels closed, then once with each panel, card and tutorial state open; fix every `error` line. Attributes it reads: `SweepIgnore` (Studio-only debug UI), `KitTransient` (toasts and short effects; `KitMinScale` for one that shrinks on purpose), `KitRole = "target"` (a clicker's centre tap target) and `PassThrough` (a pattern from a JoCoding skill not bundled here: leave it unset).
 
 ## Gamepad and console
@@ -384,7 +384,7 @@ Extend it with the game's own rules: buttons under 44 px at the phone frame, col
 
 ## Review gate
 
-- [ ] Tested in the Device Emulator and on real devices: small phone portrait and landscape, tablet, desktop, 1080p TV with a gamepad.
+- [ ] Tested in the Device Simulator and on real devices: small phone portrait and landscape, tablet, desktop, 1080p TV with a gamepad.
 - [ ] Interactive UI uses `CoreUISafeInsets`; nothing interactive in the stick's touch area or within 8 px of jump; custom buttons placed from the live jump button; no hard-coded top-bar height or jump size.
 - [ ] Every action has keyboard, gamepad and touch bindings; gamepad reaches every element; designed focus ring visible on every surface; first focus and focus memory set; B closes every window; console chat disabled.
 - [ ] Hints follow `PreferredInput`; `PreferredTextSize` (tested at `Largest`), `PreferredTransparency` and `ReducedMotionEnabled` honoured; no body text relies on `TextScaled`.

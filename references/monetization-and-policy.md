@@ -227,16 +227,16 @@ Friction and loss rows are inline only. "Positive triggers only" governs popups;
 
 The gate, ready to copy: `kit/server/OfferGate.luau`.
 
-- `OfferGate.start({ data, send, rules })`: defaults 600 s of lifetime play and a first win, 480 s between offers, 3 a session, 2 dismissals then 24 hours of silence. State is saved, so a rejoin does not reset it.
+- `OfferGate.start({ data, send, eligible, rules })`: `eligible` returns false for a player who already owns what is inside. Defaults 600 s of lifetime play and a first win, 480 s between offers, 3 a session, 2 dismissals then 24 hours of silence. State is saved, so a rejoin does not reset it.
 - `OfferGate.win(player)` at a real win; `OfferGate.request(player, offerId)` right after it: the gate decides and calls `send`. `OfferGate.dismissed(player, offerId)` from the X button's remote.
-- `OfferGate.setBusy(player, "combat", true)` during combat, roll animations, cutscenes and while any panel is open.
+- `OfferGate.setBusy(player, "combat", true)` during combat, roll animations, cutscenes and while any panel is open. A win inside the shop is not lost: the offer follows when the panel closes.
 - The card itself is `Kit.offer` in `kit/client/ui/Kit.luau`.
 
 The Bundles feature package sample prompts a StarterBundle on `PlayerAdded`. Do not copy that; call `Bundles.promptIfValidAsync(player, "StarterBundle")` from the offer gate after the first win.
 
 Boosts, ready to copy: `kit/server/Boosts.luau`.
 
-Personal boosts are remaining play seconds in the profile, counted down only while the player is online: `Boosts.add(player, data, "DoubleCoins", 600)` inside the receipt grant, `Boosts.multiplier(player, "DoubleCoins", 2)` where coins are paid, and `Boosts.canAdd` before the prompt so nobody pays past the 6-hour cap. Clients count down from the attribute `Boost_<id>` (server end time). A server-wide boost is one server-side end time in real time.
+Personal boosts are remaining play seconds in the profile, counted down only while the player is online: `Boosts.add(player, data, "DoubleCoins", 600)` inside the receipt grant, `Boosts.multiplier(player, "DoubleCoins", 2)` where coins are paid, and `Boosts.canAdd` before the prompt so nobody stacks past the 6-hour cap; check it for a pack that contains the boost too. Clients count down from the attribute `Boost_<id>` (server end time). A server-wide boost is one server-side end time in real time.
 
 ## Price elasticity and experiments
 

@@ -15,10 +15,13 @@ The most useful contribution is a correction. Roblox changes every week, and a d
 5. Run the checks (Python 3.12, no packages needed):
 
 ```bash
+python scripts/check_routes.py --write-routes  # after editing a guide: refreshes line numbers in the skills
 python scripts/check_guides.py
 python scripts/check_routes.py
 python -m unittest scripts.test_routes
 ```
+
+If you changed `kit/`, also run `python scripts/check_kit.py --luau <path to the Luau CLI>`. The text the focused skills share is in `scripts/skill-shared.md`.
 
 The three house rules in `SKILL.md` belong to the owner and are not open for edits.
 

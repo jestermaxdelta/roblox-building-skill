@@ -152,7 +152,7 @@ DataService.start({
 })
 ```
 
-**Moving a live game to DataService.** The old store is never written, so its data stays as a backup. Tell the owner two things: restart all servers right after publishing (an old server still saves to the old store), and progress made after the switch is not in the old store if they roll back. In Studio, saves are mocked and the import is skipped. If the old game let clients set their own coins, set `MaxLegitCoins` to what the best honest player could have earned (best income per hour × most hours played), not to a round big number, log each save it caps, and tell the owner the rule.
+**Moving a live game to DataService.** The old store is never written, so its data stays as a backup. Tell the owner two things: restart all servers right after publishing (an old server still saves to the old store), and progress made after the switch is not in the old store if they roll back. In Studio, saves are mocked and the import is skipped, so test a rejoin and an old save in a private published copy. If the old game let clients set their own coins, set `MaxLegitCoins` to what the best honest player could have earned (best income per hour × most hours played), not to a round big number, log each save it caps, and tell the owner the rule.
 
 **Where a value lives.** `DataService.get(player)` for one read, `DataService.update` for every check-and-change, attributes for what the client shows. Remotes for anything the player asks for. Never hold `data` across a yield.
 

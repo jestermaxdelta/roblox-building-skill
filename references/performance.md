@@ -31,7 +31,7 @@ Measure milliseconds per frame, not FPS; consistency beats the average.
 | 72 FPS | 13.9 ms | Standalone VR (Quest 2) |
 | 120 / 240 FPS | 8.33 / 4.17 ms | High-refresh desktops |
 
-Device reality `[official][VS]`: Android is about 65% of a typical game's players; of those about 60% have 2–4 GB RAM, 35% have 4–8 GB and 5% more; more than half of all players score 10k–20k on Passmark. Test on an Infinix Smart 9, Moto G05, Oppo A18 or Fire HD 10 (2023) for the low end and a Galaxy S22 Ultra for the high end. Run a 10–15 minute thermal session; the Device Emulator gets screen size right but not memory or performance.
+Device reality `[official][VS]`: Android is about 65% of a typical game's players; of those about 60% have 2–4 GB RAM, 35% have 4–8 GB and 5% more; more than half of all players score 10k–20k on Passmark. Test on an Infinix Smart 9, Moto G05, Oppo A18 or Fire HD 10 (2023) for the low end and a Galaxy S22 Ultra for the high end. Run a 10–15 minute thermal session; the Device Simulator gets screen size right but not memory or performance.
 
 | Budget | Value | Source |
 |---|---|---|
