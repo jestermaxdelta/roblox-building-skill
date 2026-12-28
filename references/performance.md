@@ -18,17 +18,7 @@ Terms: *frame time* is the milliseconds one frame takes (16.67 ms at 60 FPS). A 
 
 Related: lighting-and-atmosphere.md (cost of lights, shadows and post effects, low-detail order); vfx-and-juice.md (particle budgets and quality scaling); debugging-and-testing.md (leak hunting, Network Simulator); ui-input-crossplatform.md (UI performance).
 
-## Fast routes
-
-For a common task, read only these sections, in this order; the last one is the gate to pass. §N is the section numbered N in that file; quoted names are exact headings (trailing `[tags]` omitted).
-
-| Task | Read |
-|---|---|
-| Low FPS | "Measured investigation by problem class", "Profiling workflow", "Frame budgets and device targets", "Rendering", "Luau performance idioms", "Physics and collision", "Review gate" (about 197 lines) |
-| Phone crashes, memory | "Mobile crashes and memory", "Measured investigation by problem class", "Frame budgets and device targets", "Streaming"; `debugging-and-testing.md` "Memory-leak hunting"; `art-pipeline-blender.md` "Texturing strategy"; this file "Review gate" (about 210 lines) |
-| Server lag, high ping | "Measured investigation by problem class", "Frame budgets and device targets", "Physics and collision", "Parallel Luau", "VFX, animation and audio budgets"; `networking-and-security.md` "Designing the network surface"; this file "Profiling workflow", "Review gate" (about 188 lines) |
-| Slow join | "Loading and join", "Streaming", "Measured investigation by problem class", "Profiling workflow", "Review gate" (about 119 lines) |
-| Performance audit (live) | "Level-up audit: how to check an existing game", "Profiling workflow", "Measured investigation by problem class", "Frame budgets and device targets", "Rendering", "Review gate" (about 251 lines) |
+Which sections to read for a task, with line numbers: `skills/performance/SKILL.md`.
 
 ## Frame budgets and device targets
 

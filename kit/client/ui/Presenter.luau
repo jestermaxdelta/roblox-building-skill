@@ -23,11 +23,15 @@ local function animate(w: Window)
 		Motion.play(w.scale, "exit", { Scale = 0.9 })
 		local fade = Motion.play(w.face, "exit", { GroupTransparency = 1 })
 		local function hide()
-			if not w.wantOpen then w.gui.Enabled = false end -- still wanted closed?
+			if not w.wantOpen then
+				w.gui.Enabled = false
+			end -- still wanted closed?
 		end
 		if fade then
 			fade.Completed:Once(function(state)
-				if state == Enum.PlaybackState.Completed then hide() end
+				if state == Enum.PlaybackState.Completed then
+					hide()
+				end
 			end)
 		else
 			hide()
@@ -38,7 +42,9 @@ local function updateBack()
 	-- Bound only while a window is open, so gamepad B stays free for gameplay (a dash, a dodge) otherwise.
 	if current then
 		ContextActionService:BindActionAtPriority("UiBack", function(_, state)
-			if state == Enum.UserInputState.End then Presenter.set(nil) end -- close on release: press and release are both sunk
+			if state == Enum.UserInputState.End then
+				Presenter.set(nil)
+			end -- close on release: press and release are both sunk
 			return Enum.ContextActionResult.Sink
 		end, false, Enum.ContextActionPriority.High.Value, Enum.KeyCode.ButtonB)
 	else

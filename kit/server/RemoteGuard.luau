@@ -17,7 +17,9 @@ function Check.key(value: unknown, allowed: { [string]: any }): boolean -- a key
 	return type(value) == "string" and allowed[value] ~= nil
 end
 function Check.instance(value: unknown, className: string, ancestor: Instance): boolean
-	return typeof(value) == "Instance" and (value :: Instance):IsA(className) and (value :: Instance):IsDescendantOf(ancestor)
+	return typeof(value) == "Instance"
+		and (value :: Instance):IsA(className)
+		and (value :: Instance):IsDescendantOf(ancestor)
 end
 -- Distance from the player's own character on the server.
 function Check.near(player: Player, position: Vector3, studs: number): boolean

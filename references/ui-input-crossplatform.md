@@ -4,7 +4,7 @@ Build responsive Roblox screens and controls for touch, keyboard, mouse and game
 
 Open it when building or auditing any screen or control scheme. Siblings: `ui-design-figma.md` (hierarchy, design system, construction, critique, Figma hand-off), `ui-screen-recipes.md` (sizes, HUD layouts by genre, screen recipes), `ui-motion-and-feedback.md` (motion tokens, button feedback, reward sequences). Pictures: `visual-library/ui-hud.md` #18–#20 (reserved zones, jump-relative buttons, device-frame captures) and bundled sheets 01 and 19 (`visual-library/reference-sheets.md`). Re-verified against `Roblox/creator-docs`, staff announcements and the `PlayerModule` source on 2026-11-11. Tags: `[official]` Roblox docs, staff announcements and Roblox's own scripts, `[community]` DevForum, GitHub and third-party practice, `[lihfolk]` adapted from LihFolk Vault V2 (CC BY 4.0, rewritten), `[jocoding]` JoCoding-Inc `roblox-ui-layout` skill (MIT; measurements restated with credit, its device sweep shipped as `scripts/ui/ui_device_check.luau`), `[rei]` Rei Ultra UI community package, supplied by the owner 2026-11-27, no licence; ideas restated, not copied, `[VS]` version-sensitive (several UI and input systems are new), `[house]` house estimates.
 
-**Fast routes** (the full table with sheets and library rows: `ui-design-figma.md` §Fast routes). From this file: new HUD → §Containers, insets and sizing and §Mobile layout and thumb zones; phone layout fix → the same two plus §Text, numbers and localisation, the Level-up table, the UI audit scan and the device sweep (§Mobile layout); redesign one screen or motion pass → §UI architecture from the `DisplayOrder` band plan to the note under the presenter; critique → the pass criteria at the end of §Mobile layout and the Level-up table.
+Which sections to read for a task, with line numbers: `skills/ui/SKILL.md`.
 
 ## Start here by level
 
@@ -111,75 +111,10 @@ Authoring strategies:
 - Use `GuiButton.Activated` (mouse, touch and gamepad), not `MouseButton1Click`; set `Interactable = false` for disabled and pending buttons; every `UserInputService` gameplay handler returns early on `gameProcessedEvent`. `[lihfolk]`
 - New ScreenGuis use `ZIndexBehavior.Sibling` (hierarchy is draw order). In a legacy `Global` gui a new label can sit under its own background; do not flip a large gui's mode in place. `[lihfolk]`
 
-Presenter (the `Motion` module it requires, with token values and the reduced-motion rule, is in `ui-motion-and-feedback.md` §8; approach adapted from LihFolk's ScreenGui notes `[lihfolk]`, rewritten):
+Presenter, ready to copy: `kit/client/ui/Presenter.luau` (approach adapted from LihFolk's ScreenGui notes `[lihfolk]`).
 
-```lua
---!strict
--- Unexecuted sketch. Client/UI/Presenter.luau: one window open; state-driven, so rapid toggling ends in the last requested state.
-local ContextActionService = game:GetService("ContextActionService")
-local GuiService = game:GetService("GuiService")
-local UserInputService = game:GetService("UserInputService")
-local Motion = require(script.Parent.Motion)
-type Window = { gui: ScreenGui, face: CanvasGroup, scale: UIScale, firstFocus: GuiObject?, wantOpen: boolean }
-local windows: { [string]: Window } = {}
-local current: Window? = nil
-local Presenter = {}
-local function animate(w: Window)
-	if w.wantOpen then
-		w.gui.Enabled = true -- input and gamepad focus work from the first visible frame
-		if w.firstFocus and UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then
-			GuiService.SelectedObject = w.firstFocus
-		end
-		local remaining = math.clamp((1 - w.scale.Scale) / 0.1, 0, 1) -- proportional retarget
-		Motion.play(w.scale, "enter", { Scale = 1 }, remaining)
-		Motion.play(w.face, "enter", { GroupTransparency = 0 }, remaining)
-	else
-		Motion.play(w.scale, "exit", { Scale = 0.9 })
-		local fade = Motion.play(w.face, "exit", { GroupTransparency = 1 })
-		local function hide()
-			if not w.wantOpen then w.gui.Enabled = false end -- still wanted closed?
-		end
-		if fade then
-			fade.Completed:Once(function(state)
-				if state == Enum.PlaybackState.Completed then hide() end
-			end)
-		else
-			hide()
-		end
-	end
-end
-local function updateBack()
-	-- Bound only while a window is open, so gamepad B stays free for gameplay (a dash, a dodge) otherwise.
-	if current then
-		ContextActionService:BindActionAtPriority("UiBack", function(_, state)
-			if state == Enum.UserInputState.End then Presenter.set(nil) end -- close on release: press and release are both sunk
-			return Enum.ContextActionResult.Sink
-		end, false, Enum.ContextActionPriority.High.Value, Enum.KeyCode.ButtonB)
-	else
-		ContextActionService:UnbindAction("UiBack")
-		GuiService.SelectedObject = nil -- hand the stick back to the character
-	end
-end
-function Presenter.register(name: string, w: Window)
-	windows[name] = w
-	w.gui.Enabled, w.scale.Scale, w.face.GroupTransparency = false, 0.9, 1
-end
--- Presenter.set("Shop") opens it and closes whatever was open; Presenter.set(nil) closes.
-function Presenter.set(name: string?)
-	local nextWindow = if name then windows[name] else nil
-	if current and current ~= nextWindow then
-		current.wantOpen = false
-		animate(current)
-	end
-	current = nextWindow
-	if nextWindow then
-		nextWindow.wantOpen = true
-		animate(nextWindow)
-	end
-	updateBack()
-end
-return Presenter
-```
+- `Presenter.register(name, { gui, face, scale, firstFocus, wantOpen })` once per window (`Kit.window` does it for you); `Presenter.set("Shop")` opens it and closes whatever was open, `Presenter.set(nil)` closes; `Presenter.isOpen`, `Presenter.onChanged(listener)`.
+- State-driven, so rapid toggling ends in the last requested state; a reopened window plays only the part of the entrance that is left. Gamepad B is bound only while a window is open and closes on release.
 
 `face` is the window's fade group: a transparent `CanvasGroup` of static size, 20 px larger than the window on every side, so the close overhang, the outer stroke and the shadow stay inside it and fade with it (one per open window is affordable; see UI performance). `scale` is the pop `UIScale` on the `Window` frame inside it, so the group's own size never changes during the pop; the device `UIScale` sits on a plain frame above the group. Tree and numbers: `ui-design-figma.md` §6 Window. Extend with the modal blocker, restore-focus-to-opener and a drill-down stack as needed.
 

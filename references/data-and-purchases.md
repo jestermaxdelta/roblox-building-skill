@@ -16,16 +16,7 @@ Contents: Start here by level · Choosing a storage service · DataStore limits 
 
 Terms: a *profile* is one player's saved table. A *session lock* (or lease) marks which server currently owns a profile so two servers cannot write it. A *schema* is the shape of the saved table; a *migration* upgrades an old shape. *Idempotent* means running it twice has the same effect as once. Related: gameplay-systems-cookbook.md (§1 Wallet, §2 Inventory, §3 Shop and §17 Trading are built on the DataService and ReceiptService here); monetization-and-policy.md (product set, boost rules, refunds and clawback policy); economy-and-progression.md (what the saved numbers mean); networking-and-security.md (RemoteGuard); debugging-and-testing.md (migration and receipt tests).
 
-## Fast routes
-
-For a common task, read only these sections, in this order; the last one is the gate to pass. §N is the section numbered N in that file; quoted names are exact headings (trailing `[tags]` omitted).
-
-| Task | Read |
-|---|---|
-| Purchase code | "Developer products: idempotent ProcessReceipt", "Game passes", "Subscriptions, gifts, boosts, prices", "ProfileStore essentials", "DataService with schema migration"; `monetization-and-policy.md` "Gift passes", "Refunds, clawbacks and purchase support"; this file "Review gate (data and purchases)" (about 252 lines) |
-| Lost data, rollback | "Runbook: data incident and rollback", "Practices that prevent data loss", "ProfileStore essentials", "DataStore limits", "Level-up audit: how to check an existing game"; `community-moderation-safety.md` §15; this file "Review gate (data and purchases)" (about 155 lines) |
-| Duped items | "Runbook: dupe incident", "Duplication: four classes and the commit pattern", "Level-up audit: how to check an existing game"; `community-moderation-safety.md` §9, §15; this file "Review gate (data and purchases)" (about 223 lines) |
-| Paid, got nothing | "Developer products: idempotent ProcessReceipt", "Game passes", "Subscriptions, gifts, boosts, prices", "ProfileStore essentials", "Level-up audit: how to check an existing game"; `monetization-and-policy.md` "Refunds, clawbacks and purchase support"; this file "Review gate (data and purchases)" (about 192 lines) |
+Which sections to read for a task, with line numbers: `skills/security-data/SKILL.md` and `skills/monetization/SKILL.md`.
 
 ## Choosing a storage service
 
@@ -192,116 +183,44 @@ Read the official player-data sample (session locking, ordered retries, 180 s au
 
 ## DataService with schema migration
 
+Copy `kit/server/DataService.luau` (tested against a mock server) and the pinned ProfileStore; the `curl` command and full wiring are in `kit/README.md`. Do not write your own.
+
 ```lua
---!strict
--- ServerScriptService/Server/Services/DataService.luau (unexecuted sketch)
-local Players = game:GetService("Players")
-local RunService = game:GetService("RunService")
-local ProfileStore = require(game:GetService("ServerScriptService").ServerPackages.ProfileStore)
-
-local SCHEMA_VERSION = 3
-export type PlayerData = { SchemaVersion: number, Cash: number, Inventory: { [string]: number }, Boosts: { [string]: number }, Entitlements: { [string]: boolean }, PurchaseIds: { string } }
-local TEMPLATE: PlayerData = { SchemaVersion = SCHEMA_VERSION, Cash = 0, Inventory = {}, Boosts = {}, Entitlements = {}, PurchaseIds = {} }
-
--- MIGRATIONS[n] upgrades version n to n + 1. Never edit a shipped step.
-local MIGRATIONS: { [number]: (data: { [string]: any }) -> () } = {
-	[1] = function(data) data.Cash = (data.Cash or 0) + (data.Coins or 0); data.Coins = nil end,
-	[2] = function(data)
-		local counts: { [string]: number } = {}
-		for _, itemId in data.Inventory or {} do counts[itemId] = (counts[itemId] or 0) + 1 end
-		data.Inventory = counts
-	end,
-}
-
-local store = ProfileStore.New("PlayerData", TEMPLATE)
-if RunService:IsStudio() then store = store.Mock :: any end -- Studio never touches live data
-type Profile = typeof(store:StartSessionAsync(""))
-local profiles: { [Player]: Profile } = {}
-local function deepCopy(value: any): any
-	if type(value) ~= "table" then return value end
-	local copy = {}
-	for key, child in value do copy[key] = deepCopy(child) end
-	return copy
-end
--- Returns a migrated COPY, or nil and a reason. The live table stays untouched until every step has succeeded:
--- whatever sits in profile.Data is saved when the session ends, half-migrated or not.
-local function migrate(data: { [string]: any }): ({ [string]: any }?, string?)
-	local version = if type(data.SchemaVersion) == "number" then data.SchemaVersion else 1
-	if version > SCHEMA_VERSION then return nil, "newer" end -- a newer build wrote it; do not touch
-	local copy = deepCopy(data)
-	for v = version, SCHEMA_VERSION - 1 do
-		local step = MIGRATIONS[v]
-		if step ~= nil then
-			local ok, err = pcall(step, copy)
-			if not ok then return nil, `step {v}: {err}` end
-		end
-	end
-	copy.SchemaVersion = SCHEMA_VERSION
-	return copy, nil
-end
-
-local DataService = {}
-function DataService:Init()
-	Players.PlayerRemoving:Connect(function(player)
-		local profile = profiles[player]
-		if profile ~= nil then profiles[player] = nil; profile:EndSession() end
-	end)
-end
-function DataService:PlayerAdded(player: Player)
-	local profile = store:StartSessionAsync(`Player_{player.UserId}`, { Cancel = function() return player.Parent ~= Players end })
-	if profile == nil then
-		player:Kick("We couldn't load your data. Please rejoin in a moment.")
-		return
-	end
-	local migrated, reason = migrate(profile.Data :: any) -- migrate BEFORE Reconcile
-	if migrated == nil then
-		warn(`[Data] migration refused for {player.UserId}: {reason}`) -- count by reason (migration runbook, step 7)
-		profile:EndSession() -- saves the untouched original
-		player:Kick(if reason == "newer" then "This server is out of date. Please rejoin to get the latest version."
-			else "We couldn't upgrade your data safely, so nothing was changed. Please try again later.")
-		return
-	end
-	profile.Data = migrated :: any
-	profile:AddUserId(player.UserId)
-	profile:Reconcile()
-	profile.OnSessionEnd:Connect(function()
-		profiles[player] = nil
-		player:Kick("Your data was loaded on another server. Please rejoin.")
-	end)
-	if player.Parent ~= Players then profile:EndSession(); return end
-	profiles[player] = profile
-	player:SetAttribute("DataLoaded", true) -- clients wait for this before showing currency UI
-end
-function DataService:GetProfile(player: Player): Profile?
-	local profile = profiles[player]
-	return if profile ~= nil and profile:IsActive() then profile else nil
-end
-function DataService:WaitForProfileAsync(player: Player, timeoutSeconds: number): Profile?
-	local deadline = os.clock() + timeoutSeconds
-	while player.Parent == Players and self:GetProfile(player) == nil and os.clock() < deadline do task.wait(0.1) end
-	return self:GetProfile(player) -- a kicked player leaves Players, which ends the wait
-end
-function DataService:Update(player: Player, mutator: (data: PlayerData) -> ()): boolean -- mutator must not yield
-	local profile = self:GetProfile(player)
-	if profile == nil then return false end
-	mutator(profile.Data :: any)
+-- fragment: the parts a game fills in
+DataService.start({
+	profileStore = require(Kit.ProfileStore),
+	storeName = "PlayerProfiles", -- never rename once live
+	template = { Cash = 0, Inventory = {} }, -- plain data, string keys
+	version = 2,
+	migrations = { -- [n] upgrades n to n + 1; never edit a shipped step
+		[1] = function(data)
+			data.Cash = (data.Cash or 0) + (data.Coins or 0)
+			data.Coins = nil
+		end,
+	},
+	legacy = { storeName = "PlayerData", key = function(userId) return userId end, convert = copyOldFields }, -- only if live saves exist
+})
+DataService.get(player) -- one read; nil until loaded
+DataService.update(player, function(data) -- check and change together, no yield; false means refused
+	if data.Cash < 50 then return false end
+	data.Cash -= 50
 	return true
-end
-return DataService
+end)
+DataService.onLoaded(callback) -- also runs for players already loaded; clients wait for the `DataLoaded` attribute
 ```
 
-A failed load kicks; it never falls through to default data, because defaults would be saved over the real profile. A migration step that throws leaves the saved profile exactly as it was: the steps run on a copy that replaces `profile.Data` only when all of them succeed. Schema rules: additive changes need only a template change plus `Reconcile`; renames and type changes need a migration and ship with a restart of outdated servers; migrations are pure and never edited after shipping; test them against copies of real data.
+What the module holds to, and any replacement must too: a failed load kicks; it never falls through to default data, because defaults would be saved over the real profile. A migration step that throws leaves the saved profile exactly as it was: the steps run on a copy that replaces `profile.Data` only when all of them succeed. Schema rules: additive changes need only a template change plus `Reconcile`; renames and type changes need a migration and ship with a restart of outdated servers; migrations are pure and never edited after shipping; test them against copies of real data.
 
 ## Runbook: shipping a schema migration
 
 1. **Write the step** so it is pure (no yields, no service calls: the load path holds the session lock), total (handles every shape old code could have written, including missing tables), and leaves an audit record in the profile when it removes, merges or converts anything `[lihfolk]`.
 2. **Never shrink paid value.** Rescale only soft currency; keep paid and earned balances in separate fields from day one. Cancel and refund in-flight escrow (trades, listings) in old units before rescaling `[lihfolk]`.
-3. **Fixtures.** Keep a folder of anonymised real profiles from every schema era, plus the messiest long-lived account you have. In CI or the command bar run `migrate` over all of them and assert no error, invariants hold, and `migrate(migrate(x))` equals `migrate(x)`. Record profile size before and after (test method in debugging-and-testing.md).
-4. **Plan for version skew.** Old and new servers overlap after every publish. The guard in `migrate` (refuse data newer than this build) stops old code overwriting new fields. For risky changes use expand, then contract: release N reads both shapes and writes both; release N+1, after every server has restarted, drops the old field. Store a `MinReader` number beside `SchemaVersion` if you need to know the oldest build that may safely rewrite a profile `[lihfolk]`.
+3. **Fixtures.** Keep a folder of anonymised real profiles from every schema era, plus the messiest long-lived account you have. In CI or the command bar run `migrate` over all of them and assert no error, invariants hold, and running the steps twice equals running them once. Record profile size before and after (test method in debugging-and-testing.md).
+4. **Plan for version skew.** Old and new servers overlap after every publish. The guard in DataService (refuse data newer than this build) stops old code overwriting new fields. For risky changes use expand, then contract: release N reads both shapes and writes both; release N+1, after every server has restarted, drops the old field. Store a `MinReader` number beside `SchemaVersion` if you need to know the oldest build that may safely rewrite a profile `[lihfolk]`.
 5. **Snapshot** all data stores through Open Cloud just before publishing (one per day) `[official]`.
 6. **Publish.** Multi-place games publish the receiving place first, then the sender, then flip the Configs flag `[lihfolk]`. Creator Hub > Restart Servers with "Restart only servers with outdated versions" and a bleed-off delay of 1–60 minutes; handle `game.ServerRestartScheduled` to warn players, stop starting long activities and save early. Final saves belong there, not squeezed into the 30 s of `BindToClose` `[official]`.
 7. **Watch for one hour:** load failures by reason (read failed, refused newer, step error, lock timeout), count of profiles per step, Data Stores dashboard statuses. A step error above zero means hotfix forward; roll back code only if every profile written so far is still readable by the old build.
-8. **Follow-ups the lazy migration misses** `[lihfolk]`: leaderboards in old units (start a new board name and backfill on join), cross-player records that embed old item ids, support tools that read raw profiles (they must call the same `migrate`).
+8. **Follow-ups the lazy migration misses** `[lihfolk]`: leaderboards in old units (start a new board name and backfill on join), cross-player records that embed old item ids, support tools that read raw profiles (they must run the same migrations).
 
 ## Runbook: data incident and rollback
 
@@ -341,78 +260,11 @@ Facts `[official]` `[VS]`: set `MarketplaceService.ProcessReceipt` exactly once 
 
 Flow `[official: player data and purchasing guide]`, implemented with the `PurchaseId` cache from the ProfileStore docs (the short sample on the developer-products docs page acknowledges without confirming a save: do not copy it): wait for session-locked data on this server; grant in memory and record the `PurchaseId` in one synchronous step, unless the id is already recorded; return `PurchaseGranted` only once the id is in **saved** data. If the player leaves first, the final session save carries the grant and the id, and the receipt is acknowledged here when that save lands in time, otherwise at the next join without a second grant. The id list is capped at 100: safe, because an unresolved receipt is re-delivered with every later purchase and join, so it cannot wait behind 100 newer ones.
 
-```lua
---!strict
--- ServerScriptService/Server/Services/ReceiptService.luau (the ONLY assigner of ProcessReceipt; unexecuted sketch)
-local MarketplaceService = game:GetService("MarketplaceService")
-local Players = game:GetService("Players")
-local DataService -- resolved in Init
-local PURCHASE_ID_LIMIT, LOAD_TIMEOUT, SAVE_CONFIRM_TIMEOUT = 100, 30, 25
-
-type Grant = (player: Player, data: any, receipt: { [string]: any }) -> () -- synchronous; cannot fail half-way
-local GRANTS: { [number]: Grant } = {
-	[1111111] = function(_p, data) data.Cash += 1000 end,
-	[2222222] = function(_p, data) -- 2x Cash 10 min: remaining PLAY seconds; extend (cap 6 h), never stack
-		data.Boosts.DoubleCash = math.min((data.Boosts.DoubleCash or 0) + 600, 6 * 60 * 60)
-	end,
-	[3333333] = function(_p, data) -- Starter Pack
-		data.Cash += 500
-		data.Inventory.StarterSword = (data.Inventory.StarterSword or 0) + 1
-		data.Entitlements.StarterPack = true
-	end,
-}
-local function isSaved(profile: any, purchaseId: string): boolean
-	local saved = profile.LastSavedData
-	local ids = if saved then saved.PurchaseIds else nil
-	return ids ~= nil and table.find(ids, purchaseId) ~= nil
-end
-local function confirmSavedAsync(profile: any, purchaseId: string): boolean
-	local deadline = os.clock() + SAVE_CONFIRM_TIMEOUT
-	while not isSaved(profile, purchaseId) and os.clock() < deadline do
-		local finished = false
-		local connection = profile.OnAfterSave:Connect(function() finished = true end)
-		if profile:IsActive() then profile:Save() end -- an ended session is already writing its final save: just wait for it
-		local waitUntil = math.min(deadline, os.clock() + 10)
-		while not finished and os.clock() < waitUntil do task.wait(0.2) end
-		connection:Disconnect()
-	end
-	return isSaved(profile, purchaseId)
-end
-local function processReceipt(receipt: { [string]: any }): Enum.ProductPurchaseDecision
-	local purchaseId = receipt.PurchaseId :: string
-	local productId = receipt.ProductId :: number
-	local player = Players:GetPlayerByUserId(receipt.PlayerId :: number)
-	if player == nil then return Enum.ProductPurchaseDecision.NotProcessedYet end
-	local grant = GRANTS[productId]
-	if grant == nil then warn(`[Receipt] No grant for product {productId}`); return Enum.ProductPurchaseDecision.NotProcessedYet end
-	local profile = DataService:WaitForProfileAsync(player, LOAD_TIMEOUT)
-	if profile == nil then return Enum.ProductPurchaseDecision.NotProcessedYet end
-	local data = profile.Data -- active profile, and no yields from here until the id is recorded
-	if table.find(data.PurchaseIds, purchaseId) == nil then
-		local ok, err = pcall(grant, player, data, receipt)
-		if not ok then warn(`[Receipt] Grant failed {purchaseId} ({productId}): {err}`); return Enum.ProductPurchaseDecision.NotProcessedYet end
-		table.insert(data.PurchaseIds, purchaseId)
-		while #data.PurchaseIds > PURCHASE_ID_LIMIT do table.remove(data.PurchaseIds, 1) end
-	end
-	return if confirmSavedAsync(profile, purchaseId) then Enum.ProductPurchaseDecision.PurchaseGranted else Enum.ProductPurchaseDecision.NotProcessedYet
-end
-
-local ReceiptService = {}
-function ReceiptService:Init()
-	DataService = require(script.Parent.DataService)
-	MarketplaceService.ProcessReceipt = function(receipt)
-		local ok, result = pcall(processReceipt, receipt)
-		if ok then return result end
-		warn(`[Receipt] Unhandled error: {result}`)
-		return Enum.ProductPurchaseDecision.NotProcessedYet
-	end
-end
-return ReceiptService
-```
+Copy `kit/server/ReceiptService.luau`: it is this flow, with the undo of a grant that fails half way, tested for replays, failed saves and players who leave. Wiring: `ReceiptService.start({ data = DataService, products = { [id] = function(player, data, receipt) ... end } })`. A grant changes `data` only and never yields; an id of 0 is ignored.
 
 A grant that throws after changing something is granted again on the retry: validate first, then mutate with plain assignments, and send anything that yields (gifts) through its own branch (below).
 
-`[official]` `[VS]` `MarketplaceService:BindReceiptHandler(receiptType, handler, filter?)` is the newer per-type API (`Enum.ReceiptType.DeveloperProduct`, `RobuxTransferSender`, `RobuxTransferReceiver`; the handler returns `Enum.ReceiptDecision.Processed` or `NotProcessedYet`; `filter` is an array of product ids; a second handler for the same type and id throws; unmatched product receipts fall through to `ProcessReceipt`). Same idempotency rules. Keep the pattern above as the baseline.
+`[official]` `[VS]` `MarketplaceService:BindReceiptHandler(receiptType, handler, filter?)` is the newer per-type API (`Enum.ReceiptType.DeveloperProduct`, `RobuxTransferSender`, `RobuxTransferReceiver`; the handler returns `Enum.ReceiptDecision.Processed` or `NotProcessedYet`; `filter` is an array of product ids; a second handler for the same type and id throws; unmatched product receipts fall through to `ProcessReceipt`). Same idempotency rules. Keep `ReceiptService` as the baseline.
 
 ## Game passes
 
@@ -421,13 +273,13 @@ Pass free trials launched on 2 Dec 2026 `[official]` `[VS]`. A player gets one s
 - Check on the server with `UserOwnsGamePassAsync(userId, passId)` each time access matters (join, every `CharacterAdded`, the moment the perk is used). Roblox caches the call, so repeats are cheap; `task.spawn` the join checks. Wrap it in `pcall` and deny access on an error until the next check. Do not keep a session-long `owned = true`, and never save "owns pass" in the profile.
 - Apply pass benefits at runtime and never write them into save data (items, maxed upgrades, currency): a saved benefit survives the end of a trial or a refund. Anything players keep, use up or trade is a developer product. When retrofitting a game that already saved pass benefits, stop saving new ones and remove only what the ledger shows the pass granted, never items others earned or traded for.
 - `PromptGamePassPurchaseFinished` also fires with `true` when a trial starts. From it apply the same runtime perks as on join, nothing permanent. A one-time bonus for buying (currency, a badge item) waits for `MarketplaceService:GetPassOwnershipAsync(player, passId).Owned`; `.Active` means access now (owned or trialling) and `StartTime` / `EndTime` are present during a trial. That method is in the passes guide but not yet in the API reference as of 28 Dec 2026. Verify it in the intended Studio build. If unavailable or the call fails, withhold permanent bonuses and retry the check later.
-- Expose perks through attributes (`player:SetAttribute("VIP", true)`) that the server clears when a re-check fails, and also honour `data.Entitlements[pass]` from gifts (a gift is a saved entitlement bought as a product, so it does not expire). Gift flows test the recipient's `Owned`, so a player who is trialling can still receive the pass (the docs say trial behaviour for gifting and trading is "still being confirmed", 28 Dec 2026).
+- `kit/server/Passes.luau` implements the checks in this section (`Passes.has`, `Passes.prompt`, attribute `Pass_<name>`). Expose perks through attributes (`player:SetAttribute("VIP", true)`) that the server clears when a re-check fails, and also honour `data.Entitlements[pass]` from gifts (a gift is a saved entitlement bought as a product, so it does not expire). Gift flows test the recipient's `Owned`, so a player who is trialling can still receive the pass (the docs say trial behaviour for gifting and trading is "still being confirmed", 28 Dec 2026).
 
 ## Subscriptions, gifts, boosts, prices
 
 - Subscriptions: `GetUserSubscriptionStatusAsync(player, subscriptionId)` → `{ IsSubscribed, IsRenewing }`; listen to `Players.UserSubscriptionStatusChanged`; fail closed.
 - Gift passes are developer products granting `Entitlements[pass] = true` in the recipient's data. Store the intended recipient as a pending gift in the **buyer's** profile before prompting (receipts carry only the buyer's id and may replay on another server). In the grant, mutate the recipient's loaded profile, or send `store:MessageAsync(recipientKey, { type = "gift", item = "VIP", giftId = purchaseId })` and dedupe by `giftId` in the recipient's handler. Because `MessageAsync` yields, give gift products their own branch that sends first and returns `NotProcessedYet` if it fails, then records the `PurchaseId`. Gate with `GetUsersPriceLevelsAsync` (the docs disagree on its return shape; log and verify `[VS]`).
-- Timed boosts: a personal paid boost is saved as remaining play seconds (it pauses offline) and extends on repurchase; a server-wide boost runs in real time and shows its end. Ruling and module sketch: monetization-and-policy.md; cross-server mechanics: gameplay-systems-cookbook.md §24.
+- Timed boosts: a personal paid boost is saved as remaining play seconds (it pauses offline) and extends on repurchase; a server-wide boost runs in real time and shows its end. Module: `kit/server/Boosts.luau`; ruling: monetization-and-policy.md; cross-server mechanics: gameplay-systems-cookbook.md §24.
 - Prices: `GetProductInfoAsync(id, Enum.InfoType.Product or GamePass).PriceInRobux`; regional pricing means players see different prices. `RankProductsAsync` once at join.
 - **Before 15 Jan 2027** `[official]` `[VS]` (15 Dec notice). A client checking another player's bundle can hit HTTP 403 when their inventory is private. Move `PlayerOwnsBundleAsync` for other players to a server Script in `pcall`. Treat failure as unknown and retry before granting. The client can still check its own player.
 - **Before 21 Jan 2027** `[official]` `[VS]` (11 Dec notice). For `GetProductInfoAsync` with Asset (also the default) or GamePass, keep the ID you passed in. The returned `ProductId` becomes **0**. Zero is truthy in Luau, so an `or` fallback will silently select zero. Test a pass lookup returning zero and a developer product receipt together. Developer products, paid access places and `receiptInfo.ProductId` are unaffected.
@@ -456,7 +308,7 @@ Pass free trials launched on 2 Dec 2026 `[official]` `[VS]`. A player gets one s
 4. **Rollback drill** in a test universe: follow the incident runbook above on one key. Take an Open Cloud snapshot before every update that changes save logic.
 5. **Fix order:** failed load that saves defaults; missing session lock in a game with trading; non-idempotent receipts; `SetAsync` on shared keys and reads during gameplay; leaderboard write rate; versioned migrations; RTBF templates.
 6. **Dupe review:** classify each reported dupe with the four-class table; check that every profile writer respects the lock and that value-moving handlers have a synchronous core. For a live dupe follow "Runbook: dupe incident".
-7. **Moving a live game to ProfileStore or Lyra** is never a big bang: on first load read the old key, write the new one, mark the profile as migrated, leave the old key untouched for at least 30 days, and rehearse on copies of real data. For DataStore2 use Roblox's beta migration tool `[official]`.
+7. **Moving a live game to ProfileStore or Lyra** is never a big bang (DataService does this with its `legacy` option): on first load read the old key, write the new one, mark the profile as migrated, leave the old key untouched for at least 30 days, and rehearse on copies of real data. For DataStore2 use Roblox's beta migration tool `[official]`.
 
 Sketch E, data and purchase call sites (unexecuted sketch; read-only; command bar or Studio MCP `execute_luau`, Edit):
 
@@ -489,7 +341,7 @@ print(totals) -- more than one store name per player, or zero BindToClose with n
 | Full wipes reported after an outage | Failed load fell back to default data, then autosave wrote it | Kick on failed load; never save an unloaded profile; restore from versions |
 | Last minutes lost on leave or shutdown | No final save, or it failed; autosave too rare | Library session end and shutdown handling; autosave every 3–5 min (the official sample uses 180 s) |
 | Duplicated items after trades | Two independent saves; no session lock; one side rolled back on purpose | Both profiles locked on one server and the two-profile commit protocol (or a transaction library); escrow across servers; log trade ids; then the dupe incident runbook |
-| Robux spent and nothing granted, or granted twice | Grant in `PromptProductPurchaseFinished`; `PurchaseGranted` before the save; second `ProcessReceipt` assignment; no `PurchaseId` dedupe in saved data | The ReceiptService pattern above |
+| Robux spent and nothing granted, or granted twice | Grant in `PromptProductPurchaseFinished`; `PurchaseGranted` before the save; second `ProcessReceipt` assignment; no `PurchaseId` dedupe in saved data | `kit/server/ReceiptService.luau` |
 | Throttle errors at peak | Reads or writes during gameplay; leaderboard written on every change; every server polling one key | Buffer in memory; throttle ordered writes; jitter; shard hot read keys |
 | Storage near the limit | One data store per player (DataStore2, "Berezaa method"); dead test data; uncapped arrays | Official migration packages; delete test stores; cap lists |
 | Saves fail only for veterans | Profile near 4 MB, or over 4 MB per minute of writes on one key | Prune; split into a few deterministic keys; or an auto-sharding library |

@@ -12,15 +12,7 @@ Open it when building a system, or when auditing a live one against its "Common 
 | Intermediate | All-or-nothing grants, stable ids and GUIDs, absolute end times instead of countdown remotes, one odds function for roll and display, exploit table per system, a Configs kill switch per risky feature | Journalled trades, custom queues, rewind |
 | Expert | Two-profile commit protocol for trades (17, specified in data-and-purchases.md), MemoryStore queues with a leased matcher (11), rewind-capped hit validation (12), spawn director and flow fields (13), budget maths for ordered stores (9), dupe detection jobs | — |
 
-## Fast routes
-
-For a common task, read only these sections, in this order; the last one is the gate to pass. §N is the section numbered N in that file; quoted names are exact headings (trailing `[tags]` omitted).
-
-| Task | Read |
-|---|---|
-| Build a cookbook system (§1–24) | §0, the system's own section (§1–§24), "Build order by genre"; `data-and-purchases.md` "ProfileStore essentials", "DataService with schema migration"; `networking-and-security.md` "Remote guard and rate limiter (server-only module)"; this file "Review gate" (about 285–314 lines; skip the `data-and-purchases.md` and `networking-and-security.md` sections if the project already has DataService and RemoteGuard) |
-| Combat, abilities, projectiles | §12, §14, §0; `networking-and-security.md` "Movement and combat checks", "Validation layers (cheapest first; reject silently)"; `physics-and-vehicles.md` §9, §6; this file "Review gate" (about 163 lines) |
-| Trading | §17; `data-and-purchases.md` "Duplication: four classes and the commit pattern"; `economy-and-progression.md` "Trading, gifting and duplication risk"; this file §0, §2; `data-and-purchases.md` "ProfileStore essentials", "Runbook: dupe incident", "Review gate (data and purchases)" (about 223 lines) |
+Which sections to read for a task, with line numbers: `skills/systems/SKILL.md`.
 
 ## Contents
 
@@ -28,8 +20,8 @@ For a common task, read only these sections, in this order; the last one is the 
 
 ## 0. Shared contract (every system below assumes this)
 
-- **Shape:** shared `Config` (display-safe content: ids, names, prices, odds) → server `Service` whose public functions are synchronous and return `(ok, code)` → thin remote handlers (`RemoteGuard.connect`: rate, arg count, type, then the service call) → replicated state → client `Controller` that renders server state and shows the returned code. Assert config at boot (every reward exists, odds sum, every product has a grant) `[lihfolk]`. Terms used below: an *intent* is a remote that says what the player wants, never the outcome; the *profile* is the session-locked saved table from `DataService`; a *mutator* is the synchronous function passed to `DataService:Update`; a *dupe* is an item or balance that exists twice; a *faucet* adds currency to the economy and a *sink* removes it.
-- **One of each:** one data writer (`DataService:Update`), one `ProcessReceipt`, one place that creates remotes, one server entry script.
+- **Shape:** shared `Config` (display-safe content: ids, names, prices, odds) → server `Service` whose public functions are synchronous and return `(ok, code)` → thin remote handlers (`RemoteGuard.connect`: rate, arg count, type, then the service call) → replicated state → client `Controller` that renders server state and shows the returned code. Assert config at boot (every reward exists, odds sum, every product has a grant) `[lihfolk]`. Terms used below: an *intent* is a remote that says what the player wants, never the outcome; the *profile* is the session-locked saved table from `DataService`; a *mutator* is the synchronous function passed to `DataService.update`; a *dupe* is an item or balance that exists twice; a *faucet* adds currency to the economy and a *sink* removes it.
+- **One of each:** one data writer (`DataService.update`), one `ProcessReceipt`, one place that creates remotes, one server entry script.
 - **Check and write in the same tick.** No `task.wait`, DataStore, HTTP, `MarketplaceService` or `IsInGroupAsync` call between a check and the mutation it guards. Web facts (group, policy, badges) are fetched at join and cached in memory or an attribute; pass ownership is re-checked when it matters, because a free trial (from 2 Dec 2026) or a refund ends it mid-session (data-and-purchases.md "Game passes"); a claim path that yields can interleave with itself `[lihfolk]`.
 - **All-or-nothing grants:** `Rewards.canGrant(player, bundle)` then `Rewards.grant`. A free reward into a full bag is refused and nothing is marked claimed; a paid receipt is always granted (overflow mailbox or forced add) because the player already paid `[lihfolk]`.
 - **Ids:** content uses stable string ids, never array positions; each unique item gets `HttpService:GenerateGUID(false)` at mint and keeps it for life; saved tables use string keys only.
@@ -76,33 +68,7 @@ For a common task, read only these sections, in this order; the last one is the 
 - **Performance:** follower cost is players × pets × per-pet work: 50 players × 3 pets is 150 models per client per frame. One loop, `workspace:BulkMoveTo`, ground raycasts at a lower rate, far pets at 10 Hz or hidden, one Blender mesh per pet with a far LOD. Never server-side `AlignPosition` pets (one assembly each, ownership churn, jitter) `[lihfolk]` `[community]`.
 - **Common bugs:** hand-typed odds labels that drift after a rebalance; pets visible only to their owner (removes the social reason to hatch); a connection per pet; code that waits forever for a streamed-out owner character; an unskippable hatch animation that blocks bulk hatching.
 
-```lua
---!strict
--- unexecuted sketch: one function feeds BOTH the odds panel and the roll
-export type Entry = { id: string, weight: number, rare: boolean }
-local LUCK_CAP = 8
-local function finalWeights(entries: { Entry }, luck: number, pity: number, pityAt: number): ({ number }, number)
-	local boost = math.clamp(luck, 1, LUCK_CAP)
-	local guaranteed = pityAt > 0 and pity + 1 >= pityAt
-	local weights, total = table.create(#entries), 0
-	for i, entry in entries do
-		local w = if entry.rare then entry.weight * boost elseif guaranteed then 0 else entry.weight
-		weights[i] = w; total += w
-	end
-	return weights, total -- display: weights[i] / total * 100, from this same call
-end
-local function roll(entries: { Entry }, weights: { number }, total: number, rng: Random): Entry
-	local r, last = rng:NextNumber() * total, entries[1]
-	for i, w in weights do
-		if w > 0 then
-			last = entries[i]
-			r -= w
-			if r < 0 then return last end
-		end
-	end
-	return last -- float edge: the last entry with a non-zero weight
-end
-```
+Copy `kit/shared/Odds.luau`: `Odds.check(entries)` at boot, `Odds.list(entries, { luck, pity })` for the panel and `Odds.roll(entries, sameModifiers, rng)` for the hatch, so the shown and the real chance cannot differ (luck cap 8, pity, rare flags). Show the list twice when a pass or boost changes it: the player's own odds and the boosted ones. `kit/server/Policy.luau` answers `canUsePaidRandom(player)` and stays closed until Roblox answers; `kit/client/PetFollower.luau` draws every player's equipped pets in one loop.
 
 ## 5. Upgrades and rebirth
 

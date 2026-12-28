@@ -37,7 +37,10 @@ end
 local function publish(player: Player, state: any)
 	local step = steps[indexOf(state.Step)]
 	if step then
-		Onboarding.setGoal(player, { text = step.text, progress = state.Progress, count = step.count, reward = step.reward })
+		Onboarding.setGoal(
+			player,
+			{ text = step.text, progress = state.Progress, count = step.count, reward = step.reward }
+		)
 	end
 end
 
@@ -75,6 +78,33 @@ function Onboarding.signal(player: Player, signal: string, amount: number?)
 	end)
 	publish(player, state)
 	if state.Done and finished then
+		task.spawn(finished, player, data)
+	end
+end
+
+-- From the Skip button's remote. Pays what the remaining steps would have paid and logs where the player gave up;
+-- the skipped funnel steps are not logged, or the chart would count them as completed.
+function Onboarding.skip(player: Player)
+	local data = playerData.get(player)
+	local state = if data then data.Onboarding else nil
+	if state == nil or state.Done then
+		return
+	end
+	local index = indexOf(state.Step)
+	state.Step, state.Progress, state.Done = "done", 0, true
+	for i = index, #steps do
+		local grant = steps[i].grant
+		if grant then
+			grant(player, data)
+		end
+	end
+	Onboarding.setGoal(player, nil)
+	task.spawn(function()
+		pcall(AnalyticsService.LogCustomEvent, AnalyticsService, player, "TutorialSkip", index, {
+			[Enum.AnalyticsCustomFieldKeys.CustomField01.Name] = steps[index].id,
+		})
+	end)
+	if finished then
 		task.spawn(finished, player, data)
 	end
 end

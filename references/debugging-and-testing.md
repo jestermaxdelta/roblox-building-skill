@@ -20,17 +20,7 @@ Start here by level · The method · Tools · Reading errors (decoder) · Sympto
 
 Related: `studio-workflow.md` (test modes, the testing ladder, Team Test, working through the Studio MCP); `engineering-architecture.md` (CI and the test stack); `performance.md` (profiling).
 
-## Fast routes
-
-For a common task, read only these sections, in this order; the last one is the gate to pass. §N is the section numbered N in that file; quoted names are exact headings (trailing `[tags]` omitted).
-
-| Task | Read |
-|---|---|
-| Error or broken script | "Reading errors: decoder", "Symptom → likely causes → confirm → fix", "The method: reproduce, isolate, hypothesise, verify", "Tools: what each one answers"; `luau-mastery.md` "Level-up: symptoms → cause → fix", "Deprecated → modern"; this file "Review gate" (about 166 lines) |
-| Works in Studio, not live | "Live-only bugs: the capture kit", "Symptom → likely causes → confirm → fix", "Races and load order"; `studio-workflow.md` §2; this file "Logging and telemetry conventions", "Review gate" (about 173 lines) |
-| Only sometimes; infinite yield | "Races and load order", "The method: reproduce, isolate, hypothesise, verify", "Symptom → likely causes → confirm → fix"; `luau-mastery.md` "Coroutines and the scheduler"; this file "Error handling and retries", "Review gate" (about 175 lines) |
-| Memory keeps growing | "Memory-leak hunting"; `luau-mastery.md` "Memory model and GC"; `performance.md` "Measured investigation by problem class", "Mobile crashes and memory"; this file "Review gate" (about 145 lines) |
-| Leave a test behind | "Test strategy", "Pre-release regression checklist"; `engineering-architecture.md` "Testing"; this file "Review gate" (about 116 lines) |
+Which sections to read for a task, with line numbers: `skills/debug/SKILL.md`.
 
 ## The method: reproduce, isolate, hypothesise, verify
 

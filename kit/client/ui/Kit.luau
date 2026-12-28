@@ -118,7 +118,8 @@ function Kit.button(options: ButtonOptions): Button
 	local lip = make("Frame", { Name = "Lip", BackgroundColor3 = role.Dark, Size = UDim2.fromScale(1, 1) }, root)
 	Kit.corner(lip)
 	make("UIStroke", { Color = Theme.Color.Outline, Thickness = Theme.Stroke.Regular }, lip)
-	local face = make("Frame", { Name = "Face", BackgroundColor3 = Color3.new(1, 1, 1), Size = UDim2.new(1, 0, 1, -5) }, root)
+	local face =
+		make("Frame", { Name = "Face", BackgroundColor3 = Color3.new(1, 1, 1), Size = UDim2.new(1, 0, 1, -5) }, root)
 	Kit.corner(face)
 	local gradient = make("UIGradient", { Rotation = 90, Color = ColorSequence.new(role.Light, role.Base) }, face)
 	local label = Kit.label(face, options.text, options.textSize or Theme.TextSize.Hud, {
@@ -127,10 +128,20 @@ function Kit.button(options: ButtonOptions): Button
 	})
 	local state: State = "ready"
 	local function press(down: boolean)
-		Motion.play(face, if down then "press" else "release", { Position = UDim2.fromOffset(0, if down then 4 else 0) })
+		Motion.play(
+			face,
+			if down then "press" else "release",
+			{ Position = UDim2.fromOffset(0, if down then 4 else 0) }
+		)
 	end
 	root.InputBegan:Connect(function(input: InputObject)
-		if state == "ready" and (input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch) then
+		if
+			state == "ready"
+			and (
+				input.UserInputType == Enum.UserInputType.MouseButton1
+				or input.UserInputType == Enum.UserInputType.Touch
+			)
+		then
 			press(true)
 		end
 	end)
@@ -258,7 +269,11 @@ function Kit.row(parent: Instance): ScrollingFrame
 		Padding = UDim.new(0, Theme.Space.S),
 		SortOrder = Enum.SortOrder.LayoutOrder,
 	}, row)
-	make("UIPadding", { PaddingLeft = UDim.new(0, 4), PaddingTop = UDim.new(0, 4), PaddingBottom = UDim.new(0, 8) }, row)
+	make(
+		"UIPadding",
+		{ PaddingLeft = UDim.new(0, 4), PaddingTop = UDim.new(0, 4), PaddingBottom = UDim.new(0, 8) },
+		row
+	)
 	row.Parent = parent
 	return row
 end
@@ -295,7 +310,12 @@ function Kit.card(options: CardOptions): (Frame, Button)
 	}, card)
 	art.Visible = options.art ~= nil
 	local top = if options.art then UDim2.new(0, 8, 1, -48 - 58) else UDim2.fromOffset(8, 8)
-	Kit.label(card, options.title, Theme.TextSize.Body, { Name = "Title", Position = top, Size = UDim2.new(1, -16, 0, 20) })
+	Kit.label(
+		card,
+		options.title,
+		Theme.TextSize.Body,
+		{ Name = "Title", Position = top, Size = UDim2.new(1, -16, 0, 20) }
+	)
 	Kit.label(card, options.line, Theme.TextSize.Caption, {
 		Name = "Line",
 		Position = top + UDim2.fromOffset(0, 20),
@@ -329,7 +349,12 @@ function Kit.goalBar(screen: Screen): Frame
 	Kit.corner(bar, Theme.Radius.Pill)
 	local fill = make("Frame", { BackgroundColor3 = Theme.Role.Primary.Dark, Size = UDim2.fromScale(0, 1) }, bar)
 	Kit.corner(fill, Theme.Radius.Pill)
-	local label = Kit.label(bar, "", Theme.TextSize.Body, { Position = UDim2.fromOffset(12, 0), Size = UDim2.new(1, -24, 1, 0), ZIndex = 2 })
+	local label = Kit.label(
+		bar,
+		"",
+		Theme.TextSize.Body,
+		{ Position = UDim2.fromOffset(12, 0), Size = UDim2.new(1, -24, 1, 0), ZIndex = 2 }
+	)
 	local player = Players.LocalPlayer
 	local function draw()
 		local raw = player:GetAttribute("Goal")
@@ -339,7 +364,11 @@ function Kit.goalBar(screen: Screen): Frame
 		end
 		local goal = HttpService:JSONDecode(raw)
 		label.Text = `{goal.text}  {goal.progress}/{goal.count}` .. (if goal.reward then `  {goal.reward}` else "")
-		Motion.play(fill, "fill", { Size = UDim2.fromScale(math.clamp(goal.progress / math.max(goal.count, 1), 0, 1), 1) })
+		Motion.play(
+			fill,
+			"fill",
+			{ Size = UDim2.fromScale(math.clamp(goal.progress / math.max(goal.count, 1), 0, 1), 1) }
+		)
 	end
 	player:GetAttributeChangedSignal("Goal"):Connect(draw)
 	draw()
@@ -395,7 +424,13 @@ function Kit.offer(options: OfferOptions): () -> ()
 	})
 	x.root.AnchorPoint = Vector2.new(1, 0)
 	x.root.Position = UDim2.new(1, -4, 0, 4)
-	local buy = Kit.button({ parent = card, text = options.price, role = "Premium", size = UDim2.new(1, -24, 0, 44), onActivated = options.onBuy })
+	local buy = Kit.button({
+		parent = card,
+		text = options.price,
+		role = "Premium",
+		size = UDim2.new(1, -24, 0, 44),
+		onActivated = options.onBuy,
+	})
 	buy.root.Position = UDim2.new(0, 12, 1, -52)
 	return close
 end

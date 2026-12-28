@@ -14,17 +14,7 @@ Tags: `[official]` Roblox docs (mirror commit 7cbffff, 2026-11-10) or Roblox sta
 | Intermediate | Shot list before any keying (§3); shot sizes from the §4 table; the §14 timeline runner (splines travelled by distance, one speed profile per shot); local actor clones with marker cues; subtitles at child reading speed; reduced-motion variant; preload and stream the stage before the trigger | Blender Cam-bone cameras, EventSequencer, dolly zoom |
 | Expert | Data-driven timelines that seek, so late and synced viewers join mid-scene; party-synced reveals with a server clock; audio as master clock for voiced scenes; Cam-bone cameras for takedowns and first-person scenes; repeatable capture paths for trailers; funnel events for every exit reason | Nothing: watch skip rate and exit reasons |
 
-## Fast routes
-
-Five common jobs: read only these sections, then look at the listed images. "Library" is `visual-library/cutscenes-and-cameras.md`; sheet N is `assets/reference/N-*.png`.
-
-| Task | Read exactly | Look at |
-|---|---|---|
-| First cutscene for a beginner | §1, §2, §8, §14 "First cutscene"; for a first-join intro also `tutorial-and-onboarding.md` §2 (about 160 lines) | Sheet 14; library rows 61, 63 and 65 |
-| Boss or reveal intro | §1–§8; `cutscenes-and-cinematics-runner.md` "The module", "How it moves the camera" and "Exits" (about 325 lines) | Sheets 13 and 14; library rows 67–71 and 27 |
-| Fix a robotic camera | §4, §5, §17, §19; runner file from "The module" to the end of `covered`, and "How it moves the camera" (about 165 lines) | Sheet 14; library rows 28 and 33–35 |
-| Dialogue scene with subtitles | §4, §6, §7, §8, §9, §11; `accessibility-and-player-qol.md` §6 (about 120 lines); add the runner module when the camera cuts between speakers (about 275) | Sheet 13; library rows 37–41 |
-| Trailer capture | §3, §4, §5, §16; `icons-thumbnails-and-store-page.md` §9; `growth-and-marketing.md` §4 (about 150 lines); add the runner module for repeatable takes (about 300) | Sheet 13; library rows 2–5, 9–11, 43–47 (videos, not watched) and 49–51 |
+Which sections to read for a task, with line numbers: `skills/cinematics/SKILL.md`.
 
 ## Contents
 

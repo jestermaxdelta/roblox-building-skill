@@ -111,10 +111,13 @@ check("update refuses without changing", DataService.update(a, function(data)
 	data.Coins -= 50
 	return true
 end) == false)
-check("update works", DataService.update(a, function(data)
-	data.Coins += 10
-	return nil
-end))
+check(
+	"update works",
+	DataService.update(a, function(data)
+		data.Coins += 10
+		return nil
+	end)
+)
 
 M.oldStore["Old/2"] = { coins = 9e15 }
 local b = M.join(2)
@@ -169,7 +172,10 @@ M.saveFails = false
 check("the retry acknowledges without a second grant", buy(a, 501, "p4") == "PurchaseGranted" and grants == 2)
 
 -- Boosts
-check("boost is granted through a receipt", buy(a, 503, "b1") == "PurchaseGranted" and Boosts.multiplier(a, "DoubleCoins", 2) == 2)
+check(
+	"boost is granted through a receipt",
+	buy(a, 503, "b1") == "PurchaseGranted" and Boosts.multiplier(a, "DoubleCoins", 2) == 2
+)
 local left = Boosts.remaining(a, "DoubleCoins")
 M.run(100)
 check("boost counts down in play time", math.abs(left - Boosts.remaining(a, "DoubleCoins") - 100) < 0.1)
@@ -179,7 +185,10 @@ M.run(5000)
 a = M.join(1)
 M.run(2)
 check("boost pauses offline", math.abs(left - Boosts.remaining(a, "DoubleCoins")) < 3)
-check("the shop can refuse a boost past the cap", Boosts.canAdd(a, "DoubleCoins", 600) and not Boosts.canAdd(a, "DoubleCoins", 21600))
+check(
+	"the shop can refuse a boost past the cap",
+	Boosts.canAdd(a, "DoubleCoins", 600) and not Boosts.canAdd(a, "DoubleCoins", 21600)
+)
 M.run(700)
 check("boost ends", Boosts.multiplier(a, "DoubleCoins", 2) == 1 and a:GetAttribute("Boost_DoubleCoins") == nil)
 
@@ -267,7 +276,19 @@ for _, line in M.funnel do
 end
 check("each funnel step is logged once", table.concat(mine, " ") == "8:1:Joined 8:2:smash 8:3:upgrade")
 check("onDone runs", table.find(done, 8) ~= nil)
-check("a rich imported save skips the tutorial, a new player does not", Onboarding.isDone(b) and table.find(done, 3) == nil)
+check(
+	"a rich imported save skips the tutorial, a new player does not",
+	Onboarding.isDone(b) and table.find(done, 3) == nil
+)
+local s = M.join(88)
+M.run(1)
+Onboarding.skip(s)
+Onboarding.skip(s)
+check("skip logs the step where the player gave up", table.concat(M.custom) == "88:TutorialSkip:1:smash")
+check(
+	"skip pays the remaining rewards once and ends the tutorial",
+	DataService.get(s).Coins == 50 and Onboarding.isDone(s)
+)
 M.oldStore["Old/9"] = { coins = 5000 }
 local i = M.join(9)
 M.run(1)
@@ -318,7 +339,13 @@ for _ = 1, 10 do
 	M.run(0.6)
 end
 check("rate limit holds", calls >= 4 and calls <= 10)
-check("number checks", not RemoteGuard.Check.integer(0 / 0, 0, 9) and not RemoteGuard.Check.integer(1.5, 0, 9) and not RemoteGuard.Check.integer(math.huge, 0, math.huge - 1) and RemoteGuard.Check.integer(3, 0, 9))
+check(
+	"number checks",
+	not RemoteGuard.Check.integer(0 / 0, 0, 9)
+		and not RemoteGuard.Check.integer(1.5, 0, 9)
+		and not RemoteGuard.Check.integer(math.huge, 0, math.huge - 1)
+		and RemoteGuard.Check.integer(3, 0, 9)
+)
 
 -- Odds
 local eggs = { { id = "Cat", weight = 90 }, { id = "Fox", weight = 9.5 }, { id = "Dragon", weight = 0.5, rare = true } }
@@ -339,6 +366,9 @@ for _ = 1, 100000 do
 end
 check("the roll matches the list", math.abs(hits / 1000 - 0.995) < 0.12)
 check("pity guarantees", Odds.roll(eggs, { misses = 99, pityAt = 100 }, rng).id == "Dragon")
-check("small odds keep digits", Odds.list({ { id = "A", weight = 1e6 }, { id = "B", weight = 1 } })[2].text == "0.0001%")
+check(
+	"small odds keep digits",
+	Odds.list({ { id = "A", weight = 1e6 }, { id = "B", weight = 1 } })[2].text == "0.0001%"
+)
 
 print(`{passed} kit checks passed`)

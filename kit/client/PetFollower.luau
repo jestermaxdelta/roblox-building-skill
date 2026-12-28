@@ -67,7 +67,9 @@ function PetFollower.start(templates: Instance)
 			local raw = player:GetAttribute("Pets")
 			local character = player.Character
 			local root = if character then character:FindFirstChild("HumanoidRootPart") else nil
-			local near = root ~= nil and root:IsA("BasePart") and (root.Position - camera.CFrame.Position).Magnitude <= MAX_DISTANCE
+			local near = root ~= nil
+				and root:IsA("BasePart")
+				and (root.Position - camera.CFrame.Position).Magnitude <= MAX_DISTANCE
 			if type(raw) ~= "string" or raw == "" or not near then
 				clear(player)
 				continue
@@ -85,7 +87,9 @@ function PetFollower.start(templates: Instance)
 				local side = (column - (inRow - 1) / 2) * 4
 				local bob = math.abs(math.sin(now * 6 + index)) * 0.6 - 1
 				local target = base * CFrame.new(side, bob, 5 + row * 4)
-				pet.at = if (pet.at.Position - target.Position).Magnitude > SNAP_DISTANCE then target else pet.at:Lerp(target, blend)
+				pet.at = if (pet.at.Position - target.Position).Magnitude > SNAP_DISTANCE
+					then target
+					else pet.at:Lerp(target, blend)
 				for partIndex, part in pet.parts do
 					table.insert(parts, part)
 					table.insert(frames, pet.at * pet.offsets[partIndex])

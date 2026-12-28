@@ -16,23 +16,11 @@ Tags: `[official]` Roblox docs and staff announcements, `[community]` DevForum, 
 
 Terms: a **token** is a named design value stored once. A **read** is one pass of the eye over the screen. **9-slice** stretches an image's edges and centre while keeping its corners. **Optical** alignment centres what the eye sees (the glyph, the icon's mass), not the bounding box.
 
-## Fast routes
-
-The seven commonest UI tasks, each read in 200–360 lines instead of the four guides end to end. "figma" is this file; "recipes", "input" and "motion" are `ui-screen-recipes.md`, `ui-input-crossplatform.md` and `ui-motion-and-feedback.md`. Sheets are `assets/reference/NN-*.png`; library rows are in `visual-library/`. Each listed section defines its tokens or sits beside the section that does.
-
-| Task | Read exactly | Look at |
-|---|---|---|
-| Redesign one screen (shop, inventory, rewards) | figma §3, §4, §6, §9, §10 · recipes §1, §3 and the screen's own section (§5 shop, §6 inventory, §9 rewards) · input §UI architecture from the `DisplayOrder` band plan to the note under the presenter · motion §2, §8 (about 350 lines) | Sheets 03 or 04, 05, 09 · `ui-screens.md` the screen's section, its "Start here" rows (shops #1, #4, #10) · `ui-components-and-style.md` §1 #1–#3 against #8 |
-| Build a new HUD | figma §1, §2, §3, §4, §6 · recipes §1, §2, §4 · input §Containers, insets and sizing, §Mobile layout and thumb zones · motion §2 (about 330) | Sheets 01, 02, 19 · `ui-hud.md` §1–§3 (#1–#28), "Start here" rows first |
-| Fix the phone layout of a live UI | figma §2, §4, §11 · input §Containers, insets and sizing, §Text, numbers and localisation, §Mobile layout and thumb zones, Level-up table, UI audit scan · recipes §1, §4 (about 270) | Sheets 01, 19, 06 · `ui-hud.md` #4, #18, #20, #36 |
-| Add motion and feedback to an existing UI | figma §3 "States" bullet · motion §1–5, §7, §8, Level-up table · input the presenter sketch and its note in §UI architecture (about 270) | Sheets 05, 08 · `ui-components-and-style.md` §5 #33, #38, #39 · `ui-screens.md` §7 #67, #68, #72 |
-| Figma to Roblox | figma §3, §4, §7, §9, §11, §12, §13, §14, §15 · input §Containers, insets and sizing (about 310) | Sheets 06, 05 · `ui-components-and-style.md` §4 #27–#31, §7 #47, #51 |
-| Apply a named look (toy brick, chunky simulator, dark fantasy) | figma §3, §5, §6, §7 including "Style profiles" · motion §3, §7 · input "Sizing strategies" in §Containers · recipes §3 (about 200) | Sheets 05, 09, 18 · `ui-components-and-style.md` §1 #1–#3 against #8 |
-| Critique a UI (score, list fixes) | figma §1, §3, §4, §8, §9, Level-up table · input the pass criteria at the end of §Mobile layout, Level-up table · recipes and motion Level-up tables (about 250) | Sheets 02, 09, 07 · "What the weak examples had in common" in each `visual-library/ui-*.md` |
+Which sections to read for a task, with line numbers: `skills/ui/SKILL.md`.
 
 ## Contents
 
-Fast routes · 1 Visual hierarchy: the three reads · 2 Grid and spacing · 3 Colour system · 4 Type system · 5 Icons · 6 Construction recipes (native-first) · 7 From brief to design system · 8 Generic and AI-look tells · 9 Critique rubric · 10 Redesign procedure · 11 Frames and scale · 12 Figma and the Figma MCP · 13 Export, upload, converters · 14 Hand-off checklist · 15 Theme module · Level-up table · Review gate · Sources
+1 Visual hierarchy: the three reads · 2 Grid and spacing · 3 Colour system · 4 Type system · 5 Icons · 6 Construction recipes (native-first) · 7 From brief to design system · 8 Generic and AI-look tells · 9 Critique rubric · 10 Redesign procedure · 11 Frames and scale · 12 Figma and the Figma MCP · 13 Export, upload, converters · 14 Hand-off checklist · 15 Theme module · Level-up table · Review gate · Sources
 
 ## 1. Visual hierarchy: the three reads
 
@@ -432,52 +420,11 @@ Converters and agent skills (GitHub metadata checked 2026-11-10; DevForum thread
 - [ ] Motion spec attached per screen as token names (`enter`, `press`, …), not durations.
 - [ ] Studio `screen_capture` at phone, tablet and desktop matches the Figma frame (overlay at 50% to compare); UI audit scan clean; rubric ≥ 8; then the real 3 GB Android phone.
 
-## 15. Theme module (unexecuted sketch)
+## 15. Theme module
 
-```lua
---!strict
--- ReplicatedStorage/Shared/UI/Theme.luau. Generated from Figma variables; edit in Figma, then regenerate.
--- PLACEHOLDER palette, the one the bundled sheets are drawn in. It must not ship: derive every colour, font,
--- radius and stroke from the game (section 3), then set Placeholder = false. The boot script warns while it is true:
---   if Theme.Placeholder then warn("UI theme is the placeholder: derive it (ui-design-figma.md section 3)") end
--- Label ink is measured, not assumed: On passes 4.5:1 on Base and Light (ratios in section 3).
-local function ramp(hex: string, light: string, dark: string, on: string)
-	return table.freeze({
-		Base = Color3.fromHex(hex), Light = Color3.fromHex(light),
-		Dark = Color3.fromHex(dark), On = Color3.fromHex(on),
-	})
-end
-return table.freeze({
-	Placeholder = true,
-	Color = table.freeze({
-		Surface = Color3.fromHex("#26324A"), SurfaceAlt = Color3.fromHex("#3A4A6B"),
-		Ink = Color3.fromHex("#FFFFFF"), InkMuted = Color3.fromHex("#C8D2E3"),
-		Outline = Color3.fromHex("#1A1F2B"), DangerInk = Color3.fromHex("#FFA3A3"),
-		Focus = Color3.fromHex("#FFFFFF"),
-	}),
-	Role = table.freeze({
-		Primary = ramp("#35B25D", "#3FC76C", "#1F7A3D", "#1A1F2B"), -- white only with an Outline stroke
-		Premium = ramp("#F0B63A", "#F6C95C", "#B07A10", "#1A1F2B"),
-		Danger = ramp("#CF2E3E", "#D93446", "#9E2233", "#FFFFFF"),
-	}),
-	-- Hue in the familiar order, OKLab lightness rising 0.55 -> 0.87; cards also carry a name and pips.
-	Rarity = table.freeze({
-		Common = Color3.fromHex("#6A7382"), Uncommon = Color3.fromHex("#2F9E55"),
-		Rare = Color3.fromHex("#4A98E8"), Epic = Color3.fromHex("#B48BF5"),
-		Legendary = Color3.fromHex("#F0B63A"), Mythic = Color3.fromHex("#FFC0D9"),
-	}),
-	Font = table.freeze({
-		Display = Font.fromEnum(Enum.Font.FredokaOne),
-		Body = Font.fromEnum(Enum.Font.BuilderSansBold),
-	}),
-	TextSize = table.freeze({ Caption = 14, Body = 16, Hud = 20, Title = 24, Display = 30 }),
-	Space = table.freeze({ XS = 4, S = 8, M = 12, L = 16, XL = 24, XXL = 32 }),
-	Radius = table.freeze({ S = UDim.new(0, 8), M = UDim.new(0, 12), L = UDim.new(0, 16), Pill = UDim.new(0.5, 0) }),
-	Stroke = table.freeze({ Regular = 3, Thin = 2, TextRatio = 0.07 }),
-})
-```
+Copy `kit/client/ui/` (Theme, Motion, Presenter, Kit) and edit `Theme.luau` only: `Color`, `Role` (Primary, Premium, Danger, each with Base, Light, Dark and On), `Rarity`, `Font`, `TextSize`, `Space`, `Radius`, `Stroke`. It ships with the placeholder palette the bundled sheets are drawn in and warns until you derive every value from the game (section 3) and set `Placeholder = false`. Label ink is measured, not assumed: `On` passes 4.5:1 on `Base` and `Light`.
 
-Studio-authored screens can mirror the same tokens as `StyleSheet` attributes and drive buttons by tag selectors; styling, `StyleQuery` and transitions are fully released `[official]` (status and limits in `ui-input-crossplatform.md`). The Motion module is in `ui-motion-and-feedback.md`; the window presenter in `ui-input-crossplatform.md` §UI architecture.
+Studio-authored screens can mirror the same tokens as `StyleSheet` attributes and drive buttons by tag selectors; styling, `StyleQuery` and transitions are fully released `[official]` (status and limits in `ui-input-crossplatform.md`). The Motion and Presenter modules sit beside it in `kit/client/ui/`.
 
 ## Level-up: UI look symptoms → cause → fix
 

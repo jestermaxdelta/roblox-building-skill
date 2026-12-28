@@ -6,7 +6,7 @@ Open it when adding sound to a new game or when a live game sounds repetitive, l
 
 Tags: `[official]` Roblox docs (mirror commit ccc2b01, re-checked at 7cbffff on 2026-11-11) and Roblox staff announcements, `[community]` forum practice, `[lihfolk]` adapted from LihFolk Vault V2 (CC BY 4.0; numbers from one production game are starting points), `[VS]` version-sensitive (the audio API, limits and licence terms change often), `[house]` house estimate. Terms: *SFX* = sound effect; *one-shot* = a short sound played once; *bed* = a quiet loop under everything; *bus* = a group of sounds sharing one volume control; *ducking* = lowering one bus while another plays; *onset* = time from file start to first audible energy; *peak* = time to the loudest transient; *stinger* = a short musical hit on an event; *voice* = one sound playing right now.
 
-**Fast routes** (full table with sheets and library rows: `vfx-and-juice.md` Fast routes). Add sound to an action: top, §2 (skip if the bus graph exists), §3, §5, §6, §13 (about 235 lines, 175 without §2). UI or reward sound set: top, §9, §5 "Variation", §6, §14, §3, §11, §2 if needed, plus `ui-motion-and-feedback.md` §5 (about 255 lines, 200 without §2). A heavy hit's four sound layers, timed against the picture: `vfx-recipes.md` recipe 3. No sounds of your own yet: §3 "Tonight".
+A heavy hit's four sound layers, timed against the picture: `vfx-recipes.md` recipe 3. No sounds of your own yet: §3 "Tonight". Which sections to read for a task, with line numbers: `skills/vfx-and-audio/SKILL.md`.
 
 ## Contents
 

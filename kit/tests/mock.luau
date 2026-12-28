@@ -185,6 +185,9 @@ local services = {
 		LogOnboardingFunnelStepEvent = function(_, player, step, name)
 			table.insert(M.funnel, `{player.UserId}:{step}:{name}`)
 		end,
+		LogCustomEvent = function(_, player, name, value, fields)
+			table.insert(M.custom, `{player.UserId}:{name}:{value}:{fields.CustomField01}`)
+		end,
 	},
 	ConfigService = {
 		GetConfigAsync = function()
@@ -210,8 +213,10 @@ M.workspace = {
 }
 M.Enum = {
 	ProductPurchaseDecision = { PurchaseGranted = "PurchaseGranted", NotProcessedYet = "NotProcessedYet" },
+	AnalyticsCustomFieldKeys = { CustomField01 = { Name = "CustomField01" } },
 }
 M.warnings = {}
+M.custom = {}
 M.warn = function(...)
 	table.insert(M.warnings, table.concat({ ... }, " "))
 end
@@ -241,7 +246,12 @@ M.ProfileStore = {
 				return nil
 			end
 			local path = `{name}/{key}`
-			local profile = { Data = copy(M.disk[path] or template), OnSessionEnd = signal(), OnAfterSave = signal(), active = true }
+			local profile = {
+				Data = copy(M.disk[path] or template),
+				OnSessionEnd = signal(),
+				OnAfterSave = signal(),
+				active = true,
+			}
 			local function write()
 				M.disk[path] = copy(profile.Data)
 				profile.LastSavedData = copy(profile.Data)

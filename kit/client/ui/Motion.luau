@@ -27,9 +27,15 @@ function Motion.play(target: Instance, token: Token, goal: { [string]: any }, fr
 	if Motion.reduced() then
 		local fades: { [string]: any } = {}
 		for property, value in goal do
-			if SPATIAL[property] then (target :: any)[property] = value else fades[property] = value end
+			if SPATIAL[property] then
+				(target :: any)[property] = value
+			else
+				fades[property] = value
+			end
 		end
-		if next(fades) == nil then return nil end
+		if next(fades) == nil then
+			return nil
+		end
 		goal, info = fades, TweenInfo.new(math.min(info.Time, 0.15), Enum.EasingStyle.Linear)
 	end
 	local tween = TweenService:Create(target, info, goal)
