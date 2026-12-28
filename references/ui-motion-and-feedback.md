@@ -1,6 +1,8 @@
 # UI motion and feedback: tokens, button response, reward sequences, springs, reduced motion
 
-How Roblox UI should move and answer the player: a small set of motion tokens, the rules that keep motion from breaking under fast input, what a button does in the first 100 ms, how rewards are staged from a +5 coin to a top-tier reveal, which engine or library to animate with, and what replaces motion when the player turns it down. Open it when adding motion to a screen, staging a reward, or when players call the UI laggy, flat or slow. Visual design is in `ui-design-figma.md`; screens in `ui-screen-recipes.md`; the presenter that opens windows in `ui-input-crossplatform.md` §UI architecture; world effects, hit-stop and camera in `vfx-and-juice.md`; UI sound sets in `audio-sfx-music.md` §9. Examples to study: `visual-library/ui-components-and-style.md` §5 (motion references, spring libraries) and `visual-library/ui-screens.md` §7 (reward popups and summaries).
+Time Roblox buttons, transitions and reward effects. Handle repeated taps, choose a tween or spring and provide a reduced-motion version.
+
+Open it when adding motion to a screen, staging a reward, or when players call the UI laggy, flat or slow. Visual design is in `ui-design-figma.md`; screens in `ui-screen-recipes.md`; the presenter that opens windows in `ui-input-crossplatform.md` §UI architecture; world effects, hit-stop and camera in `vfx-and-juice.md`; UI sound sets in `audio-sfx-music.md` §9. Examples to study: `visual-library/ui-components-and-style.md` §5 (motion references, spring libraries) and `visual-library/ui-screens.md` §7 (reward popups and summaries).
 
 Tags: `[official]` Roblox docs and staff announcements, `[community]` DevForum, GitHub and third-party craft writing, `[lihfolk]` adapted from LihFolk Vault V2 (CC BY 4.0, rewritten; field values from one production game: starting points, not laws), `[rei]` Rei Ultra UI community package, supplied by the owner 2026-11-27, no licence; ideas restated, not copied, `[VS]` version-sensitive, `[house]` house rule or estimate.
 
@@ -61,6 +63,8 @@ Durations are `[lihfolk]` field values. Perception bands: under 0.1 s reads as i
 - **Two scales, two objects.** The root carries device scale, an inner frame carries pop scale; two `UIScale`s on one object fight. Recompute the fit scale on every `Camera.ViewportSize` change and never tween back to a fit value saved earlier: for a moment at the start of Play the viewport is near zero, and a window that tweens back to that saved value stays invisible. Only a real Play start shows this; code pasted into a running client does not `[rei]`.
 - **One scale target per button** `[rei]`: hover and press multiply into one value (1.05 × 0.92 while held), so releasing over the button returns to the hover scale, not to 1. Position effects (bob, shake, pointer pull) add into one offset owned by one function; a child of a `UIListLayout` or `UIGridLayout` gets rotation or scale effects only, because the layout owns its `Position`.
 - **Focus behind a window.** A `BlurEffect` blurs the 3D view and not the UI; parented to `Workspace.CurrentCamera` on the client it shows for that player only, which is the docs' own example for an open menu `[official]`. Both studded kits tween it to a size of about 18 with the window and back to 0 on close, and one also nudges the field of view up by about 8° `[rei]`. Any FOV change goes through the single FOV owner and is skipped under reduced motion (`accessibility-and-player-qol.md` §5); every close path (button, gamepad B, death, respawn, teleport) removes the blur.
+- **Animated icons** `[official]` `[VS]` (2 Dec 2026). In the AnimatedImage Studio beta import an original Aseprite file, GIF, sprite sheet or image sequence and play the clip on an `ImageLabel` with `AnimationPlayer`. Compare its still frame under reduced motion. Keep the live sprite-sheet or static version while the beta cannot publish.
+- **UI particles** `[official]` `[VS]` (9 Dec 2026). The base `ParticleEmitter2D` now publishes. Attach it to a `GuiObject`, keep the reward readable with particles off and test reduced motion. The separate Detail & Warp beta still needs the fallback in `vfx-and-juice.md`.
 - **Squash honestly.** `UIScale` is uniform; a real squash sets width = 1 / height on the art layer only (never the text), jumps to the extreme pose at once and springs back.
 
 ## 4. Button and control feedback
@@ -296,6 +300,10 @@ The interruption-safe presenter that uses it is in `ui-input-crossplatform.md` �
 - [ ] Springs share one connection that disconnects at rest; idle HUD shows no per-frame Lua in the MicroProfiler.
 
 ## Sources
+
+- UI particle release (read 2026-12-28) https://devforum.roblox.com/t/4996850 · https://create.roblox.com/docs/ui/2D-particle-emitters
+
+- AnimatedImage and 2D beta status (read 2026-12-28) https://devforum.roblox.com/t/5012654 · https://create.roblox.com/docs/ui/animated-images · https://devforum.roblox.com/t/5022211
 
 Accessed 2026-11-11 unless noted.
 

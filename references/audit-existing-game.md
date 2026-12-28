@@ -1,6 +1,8 @@
 # Level-up mode: auditing and improving an existing game
 
-Method for pointing the skill at a game that already exists (prototype, soft-launched, live, plateaued or declining) and producing a ranked, evidence-based improvement plan, then executing it without breaking saves or the live audience. Open it whenever the user says "improve", "audit", "optimise", "why is my game not growing" or hands over a place file, a Rojo repo or analytics screenshots. Output goes into `templates/game-audit-report.md`; `references/checklists.md` Gate A is the short form.
+Audit a Roblox prototype or live game. Rank fixes by evidence, then test and ship the highest priority change while protecting existing saves and players.
+
+Open it whenever the user says "improve", "audit", "optimise", "why is my game not growing" or hands over a place file, a Rojo repo or analytics screenshots. Output goes into `templates/game-audit-report.md`; `references/checklists.md` Gate A is the short form.
 
 ## Start here by level
 
@@ -176,7 +178,7 @@ No numbers yet (under 10 DAU, or no dashboard access):
 
 1. Score from the MCP runbook and a five-stranger playtest (`templates/playtest-plan.md`); every metric-backed dimension caps at 3.
 2. Ship instrumentation first: onboarding funnel, shop and offer funnels, economy events (`templates/analytics-event-plan.md`).
-3. Get about 300 first sessions (below that, a few points of D1 difference is noise `[lihfolk]`; look only for big leaks): 16+ community, share links per channel, friends. A small capped Plays campaign is an acceptable measurement purchase (ad-acquired users never enter Recommended For You ranking `[official]`), but not while the visible like ratio is under 85%. For a rehearsal, keep the game public with "Exclude from recommendations" on `[official]` so no organic first impressions are spent on an unmeasured first session.
+3. Get about 300 first sessions (below that, a few points of D1 difference is noise `[lihfolk]`; look only for big leaks): 16+ community, share links per channel, friends. A small capped All plays campaign is an acceptable measurement purchase (ad-acquired users never enter Recommended For You ranking `[official]`), but not while the visible like ratio is under 85%. For a rehearsal, keep the game public with "Exclude from recommendations" on `[official]` so no organic first impressions are spent on an unmeasured first session.
 4. Until dashboard benchmarks unlock at 100 DAU, use the fallback rule in §2 and say so in the report.
 
 ## 5. Studio MCP audit runbook (read-only first) `[VS]`
@@ -192,7 +194,7 @@ Phase A, edit mode, nothing written:
 7. `script_grep`, one pattern per call (50-match cap): `wait(`, `spawn(`, `delay(`, `tick()`, `LoadAnimation`, `BodyVelocity`, `FindPartOnRay`, `InvokeClient`, `loadstring`, `getfenv`, `require(` (then read the hits for numeric asset ids: a backdoor risk), `OnServerEvent`, `OnServerInvoke`, `ProcessReceipt`, `PromptProductPurchaseFinished`, `SetAsync`, `UpdateAsync`, `BindToClose`, `UserOwnsGamePassAsync`, `PolicyService`, `FilterStringAsync`, `AnalyticsService`, `ConfigService`, `HttpService`.
 8. `script_read` in this order: the receipt handler, data load and save, the five largest remote handlers, the offer or shop controller, the tutorial or onboarding script, the main client entry.
 
-Phase B, play mode (changes are discarded on stop):
+Phase B, play mode. First check the draft-asset warning in `studio-workflow.md` §2. If Play could publish a draft, use an existing Team Test or report the play pass as unverified. Keep Edit read-only during play. Only runtime changes are discarded on Stop.
 
 9. `start_stop_play`; time join-to-playable; `get_console_output` for errors and warnings in the first 60 s.
 10. Walk the FTUE with `character_navigation`, `user_mouse_input`, `user_keyboard_input` (or the `playtest` subagent). `screen_capture` at 0 s, 30 s, 2 min, 5 min, in the shop, in the inventory, and at the first offer. Log seconds to first reward, first upgrade, first prompt of any kind. The same captures feed the tutorial rubric, the UI rubric and the art review (the twelve-capture list is in art-direction-and-quality-bar.md §8).
@@ -358,10 +360,10 @@ In Claude Code, reviewers are fresh subagents (or a new session) that receive on
 2. **Back up.** Add a Version History note to the live version; keep a local `.rbxl` and a git tag. Restoring a version creates a new version and does not publish it; publish and restart servers to make it live `[official]`.
 3. **Stage.** Build and test in a separate test universe. No production DataStore access from Studio or the MCP.
 4. **Flag.** Ship new behaviour dark behind a Configs key whose code default is the old behaviour. Give risky systems (trading, new shop items, anything that mints currency) their own kill switch so a dupe can be turned off in minutes `[lihfolk]`. Guard test-only flags with `RunService:IsStudio()` so they cannot reach live players. Configs stage first, then "Publish now" (about 15 s–1 min) or "Publish over 15 min"; History → Restore reverts `[official][VS]`.
-5. **Experiment or stage the rollout.** With enough DAU, run an Experiment: 50/50, 14–60 days, percent rollout; early-harm metrics (playtime, payer conversion, ARPU) refresh every 5 minutes for the first 24 hours, but a harm verdict needs 10,000 players enrolled across variant and control `[official]`. Under about 1,000 DAU, do before/after on daily cohorts and change one thing per week.
+5. **Experiment or stage the rollout.** With enough DAU, set up a 50/50 experiment. Use Early Harm Detection for stop decisions and daily results for launch decisions (see `analytics-and-discovery.md` for the window, thresholds and sample size). Under about 1,000 DAU, do before/after on daily cohorts and change one thing per week.
 6. **Data.** Additive schema changes only; bump the schema version; migrate before `Reconcile`; never change the key pattern; never wipe. After a publish, old and new servers run side by side until restart `[official]`, so the new schema must be readable by old code, or restart outdated servers at once. Test the migration on copies of real profiles (oldest, largest, richest) in the test universe. DataStore keeps prior versions for 30 days after an overwrite `[official]`: that is the recovery window.
 7. **Economy and purchases.** Never remove or weaken something a player paid for. Grandfather owners, compensate when a paid item changes, announce nerfs before they land.
-8. **Release.** Separate "publish" from "go live": publish early in the week, gate the new content by server time or a Config, and open it on the announced day `[lihfolk]`. Publish from CI in the audience's off-peak hours. Creator Hub → Configurations → Server management → Restart Servers with "Restart only servers with outdated versions" and a 5–10 minute delay (1–60 allowed); listen to `DataModel.ServerRestartScheduled` to show a countdown and save `[official][VS]`.
+8. **Release.** Separate "publish" from "go live": publish early in the week, gate the new content by server time or a Config, and open it on the announced day `[lihfolk]`. Publish from CI in the audience's off-peak hours. Follow `studio-workflow.md` §4 to restart outdated servers. Announce the countdown and save.
 9. **Watch for 2 hours.** Log `game.JobId` and `game.PlaceVersion` with every error and report so a live bug can be matched to a server and build. Performance dashboard broken down by Place Version; alerts on client crash rate, out-of-memory exits and server frame rate sent to a webhook (20 alerts per experience) `[official]`; console errors; purchase success.
 10. **Rollback triggers written before shipping.** For example crash rate +2 points, early-harm flag red, purchase failures. Roll back by flipping the Config first, then restoring the version, publishing and restarting.
 11. **Announce.** Update announcement (60 characters, at most one per 3 days) `[official]`, an Experience Event for anything dated, an in-game changelog panel, a group post. Details in growth-and-marketing.md.
@@ -400,7 +402,7 @@ In Claude Code, reviewers are fresh subagents (or a new session) that receive on
 | Untyped or slow Luau, deprecated idioms, leaks from connections | `references/luau-mastery.md` |
 | Players get lost, dead space, no landmarks, spawn far from the fun | `references/level-design-worldbuilding.md` |
 | Flat or muddy look on phones, unreadable interiors, default sky | `references/lighting-and-atmosphere.md` |
-| Unsure what "good" looks like in the genre; need comparables and a teardown template | `references/case-studies-teardowns.md`, `references/market-scan-2026-11.md` |
+| Unsure what "good" looks like in the genre; need comparables and a teardown template | `references/case-studies-teardowns.md`, `references/market-scan-2026-12.md` |
 | The owner is new and needs an order to learn things in | `references/learning-paths.md`, `references/glossary.md` |
 | Slow or risky Studio habits, no version notes, plugin or MCP misuse | `references/studio-workflow.md`, `references/engineering-architecture.md` §AI agents |
 | No settings menu, unreadable text, motion or colour problems, missing QoL | `references/accessibility-and-player-qol.md` |

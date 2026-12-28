@@ -1,6 +1,8 @@
 # Audio: API, licensing, SFX design, mixing, spatial sound, music, memory
 
-What this is: the build-level reference for sound on Roblox: which audio system to use and how to wire it, what audio may legally be used or uploaded, how to design, time, vary and mix sound effects, spatial audio, adaptive music, UI sound sets, loudness, memory and preload on phones, and volume settings. Open it when adding sound to a new game or when a live game sounds repetitive, late, muddy, silent or too loud. It owns every audio number in the skill (`game-craft.md` §4 only points here) and extends the audio line of `performance.md` without repeating it. Visual timing is in `vfx-and-juice.md`. Sound sources with the licence read at source, breakdowns and tools: `references/visual-library/audio-and-sound.md`.
+Choose a Roblox audio system, check usage rights, wire up spatial effects and mix music and UI sounds so the game stays clear on a phone.
+
+Open it when adding sound to a new game or when a live game sounds repetitive, late, muddy, silent or too loud. It owns every audio number in the skill (`game-craft.md` §4 only points here) and extends the audio line of `performance.md` without repeating it. Visual timing is in `vfx-and-juice.md`. Sound sources with the licence read at source, breakdowns and tools: `references/visual-library/audio-and-sound.md`.
 
 Tags: `[official]` Roblox docs (mirror commit ccc2b01, re-checked at 7cbffff on 2026-11-11) and Roblox staff announcements, `[community]` forum practice, `[lihfolk]` adapted from LihFolk Vault V2 (CC BY 4.0; numbers from one production game are starting points), `[VS]` version-sensitive (the audio API, limits and licence terms change often), `[house]` house estimate. Terms: *SFX* = sound effect; *one-shot* = a short sound played once; *bed* = a quiet loop under everything; *bus* = a group of sounds sharing one volume control; *ducking* = lowering one bus while another plays; *onset* = time from file start to first audible energy; *peak* = time to the loudest transient; *stinger* = a short musical hit on an event; *voice* = one sound playing right now.
 
@@ -114,7 +116,7 @@ Audio is the asset type most likely to be removed after launch, and a removed so
 
 | Source | Risk | Rule |
 |---|---|---|
-| Creator Store audio published by Roblox and its partners ("Licensed Music", which includes sound effects): more than 100,000 professionally produced SFX and music tracks, free to use `[official]`; partners named in announcements include APM, Monstercat and Pro Sound Effects (2022), DistroKid (2024) and Too Lost (2026) `[official][VS]` | Lowest inside Roblox | First choice. Filter by creator. The Terms of Use (§7.1, read 2026-11-11) license it only for synchronising into a game "solely on the Services", only while Roblox offers the track, revocable at any time; no attribution required `[official][VS]`. A trailer on YouTube or TikTok is outside that licence: score it with music you own or licensed for it. A track is acquired into the inventory of the user who inserts it; in 2024 groups could not acquire Creator Store audio, so test a group game live `[official][VS]` |
+| Creator Store audio published by Roblox and its partners ("Licensed Music", which includes sound effects): more than 100,000 professionally produced SFX and music tracks, free to use `[official]`; partners named in announcements include APM, Monstercat and Pro Sound Effects (2022), DistroKid (2024), Too Lost (2026), Symphonic Distribution and Epidemic Sound (2 Dec 2026) `[official][VS]` | Lowest inside Roblox | First choice. Filter by creator. The Terms of Use (§7.1, read 2026-11-11) license it only for synchronising into a game "solely on the Services", only while Roblox offers the track, revocable at any time; no attribution required `[official][VS]`. A trailer on YouTube or TikTok is outside that licence: score it with music you own or licensed for it. A track is acquired into the inventory of the user who inserts it; in 2024 groups could not acquire Creator Store audio, so test a group game live `[official][VS]` |
 | Sound you recorded, synthesised or composed | Low | Keep project files and dated exports as proof |
 | Commissioned music or SFX | Low with a contract | Written grant: perpetual, worldwide, the game and its sequels, Roblox plus trailers, ads and streams; exclusivity stated; composer does not register the track with content-ID systems or whitelists you; stems, loop points and stingers delivered `[lihfolk]` |
 | Licensed third-party libraries (free or paid professional packs) | Medium | Read the licence for "video games" and for redistribution. Upload as private assets under the game's owner and never tick distribution on the Creator Store: that hands the raw sound to every creator, which library licences forbid `[lihfolk]`. Licences read at source are in the library file, §4 |
@@ -247,6 +249,8 @@ return Sfx
 ## 6. Mixing: buses, loudness, ducking, voice limits
 
 This section owns the mix numbers for the whole skill. Bus tree: Master → Music, SFX, Ambience, UI (Voice if used), wired in §2; sliders are squared (§11).
+
+**Find a rogue sound** `[official]` `[VS]` (11 Dec 2026). In Studio, open Window > Audio > Audio Activity Monitor and reproduce the noisy moment. Sort by activity to spot overlapping copies. In Visualization Modes > Audio turn on Show sources to see the position, range and level of each Sound or AudioEmitter. Move the listener through the boundary and retest on a phone. Release 750 also corrects underreported streaming audio memory in Scene Analysis. Record the Studio version when comparing captures.
 
 **Loudness consistency.**
 - Normalise every source file to one target before upload, so the per-cue `volume` value is the whole mix and swapping a take never changes the balance. One-shots: −18 LUFS momentary maximum (integrated loudness is unreliable on files under about half a second) with a −1 dBTP true-peak limit `[lihfolk]`.
@@ -467,6 +471,8 @@ Score each line 0, 1 or 2 on a phone speaker, then on earbuds. Ship at 14 of 18 
 - [ ] Every information sound has a visual twin; gameplay never depends on acoustic simulation; mix tested on a phone speaker in a full server.
 
 ## Sources
+
+- Music rights, upload limits and sound debugging (read 2026-12-28) https://devforum.roblox.com/t/5012645 · https://create.roblox.com/docs/audio/assets · https://create.roblox.com/docs/cloud/guides/usage-assets · https://devforum.roblox.com/t/5027755 · https://create.roblox.com/docs/release-notes/release-notes-750
 
 Accessed 2026-11-10; docs mirror (commit 7cbffff), DevForum, the Terms of Use and licence pages re-read at source 2026-11-11. "(read)" = opened and read. Per-reference evidence, licence wording and the diagrams that were viewed: `visual-library/audio-and-sound.md`.
 

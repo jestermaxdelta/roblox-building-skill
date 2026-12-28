@@ -1,6 +1,6 @@
 # Decision rules and never-do list
 
-The standing rules by topic: the defaults to apply without being asked, and the lines never to cross. Open the block for the topic you are working on before you start, and check it again before you call the work done.
+Check the standing design, engineering and publishing rules for a Roblox project before starting work and again before shipping.
 
 - The three house rules and what follows from them are in `SKILL.md`. They override every line here and are not repeated here.
 - Each block names its owner guide, which holds the reasoning, the numbers and the code. Where a rule here and its owner guide differ, the guide is right.
@@ -8,7 +8,7 @@ The standing rules by topic: the defaults to apply without being asked, and the 
 
 ## Design
 
-Owners: `references/design-foundations.md`, `references/core-loop-tuning.md`, `references/tutorial-and-onboarding.md`, `references/genre-playbooks.md`, `references/market-scan-2026-11.md`, `references/process-and-playtesting.md`.
+Owners: `references/design-foundations.md`, `references/core-loop-tuning.md`, `references/tutorial-and-onboarding.md`, `references/genre-playbooks.md`, `references/market-scan-2026-12.md`, `references/process-and-playtesting.md`.
 
 - Mobile first: design the UI, controls and performance budget for a 3 GB Android phone, then widen to PC, console and VR.
 - One new verb per game: copy the genre loop, change the verb and the fantasy. Management games stay hands-on in a small 3D space; any map layer plays like a toy.

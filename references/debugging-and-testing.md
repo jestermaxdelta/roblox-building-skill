@@ -1,6 +1,8 @@
 # Debugging and testing: from "it's broken" to the cause
 
-What this is: a symptom-driven debugging reference (method, tools, error decoder, a large symptom table, live-only capture, leak hunting) plus the test strategy, error-handling and logging conventions that stop the same bug returning. Open it when something is broken, when a live game has bugs you cannot reproduce, or before a release. Tool and API facts were re-checked on 2026-11-11 against `Roblox/creator-docs` (commit 7cbffff), the DevForum announcements and the Jest Roblox repository. Snippets are unexecuted sketches. Tags: `[official]` docs, `[community]` forum practice, `[VS]` version-sensitive, `[house]` house estimate, `[lihfolk]` adapted from LihFolk Vault V2.
+Trace a Roblox bug from the symptom to a failing test. Capture live errors, track memory leaks and add regression tests before release.
+
+Open it when something is broken, when a live game has bugs you cannot reproduce, or before a release. Tool and API facts were re-checked on 2026-11-11 against `Roblox/creator-docs` (commit 7cbffff), the DevForum announcements and the Jest Roblox repository. Snippets are unexecuted sketches. Tags: `[official]` docs, `[community]` forum practice, `[VS]` version-sensitive, `[house]` house estimate, `[lihfolk]` adapted from LihFolk Vault V2.
 
 It extends, and does not repeat: `engineering-architecture.md` (toolchain, CI, Studio MCP rules, sketch F), `performance.md` (MicroProfiler tags, budgets, memory labels), `data-and-purchases.md` (DataStore and receipt code), `networking-and-security.md` (remote guard), `ui-input-crossplatform.md` (UI symptom table), `luau-mastery.md` (language).
 
@@ -66,7 +68,8 @@ Heisenbugs: a breakpoint changes timing (other machines keep running), a print w
 | Tool | Open it | Answers | Limits |
 |---|---|---|---|
 | Output | Window menu or Script tab | First error, stack trace (click to jump), warnings | Filter by context and type; a clean run has zero errors and zero unexpected warnings |
-| Script Analysis | Window menu | Type errors, unknown globals, deprecated calls before you run | Lint subset only `[official]` |
+| Script Analysis | Window menu | Type errors and deprecated calls. The Expanded Script Analysis beta in release 750 (9 Dec 2026) adds Lute and Roblox API lints | Review the diff before accepting Fix All Issues `[official]` `[VS]` |
+| Observability (7 Dec 2026) `[official]` `[VS]` | Creator Hub > Monitoring > Observability > Sessions (owner or Edit permission) | Filter by place version, device memory and the last funnel step. Read client warnings and errors against events. Compare with a session that finished the same step, then check Server Management for server logs | Ordinary client prints are absent. Keep private player data out of logs |
 | Breakpoints | Click the gutter; right-click for Conditional or Logpoint | Pause on a state (`enemy.Name == "Boss"`), or print without editing the script (logpoint, "Continue Execution" on) | Set the **context** (Client, Server, Edit) or a shared ModuleScript stops on the wrong side; breakpoints disable native execution for that function `[official]` |
 | Stepping, Call Stack, Watch | F10 over, F11 into, Shift+F11 out. Pause, then Step Forward in the test toolbar advances physics and animation 1/60 s (scripts keep running) `[official]` | Who called this with the bad value; table contents; one physics frame at a time | Useless for timing bugs and unavailable on live servers |
 | Developer Console | F9, `/console` in chat, or Roblox menu > Settings > Developer Console (the route on phones) `[official]` | Live client and server logs, memory, profilers | Server view only for the owner or group members with edit permission `[official]` |
@@ -352,7 +355,7 @@ Frameworks and status `[VS]` (versions in `engineering-architecture.md`):
 | TestEZ | Legacy, no recent development | Keep existing suites only |
 | Lune | Pre-1.0 standalone Luau runtime | Pure-logic tests on every push (`lune run test`), build scripts |
 | `StudioTestService` | Studio only; the `Execute…` calls need plugin security: `ExecutePlayModeAsync`, `ExecuteRunModeAsync`, `ExecuteMultiplayerTestAsync` (1–8 clients, returns the value the server passes to `EndTest`), `AddPlayers`, `GetTestArgs`, `EndTest`, `LeaveTest` `[official]` | Scripted multi-client, staggered join, leave-during-trade tests |
-| `VirtualInput` | From `UserInputService:CreateVirtualInput()` (check for `nil`); mouse, key, pointer, text; own UI only (CoreGui throws) `[official]` | Click-through tests of real buttons |
+| `VirtualInput` | `UserInputService:CreateVirtualInput()` can return nil. Test your own UI. The 18 Dec 2026 reference includes `SendTouch` for gestures. Check availability and match `ScreenInsets` to your coordinates `[official]` `[VS]` | For a pinch, give each finger a different positive ID. Send Begin, Change and End for each. Wait a frame before checking. Stop if the game loses input or CoreGui owns it |
 | `StudioDeviceSimulatorService` | Scriptable device, resolution, DPI, orientation `[official]` | Cross-device and rotation regression |
 | Open Cloud Luau Execution | Headless, no physics, 5-minute limit | In-engine suites in CI against a place version |
 | Coverage | `ScriptContext:EnableCoverage(instance)` and `GetCoverageStats()` (per-line and per-function hits), plugin or Open Cloud security only `[official]` | Finding untested branches in services |
@@ -438,6 +441,10 @@ Make UI testable: stable names (`Buy_Sword`), state exposed as attributes so tes
 - [ ] Release checklist run; first-hour triage owner named.
 
 ## Sources
+
+- Touch testing (read 2026-12-28) https://create.roblox.com/docs/reference/engine/classes/VirtualInput
+
+- Live session debugging and linting (read 2026-12-28) https://devforum.roblox.com/t/5022158 · https://create.roblox.com/docs/production/analytics/observability · https://create.roblox.com/docs/release-notes/release-notes-750
 
 Accessed 2026-11-11. `Roblox/creator-docs` at commit 7cbffff (2026-11-10).
 

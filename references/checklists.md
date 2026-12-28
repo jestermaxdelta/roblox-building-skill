@@ -1,6 +1,8 @@
 # Consolidated checklists and ship gates
 
-Each topic reference ends with its own detailed gate; this file is the short version to run at each phase (phases in `references/workflow-phases.md`, standing rules in `references/decision-rules.md`, file map in `references/INDEX.md`). Items marked (HR) enforce a house rule. Quality is scored with the rubric the owning guide defines; this file names the rubric and its pass mark and does not restate criteria.
+Review a Roblox game at each stage of development, from the first idea through release and live updates. Each topic guide has a more detailed checklist.
+
+See `references/workflow-phases.md` for phases, `references/decision-rules.md` for standing rules and `references/INDEX.md` for the file map. Items marked (HR) enforce a house rule. Quality is scored with the rubric the owning guide defines; this file names the rubric and its pass mark and does not restate criteria.
 
 Two entry points. Building from scratch: run Gate 0 → Gate 5 in order. Levelling up an existing game: run Gate A first; it tells you which of Gates 0–5 to re-run and in what order, and every change it produces ships through the live-change items at the end of Gate A.
 
@@ -124,7 +126,7 @@ Tooling
 - [ ] No offers in the first 10 minutes, before the first win, on loading, or during combat; ≥ 8 min between offers, ≤ 3 per session, ≤ 1 starter pack per day, 24 h suppression after two dismissals; offers ≤ 25% of the screen with an X, never stacked, no sound stings.
 - [ ] Rewarded-video rewards fixed, opt-in, never a gate; eligibility met.
 - [ ] A free alternative sits next to every paid shortcut.
-- [ ] Content Ratings Questionnaire truthful; rating-raising features deliberate; no playable gambling; a Kids & Select game has accepted its IARC rating (needed in Australia from 26 Jan 2027).
+- [ ] Content Ratings Questionnaire truthful; rating-raising features deliberate; no playable gambling; for Kids and Select, verify the assigned Australian IARC rating and deadline in `community-moderation-safety.md` §3.
 - [ ] All user-generated text filtered on the server; player text that is not chat limited to one submission per player per minute on the server.
 - [ ] Social rewards (group join, like, favourite, friend join) are bonuses only: no progress, product or content gated on them; group join verified server-side; shown after the first win; nothing about them in title, thumbnail or description.
 - [ ] Thumbnails and video follow policy (no spoken audio, real footage or ad text in video).
@@ -207,7 +209,7 @@ Detail in `references/growth-and-marketing.md`.
 - [ ] One share link per channel and per creator; creatives are real captures of the game and match the first minute.
 - [ ] (HR) No giveaway, Robux or "free" wording in title, thumbnails or description; social rewards stay bonuses after the first win; no restarting countdowns or false scarcity in event marketing.
 - [ ] No URLs, invite codes or handles in-game; social links only on the details page; paid creator content disclosed.
-- [ ] Qualify for Kids and Select spend (the 100-play gate; the objective was called Engagement) has its own budget; the campaign stops by itself at the threshold.
+- [ ] The Roblox Kids and Select campaign has its own budget. Verify qualifying progress in Manage Audience. See `growth-and-marketing.md` §3 for the other goals.
 - [ ] Soft launch done with "Exclude from recommendations" on: 85%+ of new players reach the first reward within 60 s, no step in the first 3 minutes loses over 15%, median first session 10+ min.
 - [ ] Ad and share-link joins tagged through LaunchData; cohort value computed per unique user, not per play.
 - [ ] Server size fits current CCU; the loop works with one to three players.

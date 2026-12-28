@@ -1,6 +1,8 @@
 # Engineering architecture, Luau standards and tooling
 
-What this is: the client-server model, project architecture, Luau standards, toolchain, testing, CI and Studio MCP working rules. Open it when setting up a project or choosing tools, or jump to "Level-up audit" to assess and untangle an existing codebase. Distilled from knowledge-base sections 4.1, 4.2, 4.3 and 4.10; tool versions, MCP tools and Open Cloud limits re-checked on 2026-11-11 (GitHub repositories and their changelogs, `Roblox/creator-docs`, create.roblox.com). Snippets are unexecuted sketches to adapt. Tags: `[official]`, `[community]`, `[VS]` version-sensitive, `[house]`.
+Organise a Roblox codebase, split client and server responsibilities, choose Luau tools and set up testing, deployment and Studio MCP access.
+
+Open it when setting up a project or choosing tools, or jump to "Level-up audit" to assess and untangle an existing codebase. Distilled from knowledge-base sections 4.1, 4.2, 4.3 and 4.10; tool versions, MCP tools and Open Cloud limits re-checked on 2026-11-11 (GitHub repositories and their changelogs, `Roblox/creator-docs`, create.roblox.com). Snippets are unexecuted sketches to adapt. Tags: `[official]`, `[community]`, `[VS]` version-sensitive, `[house]`.
 
 Contents: Start here by level · Client-server model essentials · Project architecture · Luau standards · Toolchain · Testing · CI/CD with Open Cloud · Runbook: shipping an update to a live game · AI agents and the Studio MCP · Level-up audit · Review gate · Sources
 
@@ -176,6 +178,18 @@ Rojo when the filesystem is the source of truth (git, CI, AI agents, non-script 
 
 Luau Execution API: `POST /cloud/v2/universes/{universeId}/places/{placeId}/luau-execution-session-tasks` with `{ "script": "...", "timeout": "300s" }`; poll until `COMPLETE` or `FAILED`. Limits `[official]`: 4 MB script, 5 minutes, 4 MB return JSON, 450 KB of logs (older lines dropped), 100 MiB binary input valid 15 minutes, 10 unfinished tasks per place (then HTTP 429), 5 task creations a minute per key owner, results kept 24 hours. No physics and no auto-run scripts. DataModel changes stay local to the task unless the script calls `AssetService:SavePlaceAsync` (the page's summary says this; its task description still says changes cannot be persisted, so test it). DataStore calls hit real data: point CI at a test universe.
 
+**Place downloads** `[official]` `[VS]` (11 Dec 2026). Studio offers local Roblox Archives (`.rbx`), with cloud saves planned to start switching in mid-January 2027. Before then, round-trip a test archive through your downloader and backup restore. Check for the ZIP container and `manifest.jsonl`. A parser that expects only `.rbxl` or XML must preserve an unknown download intact and report the unsupported format. Keep the existing readers for older versions.
+
+**Stateful CI** `[official]` `[VS]` (17 Dec 2026). The Open Cloud Game Server API beta can run successive checks on the same server. Pin a dev place version, start `TEAM_TEST`, collect the scripts' results and logs, then stop your server even if a check fails. Up to five Team Test servers per place can run at once. `TEAM_CREATE` attaches to the shared editing session and can change the place. Keep it out of test jobs.
+
+**External automation** `[official]` `[VS]` (4 and 17 Dec 2026). Open Cloud now covers inventory reads and more game management operations. Look up the specific endpoint, its allowed authentication and required scopes before adding a job. For inventory reads use the inventory read permission. Keep API keys in the runner's secret store. Treat a private or unavailable inventory as unknown.
+
+**Check external integrations** `[official]` `[VS]` (8–18 Dec 2026). For user consent use the official OAuth flow. Move tools that rely on website responses to supported Open Cloud operations.
+
+- The listed Presence and promotion-channel reads require authentication from 14 Dec 2026, favourites from 8 Jan 2027 and inventory reads from 15 Jan. Treat HTTP 401 as a failed lookup. Never replace a saved list with an empty one on failure.
+- From 12 Jan 2027 the old game pass list, batch and product-info responses lose creator data. Fetch the pass through Open Cloud and read the owning universe's creator.
+- New game IDs switch to non-sequential allocation on 14 Jan 2027. Treat `game.GameId` as an opaque universe identifier. Sort by creation time when showing recent projects. Existing IDs stay valid.
+
 Place publishing: `PATCH https://apis.roblox.com/assets/v1/assets/{placeId}` with `request={"assetId":<placeId>,"assetType":"Place","published":true}` and `fileContent` (`.rbxl` as `application/octet-stream`); poll `GET /assets/v1/operations/{id}`. Key needs assets Read and Write.
 
 Pipeline: on every PR run `rokit install`, `wally install` + lock diff, `selene src`, `stylua --check src`, `rojo sourcemap`, `luau-lsp analyze`, Lune unit tests. On merge: `rojo build -o game.rbxl`, publish to a test place in a separate test universe, run in-engine tests. On release tag: publish to production with a manual approval, then run Restart Servers ("outdated versions only", with a delay) when the release changes saved data or remote payloads: the runbook below. Keys live in CI secrets, scoped to one universe and minimum permissions, created on a dedicated automation account with an IP allowlist and an expiry (networking-and-security.md).
@@ -191,7 +205,7 @@ Publishing does not move players: old and new servers run side by side until old
 3. **Cross-place messages are versioned contracts.** Teleport data, MemoryStore tickets and MessagingService payloads carry a `v` field; receivers accept the current and previous version.
 4. **Features ship dark** behind a Configs flag and are switched on after the restart completes. A published config reaches servers in roughly 15 s to 1 min, and a `ConfigSnapshot` never updates itself: listen for `UpdateAvailable`, then `Refresh()` (kill-switch sketch in gameplay-systems-cookbook.md).
 5. **Multi-place order:** publish the receiving place (match, dungeon) first and restart its outdated servers with a short delay (5–10 minutes); then publish the sender (lobby) with a longer bleed-off (15–30 minutes); then flip the flag; drop the old version next release.
-6. **Restart** from Creator Hub > Configurations > Server management (or Open Cloud): "Restart only servers with outdated versions", plus "Delay server restart" of 1–60 minutes. Roblox stops matchmaking into those servers (invites and teleports can still enter), waits, then teleports each old server's players together to a new one `[official]`.
+6. **Restart** from Server Management (`studio-workflow.md` §4) or Open Cloud: "Restart only servers with outdated versions", plus "Delay server restart" of 1–60 minutes. Roblox stops matchmaking into those servers (invites and teleports can still enter), waits, then teleports each old server's players together to a new one `[official]`.
 7. **Drain** when `game.ServerRestartScheduled(restartTime, source, attributes)` fires `[official]`: warn players with a countdown, save everyone once early, refuse new trades, stop enqueuing matchmaking tickets, and start no round that cannot finish before `restartTime`. `source` is `DeveloperUpdate` for your restarts and `RobloxMaintenance` (with empty attributes) for Roblox's, so the handler needs a default policy.
 8. **Watch** the Error Report ("New errors since" this version), load-failure counters and the Performance dashboard for an hour, with a crash-rate alert set beforehand (performance.md); compare session length and next-day return of players moved by the update with a normal day `[lihfolk]`.
 9. **Emergency.** A bad update with no data impact: revert in Version History, publish, restart outdated servers with a 1–5 minute delay. If the bad build wrote data, rolling code back does not roll data back: fix forward, or ship the rollback build with a reader that tolerates the new fields (incident runbook in data-and-purchases.md).
@@ -215,29 +229,29 @@ A single-place game with no schema change and no long activities can simply publ
 
 ## AI agents and the Studio MCP `[VS]`
 
-Studio has a built-in MCP server `[official]`: Assistant > … > Manage MCP Servers > "Enable Studio as MCP server"; stdio transport; quick connect for Claude Code, Claude Desktop, Cursor, VS Code, Codex CLI, Gemini CLI and Antigravity. Commands: Windows `cmd.exe /c %LOCALAPPDATA%\Roblox\mcp.bat`, macOS `/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP`. If tools do not appear, restart Studio and the client, check the command path and the config JSON, and look for the green connected-clients indicator under "Enable Studio as MCP server". The older open-source `Roblox/studio-rust-mcp-server` is no longer developed (its README points to the built-in server). Every call takes a `studio_id` from `list_roblox_studios`.
+Studio has a built-in MCP server `[official]`: Assistant > … > Manage MCP Servers > "Enable Studio as MCP server"; stdio transport; quick connect for Claude Code, Claude Desktop, Cursor, VS Code, Codex CLI, Gemini CLI and Antigravity. Commands: Windows `cmd.exe /c %LOCALAPPDATA%\Roblox\mcp.bat`, macOS `/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP`. If tools do not appear, restart Studio and the client, check the command path and the config JSON, and look for the green connected-clients indicator under "Enable Studio as MCP server". The older open-source `Roblox/studio-rust-mcp-server` is no longer developed (its README points to the built-in server). For the headless early access setup and save checks, see `studio-workflow.md` §9.
 
 | Group | Tools (docs, 2026-11) |
 |---|---|
 | Scripts | `script_read` (whole or line range), `multi_edit` (several edits in one call; creates the script if the path is missing), `script_search` (fuzzy name, 10 results), `script_grep` (50 matches at most) |
 | DataModel | `search_game_tree`, `inspect_instance`, `execute_luau` (`datamodel_type` Edit, Client or Server) |
 | Playtest | `get_studio_state`, `start_stop_play`, `get_console_output`, `screen_capture` (optional camera position; can record video during a playtest since 20 Nov 2026), `character_navigation`, `user_keyboard_input`, `user_mouse_input`. A paused MicroProfiler capture and `SceneAnalysisService` data are also readable through the server `[official]` |
-| Place | `save_place` (saves a version with a note; never publishes; only with the user's go-ahead), `submit_feedback` |
+| Place (16 Dec 2026) | `list_place`, `open_place`, `close_place`, `save_place` (with approval, never publishes), `submit_feedback`. After opening, confirm the new `studio_id` against `list_roblox_studios` |
 | Delegation and docs | `subagent` (`explore`, `playtest`), `http_get` (allow-listed Roblox docs), `skill` |
 | Assets | `upload_image`, `store_image`, `insert_asset`, `search_asset`, `generate_mesh`, `generate_material`, `generate_procedural_model`, `generate_avatar`, `generate_animation`, `wait_job_finished` |
-| Open Cloud | `open_cloud_invoke`: calls Open Cloud with no API key, limited to the scopes the user enabled for this game (levels Safe, Balanced, Full access; each game starts at Balanced) |
+| Open Cloud (3–17 Dec 2026) | `open_cloud_invoke` uses granted scopes including supported legacy APIs without a separate API key. Open the Roblox place first. Check the endpoint and permission each time because new scopes appear as they ship |
 
 Working rules:
 
 1. Connect, then orient: `list_roblox_studios`, confirm the target place, `get_studio_state`, and find out who owns the files (Rojo, Script Sync or Studio).
 2. Explore before editing: `search_game_tree`, `inspect_instance`, `script_search`, `script_grep`. `script_grep` stops at 50 matches, so for a whole-game scan use an `execute_luau` sketch (the audit sections of this skill). Fix every copy, not the first one found.
-3. Edit source in Edit mode. Play-mode changes are discarded; `execute_luau` runtime changes do not persist in scripts. If Rojo owns the files, edit the files.
+3. Target Edit explicitly for persistent changes. For disposable probes target Server or Client during the test. If Rojo owns the files, edit the files. See `studio-workflow.md` §9.
 4. A write is not done until a read shows it, and a gameplay change is not done until a play session shows it: `script_read`, then `start_stop_play`, drive the character with `character_navigation` and the input tools, and check `get_console_output` and a `screen_capture`.
 5. Modify what exists; never add parallel copies; preserve the hierarchy.
 6. `execute_luau` freezes Studio until it yields; batch about 1,000 items per `task.wait()`. `require` in Edit context gives fresh module state. Never publish, save or delete unasked. Stop after the same error repeats twice.
 7. House rules override convenient tools: never ship visible 3D content or animation from `generate_procedural_model`, `generate_mesh`, `generate_avatar`, `generate_animation`, `insert_asset` or `search_asset`. Visible assets come from the Blender pipeline (art-pipeline-blender.md); `open_cloud_invoke` with `asset:read` and `asset:write` and an approved upload folder is the sanctioned way to upload those exports. The generators are acceptable only for throwaway experiments that never reach the shipped place.
 8. Verify APIs with `http_get`, `https://create.roblox.com/docs/llms.txt` or the `.md` page versions; do not guess.
-9. Permissions are per person and per game. Ask the user to enable a scope; never work around a refusal. "Save & load data" makes `execute_luau` hit live DataStores, and publishing, monetisation, ban and secret scopes act on the live game: use a test universe.
+9. **Check the scope of a permission** `[official]` (16 Dec 2026). Use `get_permissions` before work. Start Page > MCP > Permissions covers defaults and individual games. Some grants cover **every accessible game**. Read the warning beside each grant. `request_permission_change` asks for approval in Studio. Stop on refusal. Isolate tests in a dev universe, especially for saves, purchases, bans and publishing.
 
 OpenGameEval (Roblox's agent benchmark, `Roblox/open-game-eval`): the best Pass@1 on its 87-task set was 50.3% at the 2026-10-05 leaderboard (read), so half of first attempts at a Studio task fail; rules 2 and 4 address the usual causes, under-exploration and fixing one copy of several `[house reading]`.
 
@@ -325,6 +339,14 @@ print(byPlace, legacy) -- Workspace/Script above zero means scripts inside model
 Grep `references/knowledge-base.md` for `## 4.1`, `## 4.2`, `## 4.3` and `## 4.10`.
 
 ## Sources
+
+- Web API changes and game IDs (read 2026-12-28) https://devforum.roblox.com/t/62889/128 · https://devforum.roblox.com/t/62889/129 · https://devforum.roblox.com/t/5038569 · https://create.roblox.com/docs/cloud/reference/features/game-passes · https://create.roblox.com/docs/cloud/reference/features/inventory · https://create.roblox.com/docs/cloud/reference/features/universes
+- Third-party tools and consent (read 2026-12-28) https://devforum.roblox.com/t/5027773 · https://create.roblox.com/docs/cloud/auth/oauth2-overview
+
+- API coverage and inventory (read 2026-12-28) https://devforum.roblox.com/t/5014767 · https://devforum.roblox.com/t/5035761 · https://create.roblox.com/docs/cloud/guides/inventory
+
+- Archives and server automation (read 2026-12-28) https://create.roblox.com/docs/format/rbx · https://devforum.roblox.com/t/5027517 · https://devforum.roblox.com/t/5035788
+- MCP and permission scope (read 2026-12-28) https://create.roblox.com/docs/studio/mcp · https://create.roblox.com/docs/studio/mcp-open-cloud · https://devforum.roblox.com/t/5014640 · https://devforum.roblox.com/t/5035671 · https://create.roblox.com/docs/release-notes/release-notes-750
 
 Accessed 2026-11-11. `Roblox/creator-docs` at commit 7cbffff (2026-11-10).
 

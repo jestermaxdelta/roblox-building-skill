@@ -1,6 +1,8 @@
 # Animation and rigs: Blender to Roblox
 
-What this is: the rigging and animation reference for a game whose models all come from Blender (house rule 1): rig choice, Blender rig rules, the clip pipeline, timing charts, playback, markers, replication, NPC scale, procedural layers, bugs and budgets. Open it before the first rig is built, when a clip looks or replicates wrong, or when auditing a live game's `stepAnimation` cost. It extends `references/art-pipeline-blender.md` (static meshes, export scripts, upload) and does not repeat it. Viewed examples, breakdowns, rigs and tools: `references/visual-library/animation.md`.
+Build a Roblox rig in Blender, export animation clips and check timing, markers and replication. Diagnose playback bugs and profile NPC animation costs.
+
+All models come from Blender (house rule 1). Open it before the first rig is built, when a clip looks or replicates wrong, or when auditing a live game's `stepAnimation` cost. It extends `references/art-pipeline-blender.md` (static meshes, export scripts, upload) and does not repeat it. Viewed examples, breakdowns, rigs and tools: `references/visual-library/animation.md`.
 
 Tags: `[official]` Roblox docs, `[community]` forum practice, `[lihfolk]` adapted from LihFolk Vault V2 (measured in one live action game, October 2026, not Roblox-documented), `[house]` house estimate, `[VS]` version-sensitive: re-check at create.roblox.com/docs.
 
@@ -25,16 +27,23 @@ Three joint classes are animated by the engine `[official]`:
 | Joint | Moves | Notes |
 |---|---|---|
 | `Motor6D` | A rigid part relative to its parent part: `Part0.CFrame * C0 * Transform = Part1.CFrame * C1` | The Animator writes `Transform` each frame. Animate through `Transform`, never by editing `C0`/`C1` per frame |
-| `AnimationConstraint` | Same, through two Attachments; can also run force-limited (`IsKinematic = false`) for ragdolls and arm strength | Replaces Motor6D in R15 player characters under `StarterPlayer.AvatarJointUpgrade`: live since January 2026, `Default` means on since Phase 2 (May 2026), and the opt-out is due to be removed (targeted for the end of 2026) `[official][VS]`. `IsA("Motor6D")` is false; `C0`, `C1`, `Part0`, `Part1` are read-only aliases and writing them errors. Never move `RigAttachment.CFrame`: retargeting depends on it |
+| `AnimationConstraint` | Same, through two Attachments; can also run force-limited (`IsKinematic = false`) for ragdolls and arm strength | Used in engine-created R15 avatars under Avatar Joint Upgrade `[official][VS]`. `IsA("Motor6D")` is false; `C0`, `C1`, `Part0`, `Part1` are read-only aliases and writing them errors. Never move `RigAttachment.CFrame`: retargeting depends on it |
 | `Bone` | Vertices of a skinned MeshPart; a Bone is also an Attachment | `Bone.WorldCFrame` is the rest pose; read `TransformedWorldCFrame` for the animated position |
 
 Clips bind by name: a pose named `RightUpperArm` drives the joint whose child part (or Bone) has that name. Keys for names the rig lacks are ignored without a warning `[lihfolk]`, which is why one clip set can drive a family of rigs and why a renamed part silently stops moving.
+
+**Migration test before 18 Feb 2027** `[official]` `[VS]` (announced 1 Dec 2026). Roblox plans to remove `StarterPlayer.AvatarJointUpgrade` and the R15 opt-out. Existing models containing `Motor6D` keep their joints. In a test copy enable the upgrade, spawn an engine-built R15 avatar, then equip, ragdoll, recover and respawn. Repeat with a custom rig. Check both clients.
+
+- Look up the animated joint by class. A body joint can also have a `BallSocketConstraint`. Check rigid accessories for `AccessoryRigidConstraint` where scripts expect `AccessoryWeld`.
+- Test custom offsets with the production simulation settings. For a bound simulation apply `AnimationConstraint.Transform` in the callback and keep the intended offset separately. Avoid compounding when animation evaluation is throttled.
+- **Movement test** (8 Dec 2026, Studio beta). In the AvatarAbilities Character Controller Library beta, compare Classic Movement and High-Fidelity in Avatar Settings > Movement. Both use animation graphs in this beta. High-Fidelity adds motion matching and root motion. Compare stopping distance, tight turns and jump timing on the same course before changing the controller.
+- **Spawn test** (8 Dec 2026). Plus spawn effects are on by default. Test the opening camera and respawns with an equipped effect. For a conflict use File > Avatar Settings > Enable Spawn Effects.
 
 | Rig | What it is | Use for | Avoid when |
 |---|---|---|---|
 | R15 (standard) | 15 MeshParts, fixed names, `Root > HumanoidRootNode > LowerTorso > UpperTorso > Head / arms / legs` `[official]` | Player avatars; humanoid NPCs that should reuse avatar clips, emotes, accessories and layered clothing | You need a non-human silhouette |
 | R15 (advanced) | Same plus up to 37 optional joints: 15 per hand, Spine, Chest, two clavicles, HeadBase, `LeftToeBase`/`RightToeBase` (2026 names; Pelvis and Toes were renamed) `[official][VS]` | Hero NPCs and avatars needing hands and shoulders | Crowd NPCs on a 3 GB phone |
-| R6 | 6 parts, legacy | Only when the game's identity is R6. `Workspace.AvatarUnificationMode` (the R6-to-R15 adapter) is marked deprecated with "R6 avatars always load as R6 rigs" `[official][VS]` | New games: no layered clothing, no dynamic heads, no IK-ready limbs, a separate clip library |
+| R6 | 6 parts, legacy | Only when the game depends on R6. Roblox removed `Workspace.AvatarUnificationMode` and its enum from the docs on 19 Dec 2026. Inspect the spawned rig instead of assuming the adapter is available `[official]` `[VS]` | New games that need layered clothing or IK-ready limbs |
 | Custom part rig | Separate Blender meshes joined by Motor6Ds | Hard-surface creatures, robots, weapons, doors, vehicles' moving parts. Default for anything rigid `[lihfolk]` | Organic bending is the point |
 | Skinned (bone) rig | One mesh, armature, weights | Organic creatures, tails, wings, cloth, faces | Limbs must collide or be raycast (see below) |
 | Hybrid | Skinned body, rigid props on `RigidConstraint` to a socket Bone `[official: RigidConstraint accepts Bones]` | Most finished characters | n/a |
@@ -110,6 +119,7 @@ Export settings (pin the Blender version; option names drift):
 4. **Import.** Clip Editor (Avatar tab) > ⋯ > Import > From File on the matching rig in Studio `[official]`. The importer released on 31 March 2026 shares the 3D Importer code path, reads FBX and glTF, imports every clip in the file, saves each to `ServerStorage/RBX_ANIMSAVES` under its clip name (Load swaps between them) and asks whether to keep the file's or the rig's rest pose; reimport is not yet supported `[official][VS]`. Or import model and clips together with the 3D Importer (Rig Type R15 / Custom / No Rig).
 5. **Finish in the Clip Editor.** Set looping and priority, add event markers (Blender markers do not arrive), rename the final keyframe `End` only for clips that replace default character animations `[official]`. Optimize Keyframes (⋯ menu) thins keys with a preview slider `[official]`.
 6. **Publish** to Roblox with Creator = the user or group that owns the game `[official]`. Automation: the Open Cloud Assets API accepts asset type Animation as `.rbxm`/`.rbxmx` (`model/x-rbxm`) `[official][VS]`. Today a new version published to an animation id updates every game that references it. Announced timeline (earliest dates) `[official][VS]`: from December 2026 an id can pin a version (`rbxassetid://id&version=n`); from 31 March 2027 an unpinned animation id keeps loading the version current on that date, so later versions reach a game only through a pinned id or `AssetService:GetLatestVersionUriAsync()`.
+   - Plugin import `[official]` `[VS]` (release 751, 15 Dec 2026). Check for `SerializationService:ImportAnimationsFromBufferAsync` before using it to import an editable FBX or self-contained glTF/GLB clip. Keep the ordinary Studio import path for builds without it.
 7. **Record** id, length, loop flag, ground speed and marker times in one generated module (`Shared/Config/Animations.luau`). Never hand-type ids in scripts.
 8. **Verify** with a calibration clip (right arm +90° forward, torso +30° yaw left) once per export route `[lihfolk]`, then in a published test place with two clients. Studio alone proves nothing: temporary ids from `AnimationClipProvider:RegisterAnimationClip` and `KeyframeSequenceProvider:RegisterKeyframeSequence` "cannot be used outside of Studio" `[official]`.
 9. **Strip.** Delete saved `KeyframeSequence`/`CurveAnimation` sources (`ServerStorage/RBX_ANIMSAVES`, each rig's `AnimSaves`) from the shipped place; a published clip costs no instances.
@@ -452,7 +462,7 @@ Solid props that animate (house rule 2): the server owns collision truth. It mov
 | A limb flips or rotates the long way round | Rotation between two keys exceeds about 120° or is exactly 180°, or generated data has an Euler wrap | Add a breakdown key; blend as CFrames |
 | One-key hitch to the rest pose; easing feels backwards | Joint hole (joint missing from a key); legacy `Cubic` or easing set on the arriving key | Key all owned bones on key poses; `CubicV2`, easing on the key that starts the segment |
 | Character does not travel or lift, or plays turned 180° after a GLB import | Motion or the importer's axis correction sits on the unapplied top-level root pose `[lihfolk]` | Key the root's first child; calibration clip once per export route |
-| Root motion snaps back at clip end | Roblox has no engine root motion: the clip moved the body, not the `HumanoidRootPart` `[community]` | Animate in place and move the root in code from a travel curve, between `MoveStart`/`MoveEnd` markers |
+| Root motion snaps back at clip end | An ordinary in-place controller played a clip that moved the body relative to `HumanoidRootPart` `[community]` | Animate in place and move the root in code from a travel curve, between `MoveStart`/`MoveEnd` markers |
 | Shoulders crumple or vertices spike to the origin in Roblox, fine in Blender | More than 4 influences, unnormalised or missing weights | Limit Total 4, Normalize All, run the rig validator, re-export |
 | Feet slide | Playback rate not matched to ground speed, or a walk clip at run speed | `rate = speed / groundSpeed`; author a gait for the common speed |
 | Feet hover or sink on scaled characters | Clip translations do not follow Humanoid body scale; `Model:ScaleTo` multiplies them `[lihfolk]` | Author translations for the scale method in use; test at real size; check `Workspace.Retargeting` |
@@ -472,7 +482,7 @@ Debug order for anything else: print the track's id and `Length`; dump `Animator
 - Resolved 2026: multi-clip FBX and glTF import is official in the Clip Editor importer. `performance.md` and knowledge-base 5.9 still describe one track per FBX, which remains the documented avatar-asset route. Keep the calibration clip per export route: the importer beta shipped a 180° rotation bug, fixed before release `[official]`.
 - Conflict: "create the Animator on the server" (Animator reference) versus "create the Animator on the client" (performance docs). Both hold: a server-created Animator is required for replication; a client-created one is the documented way to keep NPC animation local. Likewise "cache tracks" (Animator reference) versus "do not cache" (server authority techniques): cache everywhere except inside server-authority simulation code.
 - Conflict: LihFolk's interpolation model (rotation-vector blending between unevenly spaced keys, 0.3 s end fade, unapplied top-level pose) is measured, not documented. Adopted only as authoring guards (turn limits, end poses near idle, root motion on the first child).
-- Open `[VS]`: the date the Avatar Joint Upgrade opt-out disappears (announced target: end of 2026); whether client-played tracks on client-owned non-character models replicate; marker timing on throttled remote rigs; a bug report, acknowledged by staff as a known issue (September 2026), that `Transform` writes in `PreSimulation` are ignored while a track plays under `UseFixedSimulation`, which server authority requires (fix promised through a new API: test procedural layers under that setting); the 256-track limit (engine warning text, not in the reference).
+- Open `[VS]`: whether client-played tracks on client-owned non-character models replicate; marker timing on throttled remote rigs; a bug report, acknowledged by staff as a known issue (September 2026), that `Transform` writes in `PreSimulation` are ignored while a track plays under `UseFixedSimulation`, which server authority requires (fix promised through a new API: test procedural layers under that setting); the 256-track limit (engine warning text, not in the reference).
 
 ## Review gate
 
@@ -490,6 +500,11 @@ Debug order for anything else: print the track's id and `Length`; dump `Animator
 - [ ] Tested in a published place with two clients and on a 3 GB Android phone; `stepAnimation` and `updateInvalidatedFastClusters` within budget.
 
 ## Sources
+
+- R6 adapter reference removal (read 2026-12-28) https://github.com/Roblox/creator-docs/commit/ee698cc691486d4f20a726559c1bcf5b1940e3ef
+
+- Joint migration, movement and spawn effects (read 2026-12-28) https://devforum.roblox.com/t/5011479 · https://devforum.roblox.com/t/5023799 · https://devforum.roblox.com/t/5022561 · https://create.roblox.com/docs/release-notes/release-notes-749
+- Clip import and asset timeline (read 2026-12-28) https://create.roblox.com/docs/release-notes/release-notes-751 · https://devforum.roblox.com/t/4977769
 
 Accessed 2026-11-10; DevForum, docs commit 7cbffff and external pages read at source 2026-11-11. Short `/t/<id>` links are on devforum.roblox.com. Per-reference evidence and viewed images: `visual-library/animation.md`.
 

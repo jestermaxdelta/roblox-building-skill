@@ -1,6 +1,8 @@
 # Learning paths: detect the developer's level, adapt, and route
 
-How Claude works out whether it is helping a beginner, an intermediate or an expert Roblox developer, how the answer changes for each, and the path each one follows: a first hour to first shipped game on-ramp, a ladder from "working" to "good", and the tracks for scaling a live game. Open it at the start of any session where the developer's level is unknown, whenever an answer lands too basic or too advanced, when someone asks "where do I start" or "what should I learn next", and when sizing a project to a time budget. Terms are defined in `references/glossary.md`; Studio mechanics in `references/studio-workflow.md`. Tags: `[official]` creator docs, `[community]` forum, Reddit and blog practice, `[lihfolk]` adapted from LihFolk Vault V2, `[house]`, `[VS]` version-sensitive.
+Choose a Roblox development path for a beginner, intermediate or experienced creator, from a first hour in Studio to scaling a live game.
+
+Open it at the start of any session where the developer's level is unknown, whenever an answer lands too basic or too advanced, when someone asks "where do I start" or "what should I learn next", and when sizing a project to a time budget. Terms are defined in `references/glossary.md`; Studio mechanics in `references/studio-workflow.md`. Tags: `[official]` creator docs, `[community]` forum, Reddit and blog practice, `[lihfolk]` adapted from LihFolk Vault V2, `[house]`, `[VS]` version-sensitive.
 
 ## Start here by level
 
@@ -90,7 +92,7 @@ Plenty of Roblox developers started at your age, and nothing below stops you fro
 | Can I publish? | Saving and publishing to your own account keeps the game private to you. Releasing it to other people requires you, the creator, to complete an age check (facial age estimation or ID; government-ID verification is 13+ only). The docs read here state no minimum age for releasing a game, and do not say whether a creator under 13 needs a parent's consent for the age check: ask a parent and check the help centre |
 | Who can play it before a public release? | Up to 10 early testers (File > Invite early testers). By your age: 9–12 may invite ages 9–15; 13–15 may invite ages 9–17; trusted friends of any age can also be invited (under-9 testers need a parent's approval). Studio asks you to complete the age check when you send the first invite. The docs list no early-tester option for creators under 9. This is the easiest way to get classmates into a first game |
 | Who can play after a basic public release? | Players who are age-checked 16 or older, and your trusted friends. So your own friends under 16 will not find the game publicly yet unless they are trusted friends or early testers. That is normal for every new game, not a penalty for your age |
-| How does a game reach players under 16? | Verification of your account (facial age estimation is the route for creators under 18), 2-step verification, the full Content Ratings Questionnaire (the renamed maturity questionnaire, 11 Nov 2026), and either a Roblox Plus or Premium subscription held for 2 months or a one-time refundable fee of 1,000 Robux; then the game must collect 100 unique plays (250 until 19 Nov 2026) from "highly engaged", age-checked 16+ players within 60 days. A first learning game does not need this. Do not pay the fee or buy a subscription for it without a parent deciding with you |
+| How does a game reach players under 16? | See `studio-workflow.md` §4 for verification, ratings and the Kids and Select evaluation. A first learning game does not need this. Do not pay a fee or buy a subscription for it without a parent deciding with you |
 | Can I work with a friend in Team Create? | Both of you need an age check. By default you can share a session only with compatible ages: under 9 with under 13; 9–12 with under 16; 13–15 with ages 9–17. Someone outside your band must be a trusted friend, or a linked parent must allow it in parental controls. Trusted-friend requests from under-13 accounts need a parent's approval |
 | Can I earn money? | Cashing out through DevEx requires being at least 13 and having 30,000 earned Robux, plus tax forms and your legal name. Treat money as a later, parent-involved step (`references/team-business-legal.md`) |
 
@@ -274,7 +276,7 @@ Climb in order. Each rung protects the ones above it: sending players, or money,
 | 10. Monetisation | Default product set trimmed to fit; offer gate in code; receipts tested live; policy gate passed | monetization-and-policy.md, checklists.md Gate 3 |
 | 11. Polish | A written style bible and no engine defaults left; juice tiers on the core verb; UI motion on tokens; mix, music and lighting preset; animation where the verb needs it | `art-direction-and-quality-bar.md`, game-craft.md, `vfx-and-juice.md`, `vfx-recipes.md`, `ui-motion-and-feedback.md`, `audio-sfx-music.md`, `animation-and-rigs.md`, `lighting-and-atmosphere.md` |
 | 12. Retention and LiveOps | A reason to return tomorrow that is not a punishment; a weekly update day; a four-week plan | liveops-quests-retention.md |
-| 13. Discovery and launch | Icon and thumbnails pass the store-page rubric and are tested; metadata honest; launch checklist signed; growth only after the readiness gate | `icons-thumbnails-and-store-page.md`, analytics-and-discovery.md, growth-and-marketing.md, market-scan-2026-11.md |
+| 13. Discovery and launch | Icon and thumbnails pass the store-page rubric and are tested; metadata honest; launch checklist signed; growth only after the readiness gate | `icons-thumbnails-and-store-page.md`, analytics-and-discovery.md, growth-and-marketing.md, market-scan-2026-12.md |
 
 The usual intermediate plateau `[community]`: forum threads asking "I know the basics, what next" get the same answers: modules and structure, a data library, source control, then tooling. That is rungs 1 to 3. The step people skip is rung 5: most stalled games have adequate code and an untested first five minutes.
 
@@ -305,7 +307,7 @@ The file map is `references/INDEX.md` (one row per job, every guide, template an
 | Question as asked | Open |
 |---|---|
 | What does this word mean? | glossary.md |
-| What should I build? What is trending or saturated? | market-scan-2026-11.md, genre-playbooks.md, then `genres/<genre>.md` |
+| What should I build? What is trending or saturated? | market-scan-2026-12.md, genre-playbooks.md, then `genres/<genre>.md` |
 | Is my idea fun? How do I write it down? | design-foundations.md, process-and-playtesting.md, `templates/game-one-pager.md` |
 | My game exists. What do I fix first? | audit-existing-game.md, `templates/game-audit-report.md` |
 | Players leave in the first minutes | tutorial-and-onboarding.md (§14 repairs a live funnel), design-foundations.md §7 |

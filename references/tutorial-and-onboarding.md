@@ -1,6 +1,8 @@
 # Tutorials and onboarding: first-minute script, teaching patterns, guidance devices, step state, funnels
 
-The owner file for in-game teaching and the first-time user experience (FTUE): how to script the first minutes, which teaching pattern to use, how to build each guidance device cleanly, how to keep step state on the server, how to instrument and read the funnel, and how to repair a live game's onboarding. Open it when writing the first-minute script, building any tutorial or hint, and whenever first-play bounce or D1 is below benchmark. Neighbours: load, spawn and the next-goal HUD spec are in design-foundations.md §7.2–7.3; the loop spec, scorecard, Creator Analytics reading order and experiments are in core-loop-tuning.md; event limits are in analytics-and-discovery.md; viewed reference images, talks and modules are in visual-library/tutorials-and-onboarding.md.
+Design the first minutes of a Roblox game. Teach one action at a time, save progress on the server and use funnel data to find where players leave.
+
+Open it when writing the first-minute script, building any tutorial or hint, and whenever first-play bounce or D1 is below benchmark. Neighbours: load, spawn and the next-goal HUD spec are in design-foundations.md §7.2–7.3; the loop spec, scorecard, Creator Analytics reading order and experiments are in core-loop-tuning.md; event limits are in analytics-and-discovery.md; viewed reference images, talks and modules are in visual-library/tutorials-and-onboarding.md.
 
 Tags: `[official]` Roblox docs or staff posts; `[community]` forum threads, and outside-Roblox articles, talks and studies (named inline; single-developer numbers are labelled as such); `[lihfolk]` adapted from LihFolk Vault V2 (CC BY 4.0; its "reference project" is one anonymised production RNG combat game); `[VS]` version-sensitive, re-check at create.roblox.com/docs; `[house]` house rule or estimate.
 
@@ -344,7 +346,11 @@ return Tutorial
 
 Instrument `[official]` unless tagged:
 
-1. List 6–12 steps from the script, each a fact the server can observe. Step 1 is logged on join so the funnel starts there.
+1. List 6–12 steps the server can observe. Record arrival separately from the start of playable time. Start the tutorial funnel once the player can act.
+
+   **Test a delayed join** `[official]` `[VS]` (15 Dec 2026). While a pre-roll ad plays, `PlayerAdded` can fire and a character may spawn. Keep the player outside the active round. On the server check `player.Presence == Enum.PlayerPresence.Connected` now and watch `GetPropertyChangedSignal("Presence")` if still loading. Also wait for the required character and game state. Either can arrive first. Start once, disconnect on leave and never grant an advantage for waiting. Connected alone does not mean all streamed content is present.
+
+   In Studio's Player Emulator compare no ad, skip and full playback. Check for missed dialogue, overlapping audio, an expired timer and damage before control. Separate your join-to-ready losses from first-step losses. Check the platform counting window in `analytics-and-discovery.md` before comparing with Recommended For You.
 2. Log after the step is completed, from the system that knows. The docs' own sample lets the client report steps through a remote with a range check; server facts are cleaner `[house]`.
 3. Where a loss is suspected, split the step finer: "opened shop", "picked item", "bought" instead of "bought" `[community]`.
 4. Add custom events `TutorialHint` and `TutorialSkip` (CustomField01 = step id) and `FtueBeat` for time-to-beat. Append two survival steps after the last tutorial step ("played 1 more minute", "played 5 more minutes"): in one +1-speed game 75% finished the tutorial, 83% of those stayed one more minute and 43% of those five more, which put the fault after the tutorial, not in it `[community]`.
@@ -482,6 +488,8 @@ Score 0–2 per row from a screen recording of a fresh account on a phone. Pass 
 - [ ] Rubric scored at 16 or more with no zero in rows 1, 5, 8. Live game: the earliest weak step is named with its chart, one change shipped, cohorts compared.
 
 ## Sources
+
+- Join timing and pre-roll test (read 2026-12-28) https://devforum.roblox.com/t/5032249 · https://create.roblox.com/docs/reference/engine/classes/Player#Presence
 
 Accessed 2026-11-11. "(read)" = opened and read; "(viewed)" = image downloaded and looked at; "(oembed)" = video existence and author verified, not watched; "(search summary)" = seen only through search result text. Full annotated list with image links: visual-library/tutorials-and-onboarding.md.
 

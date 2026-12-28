@@ -1,6 +1,8 @@
 # Game craft: input feel, game camera, AI, procgen, save design
 
-What this is: the design-level guide to how a verb responds (feedback tiers, input budget, buffering, coyote time), the gameplay camera and its shake, kick and hit-stop module, NPC decision-making and pathfinding, seeded generation, and save design. Open it when a verb feels late or dead, when building a camera, an enemy, a generator or a save format. It also keeps the jump-metric derivation, pacing beat table and soft-lock check that `level-design-worldbuilding.md` points to.
+Tune Roblox controls, camera feedback and hit timing. Plan NPC decisions, pathfinding, seeded worlds and save points around how the game plays.
+
+Open it when a verb feels late or dead, when building a camera, an enemy, a generator or a save format. It also keeps the jump-metric derivation, pacing beat table and soft-lock check that `level-design-worldbuilding.md` points to.
 
 Tags: `[official]` Roblox docs, `[community]` forum or third-party practice, `[lihfolk]` adapted from LihFolk Vault V2 (CC BY 4.0; "reference project" = one anonymised production combat game; other figures are rules of thumb), `[VS]` version-sensitive, `[house]` house estimate. Platform facts behind every rule here: the server is authoritative and the client untrusted (rules on the server, feedback on the client); every device shares one server (design for a small landscape phone); players arrive mid-session from discovery (teach the verb in 30–60 s with no reading).
 
@@ -263,6 +265,7 @@ Cost control: tick decisions at 5–15 Hz, time-slice agents into buckets, reduc
 Roblox `[official]`:
 
 - `PathfindingService:CreatePath({ AgentRadius = 2, AgentHeight = 5, AgentCanJump = true, AgentCanClimb = false, WaypointSpacing = 4, Costs = {...} })` (the values shown are the defaults); `Costs` maps materials or `PathfindingModifier` labels to multipliers (`math.huge` forbids).
+- **Different-sized NPCs** `[official]` `[VS]` (16 Dec 2026). Improved Navigation is Studio-only early access. On a copy, use Window > 3D > Navigation and separate `NavigationMeshConfiguration` settings to test a small NPC and a large one against the same door and low ceiling. Keep the published pathfinding setup until these features ship.
 - `Path:ComputeAsync` yields: run each in its own `task.spawn` behind a repathing flag so one slow path does not stall the bucket.
 - `Path.Blocked` also fires for blockages behind the agent: repath only when the blocked index is at or after the next waypoint.
 - `Humanoid:MoveTo` times out after 8 s and fires `MoveToFinished` with `reached = false`: treat that as stuck, or re-issue `MoveTo` on long legs.
@@ -306,6 +309,8 @@ Fast objects tunnel: cap speed so `speed / step_rate` is below wall thickness. M
 - [ ] Saves are versioned, validated on load, never read from the client; receipts saved before `PurchaseGranted`.
 
 ## Sources
+
+- Navigation early access (read 2026-12-28) https://devforum.roblox.com/t/5035446
 
 Accessed 2026-11-10; re-checked 2026-11-11. "(read)" = opened; docs paths are in the `Roblox/creator-docs` mirror at commit 7cbffff. Sections 2, 3 and 5–8 were distilled from `references/knowledge-base.md` sections 2.0–2.2, 2.4 and 2.7–2.10 (grep `## 2.2`, `## 2.4`, `## 2.7`), which list their own sources; their engine facts were re-checked against the class reference below.
 

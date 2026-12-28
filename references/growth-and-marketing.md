@@ -1,6 +1,8 @@
 # Growth and marketing: getting players in 2025–2026
 
-How a Roblox game gets players beyond what Recommended For You hands it: the readiness gate, on-platform levers, Ads Manager, short-form video, creators, community, announcements, codes, cross-promotion, localisation and the rules that marketing most often breaks. Open it at Phase 11 (launch) and Phase 12 (LiveOps), and in level-up mode when the audit lands on triage step T8 or T1 (`references/audit-existing-game.md`). Evidence for off-platform tactics is thin and mostly anecdotal; those rows are tagged `[community]` and are heuristics.
+Plan a Roblox launch, run Ads Manager campaigns and measure how creators, community posts, short videos and cross-promotion bring in players.
+
+Open it at Phase 11 (launch) and Phase 12 (LiveOps), and in level-up mode when the audit lands on triage step T8 or T1 (`references/audit-existing-game.md`). Evidence for off-platform tactics is thin and mostly anecdotal; those rows are tagged `[community]` and are heuristics.
 
 ## Start here by level
 
@@ -30,16 +32,16 @@ Traffic multiplies whatever the game already does to a new player. Buy or borrow
 | Gate item | Threshold | Why |
 |---|---|---|
 | Onboarding funnel, economy and offer events live | Required | Otherwise the spend teaches nothing |
-| First-play bounce and D1 | At or above the dashboard benchmark median; with no dashboard benchmark, D1 above the 11% house launch target `[house]` (market-scan-2026-11.md; the large-title median is 10.3%, analytics-and-discovery.md §Benchmarks) | Roblox: improve retention and engagement before acquiring `[official]` |
+| First-play bounce and D1 | At or above the dashboard benchmark median; with no dashboard benchmark, D1 above the 11% house launch target `[house]` (market-scan-2026-12.md; the large-title median is 10.3%, analytics-and-discovery.md §Benchmarks) | Roblox: improve retention and engagement before acquiring `[official]` |
 | Like ratio | ≥ 85% | A sponsored tile pays to display the rating (market-scan rule 13); ad-running games sit at a 79% median vs 92% for others (vault sample) |
-| Tile matches the first minute | Thumbnail rules 1–13 (market-scan-2026-11.md) pass; rubric in `icons-thumbnails-and-store-page.md` §15 scores 8.5+ | Mismatched metadata reduces exposure `[official]` |
+| Tile matches the first minute | Thumbnail rules 1–14 (market-scan-2026-12.md) pass; rubric in `icons-thumbnails-and-store-page.md` §15 scores 8.5+ | Mismatched metadata reduces exposure `[official]` |
 | Stability | Crash rate under 2–3%, join ≤ 15 s on low-end Android | A spike magnifies crashes |
 | Value of a new player known | 30-day revenue per new user by source, from the Acquisition new-users funnel | Sets the cost-per-play ceiling |
 | Kids/Select status known | Trial (16+ only) or eligible | Decides audience and channel |
 
 Do not launch at all while any of these is true `[lihfolk]`: no outsider to the team has played the whole first session on a mid-range phone; nobody knows the join time on a phone; no funnel logs join to minute 10; the save system has not survived a forced server shutdown test. Delay a week instead; the first impression is spent once.
 
-Soft launch `[official]` setting, `[lihfolk]` method: publish publicly with Audience → Advanced → "Exclude from recommendations" on, bring a few hundred players you control (community, testers' friends, a small Plays campaign), and read four things in order: crash-free sessions with zero data loss, the shape of the onboarding funnel, median first-session length, D1 direction. Those players would not count toward ranking anyway, so the rehearsal is free. Rule-of-thumb bars before turning recommendations on `[lihfolk]`:
+Soft launch `[official]` setting, `[lihfolk]` method: publish publicly with Audience → Advanced → "Exclude from recommendations" on, bring a few hundred players you control (community, testers' friends, a small All plays campaign), and read four things in order: crash-free sessions with zero data loss, the shape of the onboarding funnel, median first-session length, D1 direction. Those players would not count toward ranking anyway, so the rehearsal is free. Rule-of-thumb bars before turning recommendations on `[lihfolk]`:
 
 | Soft-launch cohort metric | Fix before opening | Fine to open |
 |---|---|---|
@@ -65,7 +67,7 @@ What counts for ranking `[official]`: Recommended For You ranks only on users wh
 | Roblox group, Discord | Time | Retention of the core, feedback, testers | Group size, returning-user plays | §6 |
 | Standout Games, Off-Platform Featuring | Free, curated | Original games with regular events | Curated-sort traffic | Nominate; submit events 7+ days ahead `[official]` |
 
-Coming `[VS]`: Web Play (Roblox in Chrome with no install; announced at RDC for late 2026; a creators-only test since 29 Oct 2026, "Play in Browser" in Creator Hub) will let a details-page link start the game straight from a post. Test the game in the browser now (no voice chat, heavier memory), but do not plan a launch around it until it opens to players.
+**Web Play** `[official]` `[VS]` (public beta rolling out since 1 Dec 2026). In Chrome on eligible Windows, macOS and Android devices, players with access can choose **Play in browser** on the game page. Test your campaign link with a normal player account as well as Creator Hub. The creator test skips the device minimum. Keep a route through the app and compare time to first input on both paths.
 
 ## 3. Roblox Ads Manager `[VS]`
 
@@ -77,16 +79,17 @@ Formats and mechanics `[official]`:
 | Sponsored experiences | A sponsored tile on Home; the same campaign also runs in search results. The sponsored tile and the organic tile can both show to one user. Since October 2026 sponsored tiles also reach users 13 and under (age-appropriate, labelled, not based on personal data), and gameplay video in sponsored tiles was announced as rolling out (staff post, 2 Oct 2026) `[VS]` |
 | Search ads | Up to 10 keywords per ad set, exact keyword match, shown at the top of results or directly after an exact-name match. No audience targeting (all regions, 13+). Second-price auction adjusted for relevance: bid only on keywords the game truly matches. The search-ads page still describes an older keyword flow with an objective named Visits while the Ads Manager page says campaigns appear in search automatically: check the live UI |
 | Immersive ads | Billboards (image, or video up to 30 s) and portals placed inside other creators' games; a portal teleports the player in. These are also what a publisher places to earn |
-| Objectives | **Plays** (broad, cheapest, early traffic and tests); **Earnings** (still marked "Limited" in the docs; beta from May 2026, opened to "nearly 30,000" eligible games on 2 Oct 2026; eligibility is a monetisation threshold Roblox does not publish; likely spenders, higher cost per play, judged on return on ad spend); **Qualify for Kids and Select** (called Engagement until November 2026, still `ENGAGEMENT` in the API: age-checked highly engaged players who count toward the Kids/Select threshold, 100 plays since 19 Nov 2026; smaller audience, higher cost per play; per the docs of 17–20 Nov 2026 the campaign stops by itself once the game reaches the threshold) |
-| Audiences | All; New (never played or 180+ days away); Recent (last 30 days; needs 10,000+ recent players); Lapsed (30–180 days; needs 20,000+ lapsed players). New, Recent, Lapsed and genre or gender targeting reach only players eligible for personalised ads (docs, Nov 2026), so expect smaller reach than the player counts suggest. Advanced targeting by location, age, gender, genre, device raises cost per play |
+| Goal (16 Dec 2026) | **Maximize for** offers **All plays** for broad reach and creative tests, **Only longer plays** (beta) for playtesting and **Earnings** for eligible games seeking return on ad spend. Under **Qualify for**, **Roblox Kids and Select** seeks qualifying players and stops at the threshold. Give it a separate budget |
+| Playtest bias (28 Dec 2026) | **Only longer plays** mainly reaches adults who allow personalised ads. Search can reach others, including under-13s. No age targeting in this beta. Compare average session time alongside cost per play and first-win rate. These sessions do **not** count toward the Kids and Select threshold. Test the intended younger audience separately |
+| Audiences (28 Dec 2026) | All, New (never played), Recent (played in the last 30 days, requires 10,000 recent players) and Lapsed (played before but outside those 30 days, requires 20,000 lapsed players). New, Recent, Lapsed, genre and gender targeting require eligibility for personalised ads. Check which targeting controls the selected goal offers |
 | Budget and bidding | Daily or lifetime budget; automated bidding; engaging games receive ad-system discounts; unused credits return when the campaign ends |
-| Creatives | Up to 10 thumbnails per campaign, 16:9, split evenly, toggled individually (docs; a May 2026 staff post says 25: check the live UI). An "AI generate" option exists: do not use it (house rule 1 and the accuracy rule; creatives are real captures of the Blender-built game) |
-| Timing | Moderation within about 24 h (staff, Oct 2026: review queues now take minutes); first 24 h is a learning phase; reports lag up to 48 h. Staff advice: assess after 7–10 days, and do not pause inside the first 24–48 h because the learning period restarts |
+| Creatives (28 Dec 2026) | Up to **25 thumbnails per campaign**, shown evenly and individually switchable. Use a few distinct, honest 16:9 captures of the Blender-built game. Skip AI generation under the house rules |
+| Timing (28 Dec 2026) | Allow 24 hours for moderation and the first 24 hours for learning. Faster reporting is rolling out. Plays and earnings can still lag up to 48 hours. Wait for attribution before judging spend |
 | Fixed after publishing | Goal, audience and budget type cannot be edited; name, budget amount, schedule and creatives can. A wrong audience means a new campaign |
 | Invalid traffic | Campaigns are re-checked for fraudulent traffic 14 days after they end and billing is adjusted |
 | Attribution | New player: 30 days credited to the ad. Returned after 7–29 days away: 7 days. Returned after 30+ days away: 30 days. Played in the last 7 days: that session only. Read the New, Recent and Resurrected views, not only All Users |
 | Launch data | Advanced join options pass LaunchData so the game can tailor onboarding per campaign (tutorial for New, "welcome back" for Lapsed) |
-| API and MCP | Open Cloud Ads API (`/ads-management/v1`, docs of 17 Nov 2026): objectives `PLAYS`, `ENGAGEMENT` (no targeting) and `ROBUX_SPEND`, offered per game by `campaign-options` (use only what it returns); budgets are micro-USD strings; creatives are uploaded image assets. The Studio MCP can create and manage campaigns with the `ad.campaign:*` and `ad.billing:read` permissions, no key needed. An agent drafts the campaign and the owner approves it before submit; `ad.campaign:write` spends money, so it is switched off afterwards (`networking-and-security.md` §Backdoors). Account setup and payment methods stay in Ads Manager `[official]` `[VS]` |
+| API and MCP (28 Dec 2026) | Read `campaign-options` first. Map All plays to `PLAYS`, Only longer plays to `LONG_PLAYS` (omit `ageGroups`), Earnings to `ROBUX_SPEND` and Roblox Kids and Select to `ENGAGEMENT` (omit targeting). Check plays, session time, cost per play and earnings in Ads Manager. API reports cover spend, clicks and impressions. The Studio MCP can create and manage campaigns with the `ad.campaign:*` and `ad.billing:read` permissions, no key needed. An agent drafts the campaign and the owner approves it before submit; `ad.campaign:write` spends money, so it is switched off afterwards (`networking-and-security.md` §Backdoors). Account setup and payment methods stay in Ads Manager `[official]` `[VS]` |
 | Effect on organic | None on ranking; an ad-acquired user's later play never becomes a ranking signal, even when they return through Home. That user generally stops seeing the organic tile, so organic impressions can dip during a campaign. That is not a penalty |
 
 Costs (none of these is a guarantee):
@@ -103,7 +106,7 @@ Costs (none of these is a guarantee):
 
 When ads are worth it:
 
-- The readiness gate in §1 passes, and the purpose is one of: (a) a measurement buy of a few hundred first sessions to read the funnel; (b) the Qualify for Kids and Select objective to clear the 100-play gate, on its own budget (it stops itself at the threshold); (c) scaling when the value of an ad-acquired player exceeds the cost per play; (d) re-engaging Lapsed players for a dated update.
+- The readiness gate in §1 passes, and the purpose is one of: (a) a measurement buy of a few hundred first sessions to read the funnel; (b) the Roblox Kids and Select objective to clear the 100-play gate, on its own budget (it stops itself at the threshold); (c) scaling when the value of an ad-acquired player exceeds the cost per play; (d) re-engaging Lapsed players for a dated update.
 - Not worth it: to fix low organic impressions (ad users do not feed ranking), while the like ratio is under 85%, before funnels exist, or when judged on day 1. Roblox's guidance for that objective is to give a campaign several days, and to fix onboarding if nothing moves after 3–5 days `[official]`.
 
 Target cost per play `[house]` formula, `[VS]` inputs:
@@ -127,10 +130,10 @@ Campaign patterns (structure adapted from `[lihfolk]`):
 
 | Pattern | Setup | Judge by |
 |---|---|---|
-| Measurement | Plays, New Players, small daily budget for 5–7 days, LaunchData tag per test, ideally while recommendations are excluded | A clean funnel read; not ROAS |
-| Creative test | Up to 10 creatives; switch off clear losers after enough impressions. To learn which promise brings players who stay, run one short campaign per concept, because LaunchData cannot tell creatives apart | CPP per creative and the D1 of the cohort it brought; low CPP with poor D1 is over-promising |
+| Measurement | All plays, New Players, small daily budget for 5–7 days, LaunchData tag per test, ideally while recommendations are excluded | A clean funnel read; not ROAS |
+| Creative test | Start with a few distinct creatives. Switch off clear losers after enough impressions. To learn which promise brings players who stay, run one short campaign per concept, because LaunchData cannot tell creatives apart | CPP per creative and the D1 of the cohort it brought; low CPP with poor D1 is over-promising |
 | Reactivation | Lapsed Players (needs 20,000+), timed to a real update with an event live that day | Resurrected Users view; your own "returned after 30+ days" segment |
-| Eligibility | Qualify for Kids and Select objective, its own budget, 3–5 days; it stops at the 100-play threshold | Publish Settings ⟩ Manage Audience progress |
+| Eligibility | Roblox Kids and Select goal, its own budget, check after 3–5 days. It stops at the threshold | Publish Settings ⟩ Manage Audience progress |
 
 Reading lag `[lihfolk]` (rule of thumb): read CPP after 2–3 days, the ad cohort's D1 after 3–4 days, 7-day revenue per user after 9–10 days. Roblox staff say 7–10 days before judging a campaign, and that a pause in the first 24–48 h restarts learning `[official]`: read early, change late.
 
@@ -163,7 +166,7 @@ end
 
 `AnalyticsService:GetPlayerSegmentsAsync(player).UserAcquisitionSource` gives Roblox's own coarse "how they first found this game" bucket on the server `[official]` `[VS]`: log it beside the LaunchData tag, which stays the only way to tell your own campaigns and links apart.
 
-Operating rules: start with Plays + New Players and 3–5 distinct honest creatives; cap the test budget; switch off the worst creatives only after several days of data (toggle the creative; do not pause the campaign); add creatives rather than budget first; never run a creative the first minute does not deliver; run Lapsed campaigns only in update weeks.
+Operating rules: start with All plays + New Players and 3–5 distinct honest creatives; cap the test budget; switch off the worst creatives only after several days of data (toggle the creative; do not pause the campaign); add creatives rather than budget first; never run a creative the first minute does not deliver; run Lapsed campaigns only in update weeks.
 
 Publisher side (earning, not growth): immersive ad units are Roblox-served surfaces, not Blender assets. If used at all, mount them in a Blender-authored frame with collision, keep them out of the FTUE path, and treat rewarded video under the existing rule (fixed reward, opt-in, never a gate).
 
@@ -352,10 +355,10 @@ A relaunch is a change of promise plus a change of product, announced honestly: 
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| Ads deliver plays, no retained players | FTUE leak, or the wrong objective and audience | Read the Recent and Resurrected views; fix the funnel; switch to Plays + New |
+| Ads deliver plays, no retained players | FTUE leak, or the wrong objective and audience | Read the Recent and Resurrected views; fix the funnel; switch to All plays + New |
 | Organic impressions dip during a campaign | Ad-acquired users no longer see the organic tile | Expected; judge total new users and cohort value |
 | Clip goes viral, D1 falls | Tourists dilute the cohort | Normal; make the clipped moment reachable in the first 5 minutes |
-| Stuck in the 16+ trial | Audience is young, few age-checked 16+ players | Qualify for Kids and Select campaign, dev-log content, Discord and creator outreach to older players |
+| Stuck in the 16+ trial | Audience is young, few age-checked 16+ players | Roblox Kids and Select campaign, dev-log content, Discord and creator outreach to older players |
 | Reduced-exposure banner after a title change | Giveaway or mismatch wording | Remove it, restore accurate metadata, file "Discovery Content Quality" if wrong |
 | Creators ignore the game | Nothing clip-worthy, no creator tooling | Build §4 features; send a build, a private server and a code |
 | Discord grows, DAU flat | Links are 16+ gated; announcements live off-platform only | Mirror every post to events, update announcements and the group |
@@ -386,6 +389,11 @@ A relaunch is a change of promise plus a change of product, announced honestly: 
 - [ ] `[VS]` facts (formats, costs, link policy, limits) re-checked at create.roblox.com/docs.
 
 ## Sources
+
+- Open Cloud campaign fields (read 2026-12-28) https://create.roblox.com/docs/cloud/guides/advertising
+
+- Web Play eligibility (read 2026-12-28) https://devforum.roblox.com/t/5011667 · https://corp.roblox.com/newsroom/2026/12/how-roblox-made-it-possible-to-load-games-in-browser
+- Ads Manager goals, targeting and reporting (read 2026-12-28) https://create.roblox.com/docs/production/promotion/ads-manager · https://devforum.roblox.com/t/5035700
 
 Accessed 2026-11-10; Ads Manager, social links, events and discovery facts re-read on 2026-11-11 against the `Roblox/creator-docs` GitHub mirror (commit 7cbffff, 2026-11-10).
 

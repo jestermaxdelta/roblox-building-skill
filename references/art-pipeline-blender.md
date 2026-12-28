@@ -1,6 +1,8 @@
 # Blender-to-Roblox art pipeline
 
-The house art pipeline from a finished Blender model to a placed, colliding, instanced Roblox asset: units, naming, texturing method, collision plan, headless GLB export, upload, Studio fix-up, packages. Open it when setting up a kit file, writing export or import tooling, or auditing a live game's collisions, draw calls, texture memory or broken imports (jump to "Level-up"). It does not own the look: the style bible and the generic-look tells are `references/art-direction-and-quality-bar.md` (§6, §2), modelling rules are `references/blender-modeling-craft.md`, lighting is `references/lighting-and-atmosphere.md`. House rules 1 and 2: every visible object is a Blender model, nothing visible is a primitive Part or a marketplace asset, and everything visible is solid. Platform facts re-verified against `Roblox/creator-docs` (commit 7cbffff of 2026-11-10) and the DevForum announcements listed under Sources. Tags: `[official]`, `[community]`, `[VS]` version-sensitive, `[house]`.
+Take a Blender model into Roblox Studio. Set scale and collision, choose textures, export GLB files headlessly and check the uploaded asset before reusing it.
+
+Open it when setting up a kit file, writing export or import tooling, or auditing a live game's collisions, draw calls, texture memory or broken imports (jump to "Level-up"). It does not own the look: the style bible and the generic-look tells are `references/art-direction-and-quality-bar.md` (§6, §2), modelling rules are `references/blender-modeling-craft.md`, lighting is `references/lighting-and-atmosphere.md`. House rules 1 and 2: every visible object is a Blender model, nothing visible is a primitive Part or a marketplace asset, and everything visible is solid. Platform facts re-verified against `Roblox/creator-docs` (commit 7cbffff of 2026-11-10) and the DevForum announcements listed under Sources. Tags: `[official]`, `[community]`, `[VS]` version-sensitive, `[house]`.
 
 ## Start here by level
 
@@ -31,7 +33,7 @@ Blockout rule: no primitive greybox ships. Prototype with a Blender blockout kit
 
 | Item | Limit or behaviour `[official]` |
 |---|---|
-| Triangles | ≤ 20,000 per mesh. Watertight, no n-gons, no zero-thickness geometry. No 2026 increase found. |
+| Triangles | ≤ 20,000 per mesh. Watertight, no n-gons, no zero-thickness geometry. Checked 28 Dec 2026. Avatar items have separate limits. |
 | Materials, UVs | One material per mesh. One UV set, inside 0–1, overlaps allowed. |
 | Texture size | Up to 4096² renders on MeshPart textures, SurfaceAppearance maps, Texture, Decal and MaterialVariant, through texture streaming (automatic: a baseline loads first, quality rises to the device's memory budget; live since 2026-01-30). Devices under about 3.5 GB of memory have 4K disabled `[official: staff posts]`. UI images, SurfaceGui content, Terrain and Sky faces are not on texture streaming yet (listed as work in progress, 2026-03), and a 2026-10 bug report shows UI images above 1024² being downscaled `[community]`. Uploads up to 8K are stored and transcoded down. Doc guidance: 256² per 5×5 studs, 512² per 10×10, 1024² per 20×20 (about 51 px per stud). |
 | Texture formats | png, jpg, tga, bmp. Open Cloud images must be under 8000×8000. Albedo and normal 24-bit RGB (normal: OpenGL tangent space); roughness, metalness, emissive mask 8-bit grey. |
@@ -81,6 +83,8 @@ Class budgets (target and ceiling per class, from clutter at 150 / 300 to hero l
 | Vertex colour | Baked AO, height gradients, tint variation | No texture memory | Export with `export_vertex_color="ACTIVE"` |
 
 Pick one primary method per game and write it in the style bible; two methods meeting in one view is a cohesion failure (`art-direction-and-quality-bar.md` §2).
+
+**Protect the UV layout** `[official]` `[VS]` (4 Dec 2026 recap). Studio Texture Generator Quality mode is out of beta. If testing it on a copy of an approved mesh, enable **Keep original UVs** explicitly. It defaults off. Compare the normal map and seams against the Blender export before replacing any texture.
 
 Palette atlas method:
 1. Paint one atlas: a 16×16 grid of flat swatches from the style-bible palette, plus a few vertical gradient strips. Cells ≥ 16 px.
@@ -155,8 +159,12 @@ curl -s -X POST "https://apis.roblox.com/assets/v1/assets" -H "x-api-key: $ROBLO
 
 - The key needs the assets scope with Read and Write (OAuth `asset:read`, `asset:write`). Upload under the group that owns the game or the place may not load the asset. Never commit the key; scope it to one group and the assets API.
 - Check `moderationResult.moderationState` before publishing a build that depends on the asset. Uploads are permanent assets of the owner; remove them in the Creator Dashboard.
+- **Studio uploads** `[official]` `[VS]` (16 Dec 2026). Plugins, Assistant, MCP and Open Cloud Luau tasks can use `AssetService:CreatePlatformContentAsync` to get version-pinned Content. Budget for 200 uploads/min through these APIs within the shared Studio limit of 300/min. Honour `RetryAfter` when supplied. If a plugin triggers an approval prompt, let the user approve and retry deliberately. For version updates in Open Cloud Luau tasks, keep `CreateAssetVersionAsync` because `UpdateTarget` is unsupported there. Check the draft warning in `studio-workflow.md` §2 before testing.
+- **Export check** `[official]` `[VS]` (15 Dec 2026). Studio's revised OBJ exporter is an opt-out beta. For a large scene, export the selection, wait for completion and inspect materials and scale before using it for reference. Keep Blender as the source.
+- **Test on separate copies** `[official]` `[VS]`. Layered Clothing Fitting Maps (4 Dec 2026 Studio beta) let a collar stay rigid across body types. Test and save locally, hold publication. The SurfaceAppearance coat and occlusion controls (11 Dec early access) and SDF terrain, virtual texturing and projected terrain decals (2 Dec early access) need local test files outside Team Create. Terrain still requires owner approval. On 18 Dec 2026 Material Slots became scriptable with Expanded Terrain. Copying or stamping with `VoxelBuffer` needs SDF Terrain early access and a place upgraded to smooth voxels.
 - Conflict: the earlier rule "every GLB re-upload creates a new asset id" is true for raw `POST` uploads only. Package versions (Blender add-on, Studio publish) keep the package id, and Reimport keeps the instances and their properties but "does not version assets": every reimport uploads new meshes and textures with new asset ids, with mesh and image versioning announced as in progress `[official: staff post, 2026-09-08]`. So: reference kit pieces by package, let a script own `assets/asset-ids.json` (name → package id, MeshIds, file hash) and regenerate `Shared/Config/Assets.luau`; never hand-edit or hard-code MeshIds.
-- Asset versioning `[official]` `[VS]`: from 19 Jan 2027 meshes and images (audio and video from 17 Feb) can take new versions under the same asset id. An id without `&version=` then loads the version frozen at launch (or version 1 for newer assets), and `AssetService:GetLatestVersionUriAsync()` returns the latest (DevForum /t/4977769, read 2026-11-26).
+- Asset versioning `[official]` `[VS]`: targeting 19 Jan 2027, meshes and images (audio and video from 17 Feb) can take new versions under the same asset id. An id without `&version=` then loads the version frozen at launch (or version 1 for newer assets), and `AssetService:GetLatestVersionUriAsync()` returns the latest (DevForum /t/4977769, read 2026-11-26).
+  - Migration check (28 Dec 2026). Round-trip `rbxassetid://1234&version=3` through the manifest. The asset is 1234, the version is 3. A trailing-digit match silently swaps them. Keep both fields.
 - Audio uploads have quotas and their own rules: `audio-sfx-music.md` §4.
 
 ## Studio 3D Importer preset (manual imports)
@@ -298,6 +306,11 @@ Instancing rule `[official]`: MeshParts share a draw call only when they have th
 Grep `references/knowledge-base.md` for `## 5.7`, `## 5.8` and `### 4.10.4`. Tool and skill options for this pipeline: `references/ai-toolchain-skills.md`.
 
 ## Sources
+
+- Texture Generator and terrain scripting (read 2026-12-28) https://devforum.roblox.com/t/4938282 · https://create.roblox.com/docs/studio/texture-generator · https://devforum.roblox.com/t/5012799/103 · https://create.roblox.com/docs/parts/custom-terrain-materials
+
+- Mesh budgets, export and creation (read 2026-12-28) https://create.roblox.com/docs/art/modeling/specifications · https://devforum.roblox.com/t/5033771 · https://devforum.roblox.com/t/5035325 · https://devforum.roblox.com/t/4977769
+- Preview features (read 2026-12-28) https://devforum.roblox.com/t/5014752 · https://devforum.roblox.com/t/5027583 · https://devforum.roblox.com/t/5012799 · https://create.roblox.com/docs/parts/terrain-voxel-buffers
 
 Accessed 2026-11-10; platform facts re-checked and DevForum posts read on 2026-11-11.
 

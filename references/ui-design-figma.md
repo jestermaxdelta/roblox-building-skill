@@ -1,6 +1,8 @@
 # UI design: hierarchy, design system, construction, critique, Figma hand-off
 
-How to design Roblox UI that looks authored by this game's art team and reads on a small phone: what the player sees first, the grid, colour, type and icon systems, how panels and buttons are built from native instances, how to score and redesign an existing UI, and how to run the work through Figma (and the Figma MCP) into Studio. Open it when designing UI for a new game, re-skinning a live one, or when a review says "looks default", "looks AI" or "too much on screen". Siblings: `ui-screen-recipes.md` (sizes, screen recipes, HUD layouts by genre), `ui-motion-and-feedback.md` (motion tokens, button feedback, reward sequences), `ui-input-crossplatform.md` (engine rules, safe areas, thumb zones, gamepad focus, performance), `accessibility-and-player-qol.md` (colour-blind checks, text size, settings). Examples to study before drawing: `visual-library/ui-hud.md` (HUDs), `visual-library/ui-screens.md` (windows), `visual-library/ui-components-and-style.md` (kits, icons, native styling, tools); bundled sheets 05–07 and 09 (`visual-library/reference-sheets.md`).
+Design a Roblox interface in Figma and build it in Studio. Check type, colour, icons, panels and buttons together on the smallest supported phone.
+
+Open it when designing UI for a new game, re-skinning a live one, or when a review says "looks default", "looks AI" or "too much on screen". Siblings: `ui-screen-recipes.md` (sizes, screen recipes, HUD layouts by genre), `ui-motion-and-feedback.md` (motion tokens, button feedback, reward sequences), `ui-input-crossplatform.md` (engine rules, safe areas, thumb zones, gamepad focus, performance), `accessibility-and-player-qol.md` (colour-blind checks, text size, settings). Examples to study before drawing: `visual-library/ui-hud.md` (HUDs), `visual-library/ui-screens.md` (windows), `visual-library/ui-components-and-style.md` (kits, icons, native styling, tools); bundled sheets 05–07 and 09 (`visual-library/reference-sheets.md`).
 
 Tags: `[official]` Roblox docs and staff announcements, `[community]` DevForum, GitHub and third-party craft writing (source named inline), `[lihfolk]` adapted from LihFolk Vault V2 (CC BY 4.0, rewritten), `[rei]` Rei Ultra UI community package, supplied by the owner 2026-11-27, no licence; ideas restated, not copied, `[jocoding]` JoCoding-Inc `roblox-ui-layout` skill (MIT; measurements restated with credit), `[VS]` version-sensitive, `[house]` house rule or estimate. The file gives a method for building a game's own look, never a look to copy.
 
@@ -177,7 +179,9 @@ Then measure every text-on-fill pair (contrast bullets below) and fix failures b
 | Several border strokes per object, inner / centre / outer position, `BorderOffset`, thickness scaled to the parent (`StrokeSizingMode.ScaledSize`) | Dec 2025 | Dashed or textured borders |
 | Drop shadow (`UIShadow`: `BlurRadius`, `Offset`, `Spread`, `Color`, `Transparency`, `ZIndex`); per-corner radii on `UICorner` (`TopLeftRadius`, `TopRightRadius`, `BottomLeftRadius`, `BottomRightRadius`) | Jun 2026 | Non-rectangular silhouettes: ribbons, shields, stars, speech tails, slanted tabs |
 | Radial, conical and elliptical `UIGradient`, tile modes, `Scale` | Oct 2026 (dark gradients may band: known issue) | Textured panels (wood, paper, studs), illustrations, logos |
-| Text shadow (`Mode = Text`), inset shadow (`Inset`), knockout shadow (`ShowBehindParent = false`), a child `UIGradient` on a shadow | Nov 2026 | Background blur (no released UI blur), blend modes, masks |
+| Text shadow (`Mode = Text`), inset shadow (`Inset`), knockout shadow (`ShowBehindParent = false`), a child `UIGradient` on a shadow | In the weekly update of 14 Dec 2026 for inset, knockout and gradients | Use an opaque panel for live background contrast. For the blur beta see below |
+
+**Frosted panels** `[official]` `[VS]` (9 Dec 2026). In a Studio test copy, enable the UIBlur beta and add one `UIBlur` under a GuiObject. It blurs both UI and world content behind that object. The preview skips lower layers beyond ten active blurs or a combined 1.5 screen areas. It cannot ship during the beta. Remove it and check readability over the busiest scene. For live world blur see `ui-motion-and-feedback.md` §3.
 
 Budgets from the announcements `[official]`: under 300 `UIStroke`s and at most 100 `UIShadow`s on screen (low-end devices); `UIShadow` is faster than a 9-sliced shadow image; strokes do not affect layout, so leave room for them. One contextual (text) stroke per label; set a distinct `ZIndex` on stacked border strokes and stacked shadows. `UIStroke` follows the box or the glyphs, never an image's alpha: bake icon outlines into the PNG. `UIShadow` takes no texture and does not work on `Path2D`. Each announcement's example image: `visual-library/ui-components-and-style.md` #27–#31.
 
@@ -384,7 +388,8 @@ Mapping traps `[lihfolk]` (compare a Studio capture with the Figma screenshot af
 | Hug contents | `AutomaticSize` | A fixed size makes translated text overflow |
 | Image fill Fill / Fit / Tile | `ScaleType` Crop / Fit / Tile | Crop the PNG yourself rather than rely on a transform |
 | Letter spacing | none | Roblox text has no tracking: design with 0 |
-| Layer blur, background blur, blend modes, masks | none | Bake into the PNG, or redesign |
+| Background blur | `UIBlur` in Studio beta only (§6) | Ship a readable panel without it |
+| Layer blur, blend modes, masks | No general live equivalent | Bake the artwork or redesign |
 | Font size 12 in a 1080p frame | about 4 px on a 667×375 phone (scale 0.347) | Design text at `Phone-S` (≥ 14 px there); a 1080p frame would need about 35 px text to draw 12 on that phone, so phones get their own arrangement (§11) |
 
 ## 13. Export, upload, converters
@@ -505,6 +510,8 @@ Engine symptoms (safe areas, input, performance) are in `ui-input-crossplatform.
 - [ ] `ui-screen-recipes.md`, `ui-motion-and-feedback.md` and `ui-input-crossplatform.md` gates passed for the screens in use.
 
 ## Sources
+
+- Shadow release and blur beta (read 2026-12-28) https://create.roblox.com/docs/updates/2026-12-14 · https://devforum.roblox.com/t/5025072 · https://create.roblox.com/docs/reference/engine/classes/UIBlur
 
 Accessed 2026-11-11 unless noted. "(read)" = opened and read at source; "(viewed)" = image looked at; "(oembed)" = video verified to exist, not watched; "(search summary)" = not opened.
 

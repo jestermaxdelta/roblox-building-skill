@@ -1,6 +1,8 @@
 # Glossary: the words a Roblox developer meets
 
-266 terms across the platform, the engine, Luau, networking, data, monetisation, analytics, discovery, the art pipeline, UI and community slang, each in one or two plain lines with the reference to open for more. Open it when a term in another reference, a forum thread or a dashboard is unclear, when explaining something to a beginner (define the term the first time it appears), and in an audit to confirm two people mean the same thing by a word. File names in the last column are under `references/` (the full file map is `references/INDEX.md`). Numbers are `[VS]`: version-sensitive, re-check at create.roblox.com/docs. `[house]` marks house conventions.
+Look up Roblox terms from Luau, game design, networking, analytics, monetisation and community slang. Each entry points to a guide with more detail.
+
+The glossary covers 266 terms. Open it when a term in another reference, a forum thread or a dashboard is unclear, when explaining something to a beginner (define the term the first time it appears), and in an audit to confirm two people mean the same thing by a word. File names in the last column are under `references/` (the full file map is `references/INDEX.md`). Numbers are `[VS]`: version-sensitive, re-check at create.roblox.com/docs. `[house]` marks house conventions.
 
 Contents: Start here by level · Confusable pairs · A–C · D–F · G–L · M–P · Q–S · T–Z · Level-up: words that flag a problem · Review gate · Sources
 
@@ -35,7 +37,7 @@ Contents: Start here by level · Confusable pairs · A–C · D–F · G–L · 
 
 | Term | Meaning | More |
 |---|---|---|
-| **100-play gate** | The evaluation a game passes before players under 16 can see it: 100 unique plays by highly engaged, age-checked 16+ players within 60 days (250 until 19 Nov 2026), on top of creator verification and a fee or subscription; progress at Publish Settings ⟩ Manage Audience `[VS]` | analytics-and-discovery.md |
+| **100-play gate** | The ordinary Kids and Select audience evaluation. Check eligible plays and progress in Publish Settings > Manage Audience `[VS]` | studio-workflow.md §4 |
 | **9-slice** | An image cut into nine regions so the corners keep their shape while the middle stretches (`ScaleType = Slice`); how one small texture makes panels and buttons of any size | ui-design-figma.md |
 | **A/B test** | Showing different versions to random groups and comparing a metric. On Roblox: Experiments | analytics-and-discovery.md |
 | **Actor** | Container whose scripts may run in parallel with others | performance.md |
@@ -56,7 +58,7 @@ Contents: Start here by level · Confusable pairs · A–C · D–F · G–L · 
 | **Attribute** | A typed custom value stored on an Instance; replicates and fires change events | engineering-architecture.md |
 | **Audio API** | The newer audio graph (`AudioPlayer`, `AudioEmitter`, `AudioListener`, wires, effects) next to the classic `Sound` | audio-sfx-music.md |
 | **Backdoor** | Hidden code, usually from a free model or plugin, that lets an outsider run commands in your servers | networking-and-security.md |
-| **Badge** | A permanent achievement shown on a player's profile | liveops-quests-retention.md |
+| **Badge** | A permanent achievement shown on a player's profile | gameplay-systems-cookbook.md §6 |
 | **Ban API** | Engine bans by user, with duration and alt-account handling; ban lists shared across games are planned for 29 Jan 2027 `[VS]` | networking-and-security.md |
 | **BasePart** | Parent class of everything physical: Part, MeshPart, and others | performance.md |
 | **Beam / Trail** | Beam: a textured ribbon between two attachments. Trail: a ribbon left behind a moving attachment | vfx-and-juice.md |
@@ -65,7 +67,7 @@ Contents: Start here by level · Confusable pairs · A–C · D–F · G–L · 
 | **Blockout (greybox)** | Rough layout before final art. Here it is built from a Blender blockout kit, never from Parts that ship `[house]` | art-pipeline-blender.md |
 | **Boost** | A timed multiplier (2× Cash for 10 minutes), earned or bought | monetization-and-policy.md |
 | **Bounce (first-play)** | A new player's first session ending within 60 s, or within 61–180 s. A negative recommendation signal | analytics-and-discovery.md |
-| **Brainrot** | Slang for the 2025 meme-character trend and the games built on it (Steal a Brainrot) | market-scan-2026-11.md |
+| **Brainrot** | Slang for the 2025 meme-character trend and the games built on it (Steal a Brainrot) | market-scan-2026-11.md (archive) |
 | **Buffer** | Fixed-size block of bytes in Luau; used for compact network and save data | networking-and-security.md |
 | **CanCollide / CanQuery / CanTouch** | Whether a part blocks movement / is found by raycasts and spatial queries / fires `Touched` | performance.md |
 | **CanvasGroup** | UI container drawn as one image, so it can fade or clip as a unit | ui-input-crossplatform.md |

@@ -1,6 +1,8 @@
 # Gameplay systems cookbook
 
-What this is: an implementation spec for the 24 gameplay systems Roblox games keep rebuilding, each with its data shape, server/client split, remote intents, validation rules, exploit surface, performance notes and known bugs. Open it when building a system, or when auditing a live one against its "Common bugs" line and the Level-up table at the end. Every design plugs into `DataService` and `ReceiptService` (data-and-purchases.md), `RemoteGuard` (networking-and-security.md) and the Init/Start loader (engineering-architecture.md); design intent (pacing, prices, ethics) lives in economy-and-progression.md, liveops-quests-retention.md and monetization-and-policy.md and is not repeated here. Snippets are unexecuted sketches. Tags: `[official]`, `[community]`, `[VS]` version-sensitive, `[house]`, `[lihfolk]` adapted from LihFolk Vault V2.
+Build or review 24 common Roblox gameplay systems. Each design covers data, client and server roles, validation, performance and likely bugs.
+
+Open it when building a system, or when auditing a live one against its "Common bugs" line and the Level-up table at the end. Every design plugs into `DataService` and `ReceiptService` (data-and-purchases.md), `RemoteGuard` (networking-and-security.md) and the Init/Start loader (engineering-architecture.md); design intent (pacing, prices, ethics) lives in economy-and-progression.md, liveops-quests-retention.md and monetization-and-policy.md and is not repeated here. Snippets are unexecuted sketches. Tags: `[official]`, `[community]`, `[VS]` version-sensitive, `[house]`, `[lihfolk]` adapted from LihFolk Vault V2.
 
 ## Start here by level
 
@@ -116,6 +118,7 @@ end
 - **Split and remotes:** **the client never reports progress.** Server systems that already know the truth call `Quests.report(player, kind, target, n)` (combat kill pipeline, prompt handlers, purchase grants). The only intent is `Claim(id)`. Progress shows through attributes or the private channel.
 - **Validate:** claim only when complete and unclaimed; mark, then grant, in one tick. Kill credit comes from server combat code; decide last-hit versus contributor credit once (everyone above 10–20% of max health dealt within a window) and use it for every kill quest.
 - **Achievements and badges:** award from the same server path with `BadgeService:AwardBadgeAsync` in `pcall` (50 + 35 × players per minute `[VS]`); the profile is the truth, the badge is a public mirror.
+- **Badge showcase** `[official]` `[VS]` (10 Dec 2026). Replace deprecated `CheckUserBadgesAsync` with `BadgeService:GetUserBadgesAsync(userId, badgeIds)` for up to 100 IDs. Index owned records by `BadgeId` and use `AwardedDate` for display. Both methods share 10 + 5 × players calls per server per minute. Cache the result, refresh after an award and inspect failures at Monitoring > Badges. A failed request does not mean an empty collection.
 - **Exploit surface:** a progress remote (`QuestProgress:FireServer("Slime", 9999)` is the classic quest exploit `[lihfolk]`); farming one node (per-player, per-node cooldown); shared nodes griefed in starter areas (make collectibles per-player).
 - **Performance:** index active objectives by `Kind` so `report` is O(matching quests); coalesce progress pushes.
 - **Common bugs:** saved quest index breaks on the first content update; an objective edited in place leaves players at 7 of 5 (new id, or clamp on load); a waypoint aimed at a streamed-out instance (replicate the position); progress reported while the profile is releasing for a teleport; a removed mechanic leaving impossible quests (the feature flag must retire them and swap saved ones) `[lihfolk]`; DoT kills skipping the kill pipeline.
@@ -141,7 +144,8 @@ end
 ## 9. Leaderboards (OrderedDataStore, global and per server)
 
 - **Purpose and data:** the profile is the truth; the ordered store is a rebuildable index of integers. Store per board; weekly boards use a new store per week (`Wins_w{floor(os.time() / 604800)}`), never key deletion.
-- **Split and remotes:** none client-to-server. The server reads one page per board on a timer and publishes rows through a RemoteEvent or attributes on board models. The "this server" board sorts online profiles every few seconds with no store; a friends board reads friends' saved stats, not the ordered store.
+- **Built-in PlayerList** `[official]` `[VS]` (28 Dec 2026). `leaderstats` populates Here. For Friends and Global, register an ordered store in Creator Hub and verify the numeric scores and player ID key format. Only one registered leaderboard can be active at once. Check the active configuration after a weekly rotation.
+- **Custom boards.** The server reads one page per board on a timer and publishes rows through a RemoteEvent or attributes on board models. Sort online profiles locally on the server for a current-server board. Never accept client score writes.
 - **Validate:** write with `UpdateAsync`, never lower a monotonic score, floor to integers, skip unchanged values, drop anomalous jumps before they reach the board.
 - **Budget** `[VS]`: per server per minute, ordered writes 30 + 5 × players and list pages 5 + 2 × players; page size at most 100 `[official]`. Writing every 120 s when changed plus once on leave uses about 15% of a 20-player server's write budget; stay under half `[lihfolk]`. Every server reads every board, so 500 servers × 2 boards every 2 minutes is 500 list calls a minute against the experience budget (300 + 2 × CCU for lists, 300 + 20 × CCU for writes, and an ordered `UpdateAsync` costs a read as well): recompute before adding boards. Stagger boards and check `GetRequestBudgetForRequestType` first.
 - **Exploit surface:** none of its own; it inherits the economy's integrity. Remove banned users and deletion requests from every board and filter at read time.
@@ -426,6 +430,10 @@ Admin tools (22) and the kill switches ship before the first public test in ever
 - [ ] House rules hold: no loss sold back (streak repair, robbed-offer), no stat power for Robux in competitive modes, every visible object is a Blender mesh with collision.
 
 ## Sources
+
+- PlayerList views (read 2026-12-28) https://create.roblox.com/docs/players/leaderboards
+
+- Badge batch checks and monitoring (read 2026-12-28) https://devforum.roblox.com/t/5026424 · https://create.roblox.com/docs/reference/engine/classes/BadgeService · https://create.roblox.com/docs/production/publishing/badges
 
 Accessed 2026-11-11. `Roblox/creator-docs` at commit 7cbffff (2026-11-10). On 2026-11-11 the API names, budgets and limits quoted above were re-read in the docs mirror; the DevForum threads below marked "search summary" were not re-read.
 

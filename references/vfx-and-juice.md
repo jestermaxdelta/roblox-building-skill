@@ -1,6 +1,8 @@
 # VFX and juice: principles, particles, beams, meshes, timing, shake, replication, budgets, safety
 
-What this is: the build-level reference for visual effects and game feel on Roblox: what makes a stylised effect readable, every effect instance and its traps, texture and mesh authoring, timing in milliseconds, hit-stop and camera work, the client-only replication pattern, pooling, budgets for a 3 GB Android phone, and motion and flash safety. Open it when building an effect or auditing why a game feels flat, laggy, unreadable or generic. Effect-by-effect builds are in `vfx-recipes.md`; viewed reference images and tutorials are in `visual-library/vfx.md` and `visual-library/vfx-learning.md`. It extends `game-craft.md` §1 (feedback tiers; §1.3 holds the shake, kick and hit-stop module) and `core-loop-tuning.md` §8 (juice ordered by build cost); neither is repeated here. UI pops and reward sequences are in `ui-motion-and-feedback.md`; sound in `audio-sfx-music.md`; comfort settings in `accessibility-and-player-qol.md`; frame budgets in `performance.md`; animation markers in `animation-and-rigs.md` §6.
+Build readable Roblox effects with particles, meshes, textures and camera feedback. Test the timing, flash safety and frame cost on a low-end phone.
+
+Open it when building an effect or auditing why a game feels flat, laggy, unreadable or generic. Effect-by-effect builds are in `vfx-recipes.md`; viewed reference images and tutorials are in `visual-library/vfx.md` and `visual-library/vfx-learning.md`. It extends `game-craft.md` §1 (feedback tiers; §1.3 holds the shake, kick and hit-stop module) and `core-loop-tuning.md` §8 (juice ordered by build cost); neither is repeated here. UI pops and reward sequences are in `ui-motion-and-feedback.md`; sound in `audio-sfx-music.md`; comfort settings in `accessibility-and-player-qol.md`; frame budgets in `performance.md`; animation markers in `animation-and-rigs.md` §6.
 
 Tags: `[official]` Roblox docs (mirror commit 7cbffff, 2026-11-10; re-checked 2026-11-11) and staff posts, `[community]` practice from named artists on realtimevfx.com, 80.lv and the DevForum (named in Sources), `[lihfolk]` adapted from LihFolk Vault V2 (CC BY 4.0; its numbers come from one production combat game and are starting points, not laws), `[VS]` version-sensitive, `[house]` house estimate. Terms: *VFX* = visual effects; *juice* = small non-gameplay responses that confirm an action; *emitter* = `ParticleEmitter`; *additive* = colours add to what is behind (glow); *value* = how light or dark a colour is, ignoring hue; *overdraw* = the same pixel drawn several times by stacked transparent layers; *telegraph* = a warning drawn before an attack lands; *block-in* = a first version built from plain white shapes.
 
@@ -75,6 +77,10 @@ An effect has three jobs **in this order**: communicate gameplay without clutter
 | Light on the scene from the effect | `PointLight` in an Attachment, `Shadows = false`, one per effect | Particles never light the world, even at `LightEmission = 1` `[official]` |
 | Whole-screen response | GUI overlay or a post effect on the Camera (§8) | Post effects on `Workspace.CurrentCamera` show for that player only `[official]` |
 | Runtime-generated images or meshes | Avoid: bake offline and upload | Loading an existing asset into `EditableImage`/`EditableMesh` needs asset permission, and clients have strict memory budgets for them `[official]` `[VS]` |
+
+**Particle fallback** `[official]` `[VS]` (4 Dec 2026). The Particle Emitter Detail & Warp Effects Studio beta adds secondary detail, distortion and alpha erosion to `ParticleEmitter` and `ParticleEmitter2D`. Published effects lose those additions during the beta. Disable it and replay the attack. If its warning shape disappears, fix the base texture and timing first.
+
+**Drawing into an image** `[official]` `[VS]` (3 Dec 2026). For a dynamic mask, `EditableImage` drawing methods have seven more `ImageCombineType` blend modes and an `ImageAlphaType` channel choice. Test on a transparent background so a colour-only change cannot hide a broken alpha channel. Profile Soft Light before using it on a moving effect.
 
 **ParticleEmitter.** Parent to a `BasePart` (particles spawn in its box or `Shape`) or to an `Attachment` (spawn at a point; rotate the attachment rather than using `EmissionDirection`). With the default camera scripts, emitters, beams and trails (also `Fire`, `Smoke`, `Sparkles`, `Explosion`) parented inside a character are hidden for that player in first person (since September 2024). To keep one visible, put it on a helper part parented **outside** the character model and welded to it (`WeldConstraint`, `Massless`, `CanCollide`/`CanQuery` false) `[official]` `[VS]`.
 
@@ -478,6 +484,8 @@ Asking for critique `[community]`: give the context (game, camera, device, the r
 - [ ] Scored 16+ on §16 from a hot 3 GB Android phone, in slow motion, at game distance, on the brightest and darkest floor, with 8 casters at one spot.
 
 ## Sources
+
+- Particle effects and image blending (read 2026-12-28) https://devforum.roblox.com/t/5016333 · https://devforum.roblox.com/t/5014489 · https://create.roblox.com/docs/reference/engine/enums/ImageCombineType
 
 Accessed 2026-11-10 and 2026-11-11. "(read)" = opened; "(viewed)" = images looked at. Nothing here rests on search summaries any more. Full annotated list with image links: `visual-library/vfx.md`, `visual-library/vfx-learning.md`.
 

@@ -1,6 +1,8 @@
 # Lighting and atmosphere: mood, readability and phone-safe light
 
-What this is: how Roblox lighting works after the unified-lighting change, how to build a mood from key, fill, colour, air and post-processing, how to budget local lights, how to switch looks per zone on the client, and how to keep the look alive on a phone with shadows off. Open it when choosing a look for a new game, lighting an interior or a night, adding zones or a day cycle, or when a live game looks flat, glows too much or is unreadable on phones (jump to §13 and §14). It owns lighting, atmosphere and post-processing values for the skill (`art-pipeline-blender.md` only says how fixtures and shells are built); frame budgets are in `performance.md` ("Shadows and lights"). Map layout is in `level-design-worldbuilding.md`. Reference images by mood (day, dusk, night, interior, cozy, horror, with before-and-after pairs) are in `visual-library/lighting-and-mood.md`; the whole-game art review that scores lighting beside the other disciplines is `art-direction-and-quality-bar.md` §8. Tags: `[official]` Roblox docs, `[community]` forum practice, `[lihfolk]` adapted from LihFolk Vault V2 (rules of thumb unless marked measured), `[VS]` version-sensitive, `[house]` house estimate. Untested: no preset, keyframe or safe range in this file was run in the engine here. Every property named exists and every value is inside its documented range (checked 2026-11-11), but each number is a starting point to tune on a phone and a PC.
+Light a Roblox scene, shape its atmosphere and switch moods by zone. Test the result on a phone with shadows disabled.
+
+Open it when choosing a look for a new game, lighting an interior or a night, adding zones or a day cycle, or when a live game looks flat, glows too much or is unreadable on phones (jump to §13 and §14). It owns lighting, atmosphere and post-processing values for the skill (`art-pipeline-blender.md` only says how fixtures and shells are built); frame budgets are in `performance.md` ("Shadows and lights"). Map layout is in `level-design-worldbuilding.md`. Reference images by mood (day, dusk, night, interior, cozy, horror, with before-and-after pairs) are in `visual-library/lighting-and-mood.md`; the whole-game art review that scores lighting beside the other disciplines is `art-direction-and-quality-bar.md` §8. Tags: `[official]` Roblox docs, `[community]` forum practice, `[lihfolk]` adapted from LihFolk Vault V2 (rules of thumb unless marked measured), `[VS]` version-sensitive, `[house]` house estimate. Untested: no preset, keyframe or safe range in this file was run in the engine here. Every property named exists and every value is inside its documented range (checked 2026-11-11), but each number is a starting point to tune on a phone and a PC.
 
 ## Contents
 
@@ -116,6 +118,7 @@ return clockTime
 | `Atmosphere` property | Does `[official]` | Working range `[lihfolk]` |
 |---|---|---|
 | `Density` | Amount of air between camera and object; obscures objects and terrain, not the skybox directly | 0.25–0.35 clear day, 0.4–0.55 hazy, 0.6+ fog and storms |
+| `StartDistance` (9 Dec 2026) | Distance in studs from the camera before atmospheric fog starts accumulating | Leave at 0 for the original look. If the player or road is washed out, move the start just past the action, then check that the distant silhouette still fades |
 | `Offset` | How light transmits between camera and sky: higher silhouettes the horizon, lower blends distant objects into the sky | 0–0.25 for endless open worlds, 0.25–0.5 for a crisp horizon |
 | `Haze` | Haziness above the horizon and into the distance | 0–3; most moods 1–2 |
 | `Color` | Hue of the air; needs `Haze` to show | Tint toward the zone palette |
@@ -123,6 +126,7 @@ return clockTime
 | `Decay` | Hue away from the sun; needs `Haze` and `Glare` above 0 | Cooler than `Color` at sunset |
 
 - Tuning order `[lihfolk]`: `Density` until distant geometry fades where the "edge of interest" should be; `Offset` until the horizon silhouette is right and nothing ghosts; `Haze` and `Color` for mood; `Glare` and `Decay` last, looking toward the sun.
+- **Ambient occlusion** `[official]` `[VS]`. Release 750 (9 Dec 2026) lists `Lighting.AmbientOcclusionIntensity` as pending. The 17 Dec reference update removed this entry. Keep shipped presets independent of it. If your build exposes it, compare 1 and 0 at fixed exposure and check that cues remain readable without contact shadows.
 - Ghosting: a low `Offset` with a high `Density` lets the skybox show through distant objects `[official]`. Raise `Offset`.
 - Density hides distance, it does not cull: hidden geometry still renders. Pair dense air with a smaller `StreamingTargetRadius` (`performance.md`) if the goal is performance.
 - Reference values `[official]`: the indoor tutorial uses `Density` 0.5 so sun shafts catch haze; the environmental-art curriculum sample uses Density 0.285, Offset 0.65, Decay (254,254,254), Glare 0.3, Haze 2 with Ambient and OutdoorAmbient both (26,34,36), Realistic, ShadowSoftness 0.15 and GeographicLatitude −18.
@@ -400,6 +404,10 @@ A row is a genre's default, not an answer: every game that pastes the tycoon gol
 - [ ] Low-detail mode exists and never removes gameplay information; nothing reads `SavedQualityLevel`; captured on the 3 GB Android phone.
 
 ## Sources
+
+- Lighting reference revision (read 2026-12-28) https://github.com/Roblox/creator-docs/commit/f54a821307bbfd88e3fdc561bc32e3d145ea8716
+
+- Fog and lighting controls (read 2026-12-28) https://devforum.roblox.com/t/5025106 · https://create.roblox.com/docs/environment/atmosphere · https://create.roblox.com/docs/release-notes/release-notes-750
 
 Accessed 2026-11-10; platform facts re-checked on 2026-11-11.
 

@@ -1,6 +1,8 @@
 # Physics and vehicles
 
-What this is: how Roblox simulates and replicates physics, and how to build characters, platforms, ragdolls, projectiles and vehicles on top of it without flinging, jitter or exploits. Open it when a design includes anything unanchored, or when a live game has physics bugs, laggy vehicles or movement cheats (jump to "Level-up"). Collision fidelity per asset type, sleep thresholds and query rules are in performance.md; the threat model, server authority mode and the suspicion ladder are in networking-and-security.md; this file does not repeat them. Snippets are unexecuted sketches. Tags: `[official]`, `[community]`, `[VS]` version-sensitive, `[house]`, `[lihfolk]` adapted from LihFolk Vault V2.
+Build Roblox characters, moving platforms, ragdolls, projectiles and vehicles. Diagnose jitter and check simulation ownership across clients.
+
+Open it when a design includes anything unanchored, or when a live game has physics bugs, laggy vehicles or movement cheats (jump to "Level-up"). Collision fidelity per asset type, sleep thresholds and query rules are in performance.md; the threat model, server authority mode and the suspicion ladder are in networking-and-security.md; this file does not repeat them. Snippets are unexecuted sketches. Tags: `[official]`, `[community]`, `[VS]` version-sensitive, `[house]`, `[lihfolk]` adapted from LihFolk Vault V2.
 
 ## Start here by level
 
@@ -27,7 +29,8 @@ For a common task, read only these sections, in this order; the last one is the 
 
 - The engine simulates every unanchored assembly at 240 Hz by default, about 4 "worldsteps" per 60 fps frame `[official]`. Scripts see results in `RunService.PreSimulation` (write control inputs and forces here), `PostSimulation` and `Heartbeat` (read results).
 - Units `[official]`: 1 stud is 0.28 m; default `Workspace.Gravity` is 196.2 studs/s², while Earth gravity converted to studs would be 35 studs/s². Roblox gravity is therefore about 5.6 times stronger per stud than reality. Every realistic spring, buoyancy or flight constant feels stiff and nervous until it is retuned for this (sections 10.2, 10.5).
-- The solver is iterative. It is good at stacks, hinges and springs with sane mass ratios, and bad at small, fast, spinning colliders, very light parts jointed between heavy ones, and unlimited forces. `[VS]` `Workspace.NextGenerationPhysicsSolver` is a rollout-state property; the API reference says only that it "can provide improved accuracy and robustness in complex setups" `[official]`. No measurements found, so leave it on Default unless a test of your own mechanism shows a gain.
+- The solver is iterative. It is good at stacks, hinges and springs with sane mass ratios, and bad at small, fast, spinning colliders, very light parts jointed between heavy ones, and unlimited forces.
+- **Solver comparison** `[official]` `[VS]` (2 Dec 2026, Studio beta). On a copy enable File > Beta Features > Next Generation Physics Solver, then set `Workspace.NextGenerationPhysicsSolver` to Enabled. Repeat the same loaded spring, vehicle and ragdoll tests with the default solver. Check joint drift and settling time. Publishing does not switch the live solver during this beta. Restore Default before publishing unless you intend to opt in when the live rollout starts.
 - **The two questions** that answer almost every physics bug `[lihfolk]`: (1) What is the assembly: which parts move together, which is the root, what is the total mass, is anything anchored? (2) Which machine runs its physics (the server, a single client, or none because it is asleep or anchored), and can that owner switch during play? Settle both with Studio's visualisation before reading code: Visualization Options > Network owners and Awake parts; Studio Settings > Physics > Are Assemblies Shown, Are Timesteps Shown.
 
 ## 2. Assemblies and mass
@@ -98,6 +101,8 @@ Legacy `Body*` movers are deprecated `[official]`; they still run in old models,
 
 ## 6. Character controllers
 
+**Consistent Gameplay** `[official]` `[VS]` (7 Dec 2026). Re-test custom forces and step heights across body shapes after the mass, collision and HipHeight fixes. In Avatar Settings > Movement > Collision, check `BodyPartsCollidableOnDeath`. With Single Collider and **Use hitbox**, touch and query hits report `HitboxPart` instead of individual limbs. It disappears before `Died` handlers. Test headshots, foot triggers and corpse interaction. For a custom scale, verify ground contact with the chosen hitbox size.
+
 **Default Humanoid.** A state machine that also applies forces: it drives toward `WalkSpeed` along `MoveDirection`, holds `HipHeight`, and manages limb collision. Defaults: `WalkSpeed` 16 studs/s, `JumpHeight` 7.2 studs; time to apex is `sqrt(2h / g)`, about 0.27 s at default gravity.
 
 - States `[official]`: FallingDown, Ragdoll, GettingUp, Jumping, Swimming, Freefall, Flying, Landed, Running, RunningNoPhysics, StrafingNoPhysics, Climbing, Seated, PlatformStanding, Dead, Physics. Disable the ones the game never uses (`Climbing` without ladders, `Swimming` without water, `FallingDown` and `Ragdoll` so small fast parts cannot trip characters). `SetStateEnabled` does not replicate: call it on the server **and** on the owning client. `ChangeState` only works on the machine that owns the character.
@@ -108,7 +113,9 @@ Legacy `Body*` movers are deprecated `[official]`; they still run in old models,
 
 **Character Controller Library** `[VS]`. `AvatarAbilities` rebuilds character movement as Luau "abilities" with start and run conditions, conflict rules and lifecycle callbacks that run on both the predicting client and the authoritative server. Conflict: the staff post "[Full Release] The Future of Character Movement: Character Controller Library" (8 April 2026, updated 30 April) says it is available in live experiences `[official: DevForum, read]`, while the docs page still carries a beta notice and an enable step `[official]`. It is opt-in through Avatar Settings > Movement `[official]`. Treat it as adoptable for new projects built on server authority; prototype before migrating a live game.
 
-**Avatar Joint Upgrade** `[VS]`. `AnimationConstraint` is now the default joint for R15 player rigs when `StarterPlayer.AvatarJointUpgrade` is enabled (the default for new experiences) `[official]`. What breaks in older code: `FindFirstChildOfClass("Motor6D")` and `IsA("Motor6D")` find nothing (check for `AnimationConstraint` first, then fall back); `C0`, `C1`, `Part0`, `Part1` are read-only aliases; procedural motion multiplies into `Transform` during `PreSimulation` instead of writing `C0`; never edit `RigAttachment.CFrame`.
+**Grab and throw** `[official]` `[VS]` (10 Dec 2026). In the AvatarAbilities Character Controller Library Studio beta, tag a loose prop or its Model `Holdable` and try grab, carry, orient, use and throw. Check for conflicts with equip and drop bindings. Compare a light and a heavy prop. Keep this beta out of the live input path until tested on the target client.
+
+**Avatar Joint Upgrade**. For the R15 migration and movement test, see `animation-and-rigs.md` §1. Apply the ragdoll recipe below for the actual joint class.
 
 ## 7. Moving platforms
 
@@ -369,6 +376,8 @@ end
 
 ## Sources
 
+- Solver and character controls (read 2026-12-28) https://devforum.roblox.com/t/5012672 · https://devforum.roblox.com/t/5022403 · https://devforum.roblox.com/t/5026502 · https://create.roblox.com/docs/studio/avatar-settings
+
 Accessed 2026-11-11. `Roblox/creator-docs` at commit 7cbffff (2026-11-10).
 
 - https://github.com/Roblox/creator-docs: `content/en-us/physics/{network-ownership,adaptive-timestepping,mover-constraints,assemblies,units,sleep-system}.md`, `workspace/collisions.md`, `characters/character-controller-library/index.md`, `projects/server-authority/index.md`, `reference/engine/classes/{Workspace,WorldRoot,BasePart,VehicleSeat,Humanoid,ControllerManager,AnimationConstraint,Motor6D,StarterPlayer,HingeConstraint,SpringConstraint,CylindricalConstraint,PhysicsService,Player,Model}.yaml`, `reference/engine/enums/{HumanoidStateType,ModelStreamingMode}.yaml`, `workspace/streaming/frustum.md` (read)
@@ -379,4 +388,4 @@ Accessed 2026-11-11. `Roblox/creator-docs` at commit 7cbffff (2026-11-10).
 - Projectiles (search summary): https://devforum.roblox.com/t/securecast-server-authoritative-projectiles-with-lag-compensation-multi-threading-and-more/2546164, https://devforum.roblox.com/t/fastcast2-an-improved-version-of-fastcast-with-parallel-scripting-more-extensions-and-statically-typed-a-powerful-modern-projectile-library/4093890, https://devforum.roblox.com/t/alternatives-to-fastcast/2630169
 - Ragdolls, platforms, movement checks (search summary): https://devforum.roblox.com/t/ragdoll-goes-through-ground-due-to-networkownership-changing/1119672, https://devforum.roblox.com/t/knockback-ragdoll-is-lagging/3441781, https://devforum.roblox.com/t/player-falling-off-moving-platform/2525985, https://devforum.roblox.com/t/preventing-anti-exploit-false-positives/280892, https://devforum.roblox.com/t/making-a-good-speed-hack-detector/2026856
 - GitHub repository search (read: listing metadata only): `lisphm/A-Chassis` (MPL-2.0, last push 2026-10), `weenachuangkud/FastCast2` (last push 2026-11)
-- Lines marked "search summary" were not re-read on 2026-11-11. No evidence found: an official description of what `NextGenerationPhysicsSolver` changes; measurements of server authority prediction on high-speed constraint vehicles; an official number for vehicles per server.
+- Lines marked "search summary" were not re-read on 2026-11-11. No evidence found: measurements of server authority prediction on high-speed constraint vehicles; an official number for vehicles per server.

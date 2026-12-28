@@ -1,6 +1,8 @@
 # Community, moderation and safety
 
-How to keep a Roblox game's players safe and its community healthy: child safety and age-appropriate design, the maturity label, chat and text rules, in-game reporting and moderation tools, ban policy, staff and admin tools, exploiters and leaks, community spaces, feedback pipelines, backlash, creators, a crisis playbook and privacy. Open it before adding any feature where one player can reach another (chat, trading, building, voice, parties), when setting up a group, Discord or moderator team, and when something goes wrong in a live game. Platform rules here changed several times in 2025–2026; every `[VS]` item must be re-checked at create.roblox.com/docs. The privacy section touches law: **this is not legal advice**; read the current Roblox Terms of Use and Community Standards and ask a qualified professional about privacy law, contracts with moderators and anything involving minors. Tags: `[official]` Roblox docs, `[community]` forum, press or vendor practice, `[VS]` version-sensitive, `[house]` house estimate, `[lihfolk]` adapted from LihFolk Vault V2 (CC BY 4.0).
+Check Roblox content ratings, age restrictions, chat and text filtering. Plan player reports, moderation, appeals and privacy before opening a community.
+
+Open it before adding any feature where one player can reach another (chat, trading, building, voice, parties), when setting up a group, Discord or moderator team, and when something goes wrong in a live game. Platform rules here changed several times in 2025–2026; every `[VS]` item must be re-checked at create.roblox.com/docs. The privacy section touches law: **this is not legal advice**; read the current Roblox Terms of Use and Community Standards and ask a qualified professional about privacy law, contracts with moderators and anything involving minors. Tags: `[official]` Roblox docs, `[community]` forum, press or vendor practice, `[VS]` version-sensitive, `[house]` house estimate, `[lihfolk]` adapted from LihFolk Vault V2 (CC BY 4.0).
 
 ## Start here by level
 
@@ -44,7 +46,8 @@ Never build:
 | Effect on games `[official]` | Staff FAQ: "you can expect to see a drop in chat usage which may impact gameplay if chat is a core part of your experience". In the three countries that went first (early December 2025), more than 50% of daily active users had completed a check by the end of that month. No figure for the drop in chat itself was found |
 | What code can know | `TextChatService:CanUserChatAsync`, `CanUsersChatAsync`, `CanUsersDirectChatAsync`, `GetChatGroupsAsync(players)` (matching group id = can chat), `VoiceChatService:IsVoiceEnabledForUserIdAsync`, and `Player.AgeChecked` (`Enum.AgeCheckStatus.Unchecked` or `Checked`, replicated) `[official]`. Never an age |
 | Age Check API `[official]` `[VS]` | `Player:PromptAgeCheck()` opens Roblox's age-check flow (staff post of 12 Oct 2026, aimed at games for 18+ players and the US 18+ DevEx rate). Repeat calls within about 15 minutes are dropped silently; console and VR cannot complete it; some players need parental consent or are in a cooldown, so `Unchecked` can be permanent. House use: only from a deliberate tap on an optional, clearly labelled button ("Age check for the 18+ lounge"), never on spawn, never repeated after a decline in the same session, never gating the core loop or anything a younger player needs; any thank-you is small and cosmetic (§18) |
-| Reaching under-16s `[official]` | Owner in good standing, verified (facial estimation under 18, government ID at 18+), 2-step verification, a Minimal/Mild/Moderate content maturity rating, and either a Plus or Premium subscription held 2+ months or a one-time refundable per-game fee (creators who had the free Plus grant are excused from the fee until 19 Dec 2026). Then evaluation: a trial with age-checked 16+ users, a safety review, and 100 unique plays by highly engaged age-checked users within 60 days (250 until 19 Nov 2026), tracked at Publish Settings ⟩ Manage Audience. Expedited review: 50,000 R$ refundable fee |
+| Verification levels `[official]` `[VS]` (28 Dec 2026) | In a server Script, `player:IsVerified()` defaults to `Enum.VerifiedLevel.Low`. High is stricter and can be useful for ranked entry. This is an account verification threshold. It reveals neither age nor whether two accounts belong to the same person. Keep the policy and communication checks above |
+| Reaching under-16s `[official]` `[VS]` | Check the creator requirements, fees and evaluation in `studio-workflow.md` §4. Check regional eligibility separately in §3 below |
 | Parents `[official]` | Linked parents can approve specific games ("Approved Experience", not for Restricted), see friends, screen time and spending, and set who a child may collaborate with in Studio |
 | Team side | Team Create with other people requires an age check and, by default, compatible age groups (see `team-business-legal.md`) |
 
@@ -52,7 +55,7 @@ Design consequences `[house]`: assume many players in any server cannot see each
 
 ## 3. Maturity label and the design choices that move it `[official][VS]`
 
-Since 11 Nov 2026 the Maturity & Compliance Questionnaire is the **Content Ratings Questionnaire**, and a game carries up to two ratings: a Roblox content maturity rating (every region) and an IARC rating (ESRB, PEGI, USK, ACB, ClassInd, GRAC and others, shown per region). Kids & Select games need an accepted IARC rating to stay playable in Australia from 26 Jan 2027; Roblox reviewers pre-fill it and email the owner by the end of December, the owner reviews and accepts (Creator Hub ⟩ Publish settings ⟩ Content ratings) `[official]` `[VS]`.
+Since 11 Nov 2026 the Maturity & Compliance Questionnaire is the **Content Ratings Questionnaire**, and a game carries up to two ratings: a Roblox content maturity rating (every region) and an IARC rating (ESRB, PEGI, USK, ACB, ClassInd, GRAC and others, shown per region). **Australia, checked 28 Dec 2026** `[official]` `[VS]`. For Kids and Select, open the game's Content Ratings in Creator Hub, review the pre-filled IARC answers, correct them and accept the rating by **2 Feb 2027**. Without an assigned rating Roblox may remove the game from the Australian Kids and Select catalogue until rated. Check the assigned rating after submitting.
 
 Content maturity ratings: Minimal and Mild (Kids, Select, 16+), Moderate (Select and 16+), Content May Vary (age-checked 16+ only; what you get from the single first question, which covers most but not all regions), Restricted (ID-verified 18+; unplayable in Korea, Saudi Arabia and Türkiye; can never be lowered; choosing it restarts running servers without the under-18 players). A game with no ratings is unplayable for everyone. Answer for the most extreme content a player can meet, and re-submit whenever an update changes an answer; repeated wrong answers put the game and account at risk. Resubmitting pauses ad eligibility (`monetization-and-policy.md`).
 
@@ -64,7 +67,7 @@ Content maturity ratings: Minimal and Mild (Kids, Select, 16+), Moderate (Select
 | Scary elements: mild vs moderate (visible organs, open wounds, bleeding eyes) | Horror art direction decides the label; stylise to stay in Mild |
 | Primary activity is talking or hanging out ("vibe" games, sad rooms) | Social hangout: age-checked 16+ only, regardless of other answers. Roleplay with roles and props central to play is not a hangout; a title or description that sells "hangout" can make it one |
 | Hangout with private spaces (bedroom, bathroom stall, small tent) | ID-verified 18+ |
-| Freehand drawing, spray paint, pixel canvases, even temporary or per-round, visible to others | Free-form user creation: 16+. Building with pre-made 3D assets or anything moderated before display does **not** count |
+| Freehand writing, drawing or spray paint and blank pixel grids visible to others, including temporary or timed reveals | Free-form creation is 16+. Declare it even when a drawing is reviewed before display. Include tools that let players publish free-form creations through `AssetService:PromptCreatePlatformContentAsync()` (11 Dec 2026 recap). Assembling pre-made 3D pieces and text moderated by `TextChatService` are excluded. Declare media sharing separately where applicable (28 Dec 2026) |
 | Primary theme is a current polarising social, political or religious issue | 16+, and not recommended or discoverable unless age-verified |
 | Romantic themes (even a quick kiss, or in the title), strong language, strong violence, heavy realistic blood | ID-verified 18+ |
 | Any depiction, reference or use of alcohol, including characters drinking at a bar | ID-verified 18+. A fantasy tavern serving ale moves the whole game; serve something else |
@@ -86,15 +89,16 @@ Parents can bypass most content limits for their child but not the 16+ limit on 
 | Chat window, bubbles, team and direct messages, custom chat UIs, radios, phones, admin tools that let players or admins message each other | `TextChatService` only |
 | Direct or private channels | Check `CanUsersDirectChatAsync`, mark the channel with `TextChannel:SetDirectChatRequester()` |
 | Player-editable text others can see (signs, pet names, plates, bulletin boards, comments) | Filter with `TextService`, **and** rate-limit to at most one submission per minute per player. Comments may not have replies: replies are a conversation |
-| Preset phrases, chat wheels | Quick Words (Creator Hub ⟩ Configure ⟩ Chat): up to three custom categories of three to ten phrases, each under 25 characters, written in English, auto-translated, reviewed before going live. Required for player-usable presets by May 2027; the staff post of 2026-10-21 says custom presets stop rendering in chat and the preset policy changes by February 2027 |
+| Preset phrases, chat wheels | Quick Words (Creator Hub ⟩ Configure ⟩ Chat ⟩ Quick Words, checked 28 Dec 2026). General stays available alongside up to four custom categories of three to twelve phrases, each under 25 characters, written in English, auto-translated, reviewed before going live. Required for player-usable presets by May 2027; the staff post of 2026-10-21 says custom presets stop rendering in chat and the preset policy changes by February 2027 |
 | Developer-set text (menus, status lines, one-way announcements, moderation logs) | No filtering needed if players cannot alter or reply. Admin commands that let players reply, or admins chat with each other, count as chat |
 
 **Platform-integrated chat.** Timeline from the staff post of 2026-10-21: opt in now with `TextChatService.PlatformIntegratedChat = Enabled` (Studio only); in February 2027 every new and existing game is opted in automatically and can still opt out by setting it to `Disabled` (the post's API table says "before March 2027"); from May 2027 it is the only way to have custom chat. Prefixes become filtered role badges in February 2027 (two per player, colour settable at runtime). When enabled:
 
 - Roblox renders all chat, in the default window or in a `TextChannelWindow` whose `Target` is a `TextChannel`. Drawing messages in a custom UI is no longer possible.
+- **Duplicate channel messages** `[official]` `[VS]` (8 Dec 2026 reference). If a custom channel has a dedicated window, `ChatWindowConfiguration.TextChannelDisplayMode` can use `Enum.TextChannelDisplayMode.DefaultTextChannels` to keep it out of the main window. Check which default channels exist first. With `CreateDefaultTextChannels` off there may be nothing to show there.
 - `TextChatMessage.Text` and `.Translation` return `""` with a warning; `PrefixText` is unsupported; `TextChannel:SendAsync` presets move to Quick Words; `OnIncomingMessage` and `Player.Chatted` no longer yield text. Chat-triggered commands must be `TextChatCommand`s. No API returns message content.
 - Moderators with the group permission can view chat read-only (§11).
-- Roadmap from the same thread (update of 22 Oct 2026) `[VS]`: display-name colour and gradients in November 2026, message history for moderators by the end of 2026, keyword-anywhere `TextChatCommand`s by February 2027, creator-added blocked words by May 2027. One-way announcements written by the creator (`DisplaySystemMessage`, sent to each client) are not chat and are not under the one-minute limit.
+- **Commands** (28 Dec 2026) `[official]` `[VS]`. The API reference lists `TextChatCommand.MatchMode` (StartsWith, Exact, WholeWord) and `DeliverMessage`. Leave delivery off for admin commands so matching text is consumed. Check support in the target client before relying on newer match modes. Test a command, an ordinary sentence containing the alias and an unauthorised player. One-way creator announcements through `DisplaySystemMessage` are separate from chat.
 
 What to do today `[house]`, following `[lihfolk]`:
 
@@ -366,7 +370,7 @@ Retention defaults `[house]`: rule reports 30–90 days; ban evidence 180 days a
 | Avatar-channel report spike after an editor shipped | Outfit or body editor abused | Preset options, bounding limits, restrict or roll back the editor |
 | Game moderated for chat | Text conversation possible outside `TextChatService`; editable text without the one-minute limit | Remove or rate-limit, then appeal describing the change |
 | Signs, names or trade notes show ⏱️⏱️⏱️; a text-limit banner in Creator Hub | Temporary text limit: Roblox saw conversations outside `TextChatService` (§4) | Find every filtered text surface, route chat to a `TextChannel`, limit the rest to one per minute on the server, publish the root place |
-| Kids & Select reach about to drop in Australia | IARC rating not accepted before 26 Jan 2027 | Review and accept the pre-filled rating in Publish settings ⟩ Content ratings |
+| Kids & Select reach about to drop in Australia | IARC rating not accepted by 2 Feb 2027 | Review and accept the pre-filled rating in Publish settings ⟩ Content ratings |
 | Game suddenly unplayable or audience collapsed | Missing or changed maturity label; a new drawing, hangout or private-space feature | Complete the questionnaire; remove or gate the feature; re-submit |
 | "Players never answer in chat" | Age groups cannot see each other; many unchecked accounts | `CanUsersChatAsync`, `GetChatGroupsAsync` lobbies; non-chat coordination |
 | Chat tags, commands or quick-chat wheel stopped working | `PlatformIntegratedChat` enabled or two modules sharing a callback slot | Native features (`TextChatCommand`, Quick Words, `TextChannelWindow`); one owner per callback |
@@ -407,6 +411,17 @@ Retention defaults `[house]`: rule reports 30–90 days; ban evidence 180 days a
 - [ ] RTBF templates cover every store; webhook or manual process for the rest; data inventory lists external services; no chat or real-world personal data stored.
 
 ## Sources
+
+- Publishing free-form creations (read 2026-12-28) https://devforum.roblox.com/t/5027988
+
+- Default chat window and separate channels (read 2026-12-28) https://create.roblox.com/docs/reference/engine/classes/ChatWindowConfiguration
+
+- Account verification levels (read 2026-12-28) https://create.roblox.com/docs/production/publishing/account-verification · https://create.roblox.com/docs/reference/engine/classes/Player#IsVerified
+
+- Quick Words limits and temporary enforcement (read 2026-12-28) https://create.roblox.com/docs/chat/quick-words · https://create.roblox.com/docs/chat/guidelines · https://create.roblox.com/docs/ui/temporary-limits · https://devforum.roblox.com/t/4998199
+
+- Australian deadline and free-form creation (read 2026-12-28) https://create.roblox.com/docs/production/promotion/content-ratings · https://devforum.roblox.com/t/4985897
+- Chat commands and migration (read 2026-12-28) https://create.roblox.com/docs/reference/engine/classes/TextChatCommand · https://create.roblox.com/docs/release-notes/release-notes-749 · https://devforum.roblox.com/t/4948433
 
 Accessed 2026-11-11 unless dated. "(read)" = opened and read; "(search summary)" = seen only through web search result text on 2026-11-10 and not re-opened.
 

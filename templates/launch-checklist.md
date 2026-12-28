@@ -10,7 +10,7 @@ Do not start this checklist while any of these is true: nobody outside the team 
 
 ## T-21 days: reach and audience
 
-- [ ] Kids/Select path chosen and started: creator verified with 2FA, questionnaire done, Plus/Premium for 2 months or the 1,000 R$ fee; plan for 100 engaged age-checked 16+ plays inside 60 days (older-audience content, community, or a Qualify for Kids and Select campaign with its own budget; it stops at the threshold), or the 50,000 R$ expedited review. Owner: __ Date: __
+- [ ] Kids/Select path chosen and started: creator verified with 2FA, questionnaire done, Plus/Premium for 2 months or the 1,000 R$ fee; plan for 100 engaged age-checked 16+ plays inside 60 days (older-audience content, community, or a "Qualify for Roblox Kids and Select" campaign with its own budget; it stops at the threshold), or the 50,000 R$ expedited review. Owner: __ Date: __
 - [ ] Roblox group live and linked; social links set on the details page (owner age-verified 16+); no URLs, invite codes or handles anywhere in-game.
 - [ ] One share link per channel and per creator created; LaunchData perks tested.
 - [ ] Clip features in the build: hide-UI creator cam, reveal moments with real odds, readable in-world numbers, private servers.
@@ -67,7 +67,7 @@ Do not start this checklist while any of these is true: nobody outside the team 
 
 ## T-7 to T-3 days: soft launch (public, "Exclude from recommendations" on)
 
-- [ ] A few hundred players you control brought in (community, testers' friends, a small Plays campaign with a LaunchData tag). Owner: __ Date: __
+- [ ] A few hundred players you control brought in (community, testers' friends, a small "All plays" campaign with a LaunchData tag). Owner: __ Date: __
 - [ ] Zero data loss and no stuck tutorial states across the cohort; console clean.
 - [ ] 85%+ of new players reach the first reward within 60 s (fix first if under 70%); a failing step is repaired with references/tutorial-and-onboarding.md §14, one change per release.
 - [ ] Biggest single-step drop in the first 3 minutes is under 15% (fix first if over 25%).

@@ -1,6 +1,8 @@
 # Networking and security
 
-What this is: the remote design rules, the threat model, the server-side guard, and the anti-cheat, ban, backdoor and credential practices for a Roblox game. Open it when designing a network surface, or jump to "Level-up audit" for a live game that is being exploited or has never been reviewed. Distilled from knowledge-base sections 4.4 and 4.5; platform facts and API signatures re-checked at source on 2026-11-11 (`Roblox/creator-docs`, DevForum staff posts); device trust, ban lists and Roblox's own ban principles updated on 26 Nov 2026. Every client-to-server remote in a shipped game goes through the guard in this file. Snippets are unexecuted sketches. Tags: `[official]`, `[community]`, `[VS]` version-sensitive, `[house]`, `[lihfolk]` adapted from LihFolk Vault V2.
+Design and validate Roblox remotes on the server. Review movement, purchases, moderation and third-party code before shipping.
+
+Open it when designing a network surface, or jump to "Level-up audit" for a live game that is being exploited or has never been reviewed. Distilled from knowledge-base sections 4.4 and 4.5; platform facts and API signatures re-checked at source on 2026-11-11 (`Roblox/creator-docs`, DevForum staff posts); device trust, ban lists and Roblox's own ban principles updated on 26 Nov 2026. Every client-to-server remote in a shipped game goes through the guard in this file. Snippets are unexecuted sketches. Tags: `[official]`, `[community]`, `[VS]` version-sensitive, `[house]`, `[lihfolk]` adapted from LihFolk Vault V2.
 
 Contents: Start here by level · The three remote types · Designing the network surface · Threat model: what an exploiting client can always do · Exploit landscape · Server authority mode · Threat modelling: procedure and walkthroughs by system · Validation layers · Remote guard and rate limiter · Remote review procedure · Movement and combat checks · Detection, honeypots and consequences · Ownership, access control and third-party code · HttpService and secrets · Backdoors, plugins and team hygiene · Level-up audit · Review gate · Sources
 
@@ -65,6 +67,8 @@ Read all replicated code (including disabled scripts); control its character and
 
 It cannot read or change `ServerScriptService` or `ServerStorage`, change server-side properties directly, or call server-only APIs.
 
+**Check deaths and resets before 12 Jan 2027** `[official]` `[VS]` (11 Dec 2026 notice). Roblox will enforce `Workspace.RejectCharacterDeletions` for every game. If a LocalScript deletes a head or joint to cause death, the server can still see a living character. Ask the server to reset the caller, validate the request there and apply the death there. Test with a second client and check respawn, scoring and dropped items once each.
+
 For each new feature ask: what happens if this remote is fired 1,000 times per second, with garbage arguments, with another player's objects, from across the map, while dead, during a round transition?
 
 ## Exploit landscape, late 2026 `[VS]`
@@ -80,10 +84,13 @@ For each new feature ask: what happens if this remote is fired 1,000 times per s
 Status `[official: DevForum staff posts, read]`: Early Access 7 October 2025, Studio beta 9 December 2025, client beta 30 April 2026, full release for all games 9 July 2026. One stale line remains in the docs: `scripting/security/network-ownership.md` still says "currently in beta", while `projects/server-authority/index.md` carries no beta notice.
 
 - Enable with `Workspace.AuthorityMode = Server` in Studio's Workspace properties. It forces `NextGenerationReplication`, `PlayerScriptsUseInputActionSystem`, `SignalBehavior = Deferred`, `UseFixedSimulation` and `StreamingEnabled` `[official]`.
+- **Replication budget** `[official]` `[VS]` (17 Dec 2026 API reference). With next-generation replication enabled, `Workspace.ReplicationFrequency` caps the update rate and `ReplicationThroughput` sets per-player bandwidth. Both default to Automatic and are read at server start. Compare one setting at a time in fresh test servers. Check arrival delay as well as bytes per player.
 - What it removes: fly, speed, teleport and fling as classes. Clients report inputs only; the server simulates; clients predict and roll back on misprediction.
 - What it demands `[official]`: core logic in a shared ModuleScript bound with `RunService:BindToSimulation`; simulation inputs through the Input Action System (InputContexts parented under the Player), still sanity-checked; custom state in attributes, written only inside the bound simulation function (first 64 per instance, names and string values ≤ 50 characters); no `Destroy` or reparenting inside the simulation; Tools are not fully supported yet (weld a Model and track "equipped" in an attribute); look tracks up with `Animator:GetTrackByAnimationId()` each frame rather than caching them; effects run outside the simulation and must be reversible.
 - What it does not remove: remote validation, economy exploits, backdoors. RemoteEvents are still needed and are not ordered against property and attribute updates.
 - Use it for competitive FPS, racing, sports and fighting games. For simulators, tycoons, obbies and social games, client ownership plus the checks below is enough `[house]`. Retrofitting a live game means rewriting the movement and combat core: do it in a separate test universe, never in place.
+- **Inspect the live client** `[official]` `[VS]` (16 Dec 2026). Press Ctrl+Shift+F6 for the Server Authority Visualizer. Record Resim Steps, Max Resim Steps and Input Latency during the same manoeuvre at different latencies. Use Studio for the detailed misprediction trace. Studio Assistant now includes a Server Authority skill for reviewing the setup.
+- **Simulation frequency** `[official]` `[VS]` (release 751, 15 Dec 2026). The reference now gives `Enum.StepFrequency.Hz60` as the default for `BindToSimulation` and `BindToAnimation`, including the parallel variants. Pass the intended frequency explicitly when tuning depends on it. Use the callback delta and test a rollback.
 - Cost: more server CPU. Optimise first; Extended Services for Compute is the paid fallback (see performance.md).
 
 ## Threat modelling: procedure and walkthroughs by system
@@ -353,8 +360,9 @@ Team and credential hygiene `[official]`:
 
 - Group roles: keep "edit" separate from "edit and publish"; API-key management, secrets, data-store key and store deletion, ban configuration and payouts are separate permissions, several grantable per game. Give each person the minimum. After any incident read Activity History (Studio Window menu or Creator Hub) and the group audit log.
 - Open Cloud keys: a key can reach everything its owner can. Create CI keys on a dedicated automation account that belongs only to the target group with a minimal role; keep Restrict by Experience on; add an IP allowlist (not for keys used from inside a place); set an expiry and own the rotation; store keys in CI secrets. Never put a `.ROBLOSECURITY` cookie in CI: it is a full account session.
-- Studio MCP clients can read and modify open places. `open_cloud_invoke` permissions are per game and per person; stay on Balanced and leave Money & monetization, Player consequences, Security & credentials, `universe:write` and `universe-places:write` off except for the task that needs them. "Save & load data" lets `execute_luau` write live DataStores (only when the game also has Studio API access on). Money & monetization now includes `ad.campaign:write`, which creates and funds ad campaigns from your ad credit or card (docs, 17 Nov 2026): on only for a reviewed campaign, off afterwards.
+- Studio MCP clients can read and modify open places. Check the scope warnings in `engineering-architecture.md` §AI agents and the Studio MCP before using `open_cloud_invoke`. Stay on Balanced and leave Money & monetization, Player consequences, Security & credentials, `universe:write` and `universe-places:write` off except for the task that needs them. "Save & load data" lets `execute_luau` write live DataStores (only when the game also has Studio API access on). Money & monetization now includes `ad.campaign:write`, which creates and funds ad campaigns from your ad credit or card (docs, 17 Nov 2026): on only for a reviewed campaign, off afterwards.
 - Script Capabilities (above) are still a client beta `[official]`: useful for quarantine tests, not a control to rely on.
+- **Sandbox diagnosis** `[official]` `[VS]` (7 Dec 2026 clarification). If a `RemoteFunction` invocation fails before the callback runs, compare the caller’s capabilities with the ancestors of the remote. The boundary applies in both directions. Keep server-side validation even when the call reaches the handler.
 
 Creator account security and takeover recovery `[lihfolk, community-reported]`:
 
@@ -474,6 +482,14 @@ print(remotes, "remotes;", review, "server scripts to read first")
 Grep `references/knowledge-base.md` for `## 4.4` and `## 4.5`.
 
 ## Sources
+
+- Character deletion rollout (read 2026-12-28) https://devforum.roblox.com/t/2196175
+
+- Replication settings (read 2026-12-28) https://create.roblox.com/docs/reference/engine/classes/Workspace
+
+- Sandboxed invocation rules (read 2026-12-28) https://create.roblox.com/docs/scripting/capabilities
+
+- Simulation and diagnostics (read 2026-12-28) https://devforum.roblox.com/t/5035614 · https://create.roblox.com/docs/projects/server-authority · https://create.roblox.com/docs/reference/engine/classes/RunService · https://create.roblox.com/docs/release-notes/release-notes-751
 
 Accessed 2026-11-11. `Roblox/creator-docs` at commit 7cbffff (2026-11-10).
 

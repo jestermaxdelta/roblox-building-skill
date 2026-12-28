@@ -1,6 +1,8 @@
 # Luau mastery: first script to expert idioms
 
-What this is: a Luau language reference in three tiers (beginner, intermediate, expert) plus game-math essentials, a deprecated-to-modern API table and style conventions. Open it when writing or reviewing any script, when a developer asks "how do I do X in Luau", or when modernising an old codebase. Language facts were re-checked on 2026-11-11 against `Roblox/creator-docs` (commit 7cbffff), `luau-lang/site` (luau.org source, eaf5519), `luau-lang/rfcs` (5fcbb5a) and `luau-lang/luau` (f46d879), and tool support against the StyLua, Selene and luau-lsp changelogs. Snippets are unexecuted sketches. Tags: `[official]` Roblox docs or luau.org, `[community]`, `[VS]` version-sensitive, `[house]`, `[lihfolk]` adapted from LihFolk Vault V2.
+Learn Luau for Roblox, from a first script to typed modules, game maths and profiling. Check replacements for deprecated APIs before updating old code.
+
+Open it when writing or reviewing any script, when a developer asks "how do I do X in Luau", or when modernising an old codebase. Language facts were re-checked on 2026-11-11 against `Roblox/creator-docs` (commit 7cbffff), `luau-lang/site` (luau.org source, eaf5519), `luau-lang/rfcs` (5fcbb5a) and `luau-lang/luau` (f46d879), and tool support against the StyLua, Selene and luau-lsp changelogs. Snippets are unexecuted sketches. Tags: `[official]` Roblox docs or luau.org, `[community]`, `[VS]` version-sensitive, `[house]`, `[lihfolk]` adapted from LihFolk Vault V2.
 
 It extends, and does not repeat: `engineering-architecture.md` (project layout, loader, naming, toolchain), `architecture-patterns-luau.md` (Signal, pool, FSM and other pattern sketches), `performance.md` (profiling, `--!native` limits, Parallel Luau basics), `debugging-and-testing.md` (errors, retries, tests).
 
@@ -97,6 +99,7 @@ First-week mistakes:
 - A module runs once per Luau VM and `require` returns the same value afterwards. Server and each client are separate VMs with separate copies: a "shared" module shares code, never state. Each Actor is another VM.
 - Return one table (or function). Top level builds tables and functions only: no yields, no calls into other systems, or every requirer stalls and cycles deadlock.
 - No require cycles. Move shared pieces to a third module or resolve lazily inside a function.
+- **Short imports** `[official]` `[VS]` (7 Dec 2026). In Studio a `.config` ModuleScript can return `{ luau = { aliases = { Shared = "./Shared" } } }`. A descendant can then call `require("@Shared/Utils")`. Paths start at the folder containing the config. The closest definition wins. Keep `.luaurc` for external tooling. Existing Instance imports still work. Check dependency scanners before changing a whole project.
 - Server-only modules live in server containers; a module in `ReplicatedStorage` is readable by every exploiter.
 - Editing a module during a command-bar session has no effect until it is re-required from a fresh clone (the result is cached) `[lihfolk]`.
 
@@ -214,7 +217,9 @@ Arrays with holes: `#t` is unreliable once a middle element is `nil`. A cleanup 
 
 ### Language and type-system status `[VS]`
 
-| Feature | Status on 2026-11-11 (re-check before relying on a row) | Guidance |
+**Pin the test runner** `[official]` `[VS]`. The standalone releases and Studio can enable changes at different times. Luau 0.750 (11 Dec 2026) changes inference for `select` and enables buffer vector helpers upstream. Use only `"#"` for the string selector. Luau 0.751 (18 Dec) fixes overflowing `bit32` shifts, extreme start indices in `table.find` and debugger resumption in `xpcall`. Reproduce a suspected compiler bug with the same version as CI, then compare on the newer runner.
+
+| Feature | Status (11 Nov 2026 unless dated below, re-check before use) | Guidance |
 |---|---|---|
 | New type solver | General release announced 2025-11-20; the Studio beta toggle was removed on 7 January 2026 `[official: DevForum announcement, read]`. `Workspace.UseNewLuauTypeSolver` (a `RolloutState`, not scriptable; `Default` follows the engine rollout) selects it per place `[official]`. Staff state it is still slower in some cases and can use a lot of Studio memory; it runs only in Studio and never affects a live game | Use it for new code. Keep type shapes simple; test a surprising error against the other solver before rewriting code |
 | `const` bindings | Documented by Roblox and luau.org: `const X = 1`, `const function f()`; reassignment and `+=` are errors; the binding is immutable, the value is not (`table.freeze` for that) `[official]` | Fine in Studio. In a Rojo project it needs StyLua 2.5.0, Selene 0.31.0 and luau-lsp 1.64.0 or later (their changelogs, read) |
@@ -223,6 +228,7 @@ Arrays with holes: `#t` is unreliable once a middle element is `nil`. A cleanup 
 | Explicit instantiation `f<<T>>(...)` | Implemented (RFC); documented on luau.org | Useful for `makeList<<number>>()`; confirm in your Studio version |
 | `read` / `write` property modifiers | In the luau.org grammar (`{ read name: string }`); new solver | Read-only parameters accept subtypes: fixes "`{Sword}` is not `{Item}`" |
 | `@native`, `@deprecated`, `@[deprecated { use = "newApi()", reason = "..." }]` | luau.org attribute reference; attributes are not user-definable | Mark old internal APIs so the linter warns callers |
+| `@noinline` | Roblox release 749 lists it. Upstream Luau 0.749 shipped it on 4 Dec 2026 `[official]` `[VS]` | Prevents compile-time and runtime inlining. Check support in your target build and compare profiles before keeping it |
 | `--!optimize 0\|1\|2` | Level 1 is the default in Studio testing, level 2 in live games `[official]` | Leave it alone in game code; use `--!optimize 2` in benchmark scripts |
 | `vector` library, `math.lerp`, `math.map`, `math.isnan`/`isinf`/`isfinite`, `math.tau`, `buffer.readbits`/`writebits`, `vector.lerp`, `coroutine.finally` | In the Roblox library reference (the `coroutine.finally` RFC has no "Implemented" line yet, but the function is documented by Roblox) | Use freely |
 | `export` for values and cyclic requires (Studio beta "Luau Modularity", 12 Nov 2026, DevForum /t/4988432); `if local` / `while local` bindings (Studio beta, 6 Oct and 13 Nov 2026, /t/4918297) | Studio beta only; absent from live servers until full release | Do not ship code that needs them |
@@ -386,6 +392,7 @@ end
 | `PhysicsService:RegisterCollisionGroup`, `CollisionGroupSetCollidable` | `workspace:RegisterCollisionGroup`, `workspace:CollisionGroupSetCollidable`, or the Collision Groups editor at edit time | Superseded: the collisions guide uses the `workspace` methods; the `PhysicsService` ones are not marked deprecated |
 | `TeleportService:TeleportPartyAsync`, `TeleportToPlaceInstance`, `TeleportToPrivateServer`, `ReserveServer(Async)` | Server-side `TeleportAsync(placeId, players, options)`; reserved servers via `TeleportOptions.ReservedServerId = HttpService:GenerateGUID(false)` | Deprecated. `TeleportService:Teleport` is not tagged deprecated, but its page says not to use it for new work |
 | `Player:LoadCharacter`, `BadgeService:AwardBadge`, `UserHasBadge`, `Player:IsInGroup`, `MarketplaceService:GetProductInfo`, `PlayerOwnsAsset` | The same name with `Async`, inside `pcall` | Deprecated (the yielding-method rename; LihFolk dates it January 2026) |
+| `Player:LoadCharacterBlocking()` | `Player:LoadCharacterAsync()` | Deprecated in release 749 (1 Dec 2026) `[official]` `[VS]` |
 | `Player:GetRankInGroup(Async)` | `GroupService:GetRolesInGroupAsync` | Deprecated |
 | `Player.MembershipType`, `MarketplaceService:PromptPremiumPurchase` | `Player.HasRobloxSubscription`, `MarketplaceService:PromptRobloxSubscriptionPurchase` (rules: `monetization-and-policy.md`) | Deprecated |
 | `TextFilterResult:GetChatForUserAsync`, legacy `Chat` | `TextChatService`; `GetNonChatStringForBroadcastAsync` / `ForUserAsync` for names and signs | Deprecated |
@@ -435,6 +442,10 @@ Naming, the `Async` suffix and tooling are in `engineering-architecture.md`. In 
 - [ ] `[VS]` features (`const`, type functions, explicit instantiation, `coroutine.finally`) confirmed in the current Studio and in the pinned StyLua, Selene and luau-lsp versions before adoption.
 
 ## Sources
+
+- Studio require aliases (read 2026-12-28) https://devforum.roblox.com/t/5022154 · https://create.roblox.com/docs/scripting/module
+
+- Luau releases and Studio notes (read 2026-12-28) https://github.com/luau-lang/luau/releases/tag/0.749 · https://github.com/luau-lang/luau/releases/tag/0.750 · https://github.com/luau-lang/luau/releases/tag/0.751 · https://create.roblox.com/docs/release-notes/release-notes-749 · https://create.roblox.com/docs/release-notes/release-notes-750
 
 Accessed 2026-11-11. `Roblox/creator-docs` at commit 7cbffff (2026-11-10); `luau-lang/site` at eaf5519 (2026-11-10); `luau-lang/rfcs` at 5fcbb5a (2026-10-16); `luau-lang/luau` at f46d879 (2026-11-10).
 

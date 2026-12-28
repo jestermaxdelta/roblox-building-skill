@@ -1,6 +1,8 @@
 # Icons, thumbnails and the store page
 
-How to make the icon, the 16:9 thumbnails, the gameplay video and the page text so they earn plays honestly and look designed, not generated. This file owns the craft; `analytics-and-discovery.md` owns the ranking signals, the experiment maths and what clickbait costs; `market-scan-2026-11.md` holds the owner's thumbnail rules 1–13, cited here as "rule N". Viewed examples are in `visual-library/icons-and-thumbnails.md`; its section L is the 26 Nov 2026 chart sample (60 games, Thanksgiving Day) behind the dated figures below.
+Design a Roblox icon, 16:9 thumbnails, gameplay video and store description that show players what they can actually do in the game.
+
+This file owns the craft; `analytics-and-discovery.md` owns the ranking signals, the experiment maths and what clickbait costs; `market-scan-2026-12.md` holds the owner's thumbnail rules 1–14, cited here as "rule N". Viewed examples are in `visual-library/icons-and-thumbnails.md`; its section L is the 26 Nov 2026 chart sample (60 games, Thanksgiving Day) behind the dated figures below.
 
 ## Start here by level
 
@@ -32,7 +34,7 @@ Contents: 1 Three images, three jobs · 2 The promise · 3 Composition recipes �
 - Home and the detail page hold separate lists. Order the detail page for a player who already clicked: video, then the image that confirms the tile, then depth (world, collection, friends).
 - What covers the art: player count and rating sit under or over the bottom edge of a tile `[official]`; the mobile detail-page carousel lays a dark gradient over roughly the lower quarter (bug thread with staff reply, Oct 2026 `[community]`); the platform rounds tile corners (visible in every staff mock-up).
 - Phone layout in staff mock-ups: two tiles per row; desktop four or more. The title under a tile is cut at about 23 characters in the staff's own capture. `[house]` viewed.
-- Sponsored campaigns take up to 10 creatives at 16:9, split evenly. The "AI generate" button there is off-limits (house rule; `growth-and-marketing.md` §3).
+- For the separate sponsored campaign limit and the even split between creatives, see `growth-and-marketing.md` §3. The house rule against AI-generated final art still applies.
 
 ## 2. The promise: show the first minute
 
@@ -74,7 +76,7 @@ Rules that hold across recipes:
 
 - **One focal subject**, 30–45% of the frame on a thumbnail and 60–80% on an icon; at most three readable elements for mood-led genres and five for number-led ones (rule 2) `[lihfolk]`.
 - **Placement**: the face or key point on a third, upper half; dead centre only for symmetrical boss shots. The subject looks or moves into the frame, toward the second element `[lihfolk]`.
-- **Diagonal action**: tilt the line from weapon to target, rod to fish or avatar to prize 15–30° off horizontal; level horizons are for calm genres. Blade Ball, Fish It and Volleyball Legends are built on one diagonal each `[house]` viewed.
+- **Diagonal action**: tilt the line from runner to finish line, rod to fish or avatar to prize 15–30° off horizontal; level horizons are for calm genres. Blade Ball, Fish It and Volleyball Legends are built on one diagonal each `[house]` viewed.
 - **Depth in three layers**: a dark or blurred foreground edge, the lit subject, a simpler and lower-contrast background. If the background is as sharp and saturated as the hero, blur it or drop its contrast.
 - **Faces**: a face reads only when it is about 8–10% of frame height or more `[lihfolk]`; choose shock, fear, joy or effort, never the default smile (rule 7). On 26 Nov 2026 a readable face was on 61% of 158 chart thumbnails (78% for established games, 49% for games created since September) `[house]` viewed. Evidence is mixed outside Roblox: one analysis of about 300,000 YouTube videos found faces perform about the same as no face on average and vary by niche (search summary). Treat "add a face" as a hypothesis for §13, not a law.
 - **Safe area**: nothing essential in the bottom 20% or within 5% of a corner. An established brand can break this (DOORS puts its wordmark in the bottom fifth of one slot); a new game cannot.
@@ -255,7 +257,7 @@ From other stores, take app-icon discipline (one subject, full-bleed, no badges,
 
 ## 12. Clickbait and policy lines `[official]`
 
-Consequences for ranking are in `analytics-and-discovery.md` §What clickbait costs. Lines for the artwork itself:
+**Review the tile outside the game** `[official]` `[VS]` (28 Dec 2026). Every title, description, icon and thumbnail must suit a broad audience, even for Restricted games. For a shooter, show a sprint to cover. For horror, show the lit exit and a looming shadow. Check every personalised variant. See `analytics-and-discovery.md` §What clickbait costs for ranking consequences.
 
 | Never in an icon, thumbnail or video | Source |
 |---|---|
@@ -263,7 +265,8 @@ Consequences for ranking are in `analytics-and-discovery.md` §What clickbait co
 | Another game's characters, logo, layout or name styling | Community Standards: "confusingly similar to that of other creators"; discovery docs (non-unique) |
 | Robux, prices, "SALE" or "% off", "free", giveaways, codes, like or favourite requests | Discovery docs (leading with giveaways); video policy ("50% off"); house rule |
 | Links, handles, QR codes | Community Standards: external links only through Social Links |
-| Blood, gore or fear beyond the game's maturity label | Moderation: a forum case shows a helmet with light blood rejected as too violent `[community]` |
+| Violent contact, guns aimed at people or the viewer, firearm crosshairs, weapons at sensitive locations such as schools or hospitals | Roblox broad-audience rules for icons and thumbnails (28 Dec 2026) |
+| Heavy bloodshed, graphic horror, toilets or graphic bodily waste, active casino scenes or age-restricted material | Same rules. A game's rating does not relax them |
 | Real people, real-world brands, licensed characters without a licence, lookalikes of anime or game characters | Community Standards: Roblox "may also proactively delete or archive assets" it suspects infringe; licences go through License Manager (docs, "Use Iconic IP on Roblox") |
 | Voice, lyrics, real-life footage, enhanced graphics, promotional text in video | Video policy; rejections use the monthly quota |
 | A boost or scarcity claim that is not live for every viewer | House rule 3 |
@@ -288,7 +291,7 @@ Method, interval formula, verdict table and the bandit's behaviour are in `analy
 - **Reading it**: judge on qPTR and average playtime per qualified play together; a "loser" that wins one age segment stays active. A dip right after a traffic surge is normal `[official]`.
 - **Rename and re-tile in different updates**: Roblox tests name treatments on new-user audiences during the Promotional Text beta, so a shift after a rename may not be the art (inference).
 - **Fatigue is real**: one developer reported a tile falling from about 2% to 0.6% over time while the trend it rode faded `[community]`. Plan a new round each update instead of hunting for a permanent winner.
-- **The icon has no A/B tool.** Change it only with an update, one element at a time (prop, expression or ground, never all three), and compare the same weekdays before and after on Search and Continue traffic. A sponsored campaign's even split across up to 10 creatives is the quick way to compare thumbnail ideas, not icons.
+- **The icon has no A/B tool.** Change it only with an update, one element at a time (prop, expression or ground, never all three), and compare the same weekdays before and after on Search and Continue traffic. A sponsored campaign's even split across creatives is the quick way to compare thumbnail ideas, not icons.
 - **Before any impressions**: the stranger test. Show the tile for one second and ask "what do you do in this game?". Five strangers are enough to kill a bad idea.
 
 ## 14. Refreshes: updates and seasons
@@ -317,7 +320,7 @@ Holiday evidence, 26 Nov 2026 (US Thanksgiving; 60 chart games; upload dates fro
 
 ## 15. Critique rubric
 
-Inputs: the full-size image, the tile-test sheet (§5), two or three raw in-game screenshots of what it shows, the icon, and the promise sentence. Shape adapted from `[lihfolk]`, criteria reconciled with rules 1–13.
+Inputs: the full-size image, the tile-test sheet (§5), two or three raw in-game screenshots of what it shows, the icon, and the promise sentence. Shape adapted from `[lihfolk]`, criteria reconciled with the November rubric. For a hands-on verb, test a first-person version alongside it (December scan, rule 14).
 
 Gates, pass or fail; a fail means do not upload:
 
@@ -358,7 +361,7 @@ Dashboard-side causes (eligibility, measurement changes, seasonality) are in `an
 | Winner changes every few days | Restarting tests; too few impressions | 7-day rule; sample sizes in §13 |
 | A strong tile decays over weeks | Fatigue or a fading trend | New round with each update, winner kept in the set |
 | Low plays from non-English markets | Text-led tiles and icon untranslated | A text-free thumbnail; per-locale icon for the top market |
-| Image rejected by moderation | Blood, weapon aimed at the viewer, a real brand, a face too realistic for the label | Remove the element; match the maturity label; do not re-upload the same file |
+| Image rejected by moderation | Blood, weapon aimed at the viewer, a real brand, a face too realistic for the label | Remove the element; check every variant against §12; do not re-upload the same file |
 | Video rejected | Voice, lyrics, added text claims, enhanced graphics | Recut to the §9 list; rejections count against 3 a month |
 | Name cut off under the tile | Long leading tag or emoji string | Name first; status in Promotional Text; any tag left in the name 6 characters or fewer (§10) |
 | Holiday art or tag still live weeks later | No take-down date; the off-season file was not kept | Revert upload ready before the event; take-down date on the calendar (§14) |
@@ -382,6 +385,8 @@ Dashboard-side causes (eligibility, measurement changes, seasonality) are in `an
 
 ## Sources
 
+- Broad-audience metadata rules (read 2026-12-28) https://create.roblox.com/docs/production/publishing/thumbnails · https://create.roblox.com/docs/production/publishing/experience-icons · https://create.roblox.com/docs/production/publishing/publish-games-and-places
+
 Accessed 2026-11-11. Images marked (viewed) were downloaded and looked at; entries with links are in `visual-library/icons-and-thumbnails.md`.
 
 - Creator docs (CC BY 4.0), GitHub mirror `Roblox/creator-docs`: `production/publishing/thumbnails.md`, `experience-icons.md`, `cloud/guides/experience-icons-and-thumbnails.md`, `workspace/camera/free-camera.md`, `discovery.md`, `discovery-faq.md`, `production/promotion/ads-manager.md`, `experience-events.md` (read); example images on the icon and thumbnail pages (viewed).
@@ -390,6 +395,7 @@ Accessed 2026-11-11. Images marked (viewed) were downloaded and looked at; entri
 - Community threads on DevForum (read; images viewed where listed in the library): /t/1264771 soft GFX lighting · /t/1249194 GFX advertisement in Blender · /t/2723897 capturing screenshots and video in Studio · /t/662756 and /t/890782 beginner GFX guides · /t/991540 GFX course · /t/1774810 icon colour research · /t/4858140, /t/4158217, /t/3231984, /t/3797919, /t/3876094, /t/3187495, /t/4882870, /t/4960366, /t/4820075 critique and feedback threads · /t/4927362 mobile carousel covering the image · /t/4346638 reactions to a generated-art tool · /t/3274267 icon A/B request · /t/156111 and /t/3134162 artist portfolios.
 - Live sample: icons (512 px) and the first three thumbnails (768×432) of 62 Top Playing Now games, and the 98 chart titles, fetched from Roblox's public `explore-api`, `games` and `thumbnails` endpoints on 2026-11-11 (viewed; measurements by script in the session, not shipped).
 - The owner's vault: `references/market-scan-2026-11.md` rules 1–13 and feed statistics (read).
+- December thumbnail rules and first-person sample, `references/market-scan-2026-12.md` (read 2026-12-28).
 - LihFolk Vault V2 (CC BY 4.0, https://github.com/lihfolk-cy/v2-vault): `61 Thumbnails and CTR/` (Composition for High CTR; Making Thumbnails in Studio and Blender; Specs, Rules and Upload; Genre Patterns; Review Checklist and Scoring Rubric), `27 Marketing and Growth/` (Game Icon Design - Readable at Small Sizes; Game Trailers and Clean Footage), `45 Procedural Blender Assets/Dramatic Showcase Renders in Eevee.md` (read). Adapted in our own words.
 - Google Play icon design specifications, https://developer.android.com/distribute/google-play/resources/icon-design-specifications (read).
 - Search summaries only (hosts not reachable from this session): Search Engine Journal on faces in YouTube thumbnails (300K-video dataset); YouTube Test & Compare selecting by watch-time share; SplitMetrics MyTona Halloween icon case (+9.3%, +9.1%); Asodesk Towerlands icon test; Apple Human Interface Guidelines on app icons (page body did not load); an r/roblox thread and a change.org petition against AI thumbnails.
