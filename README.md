@@ -6,7 +6,7 @@ A free [Claude Code](https://claude.com/claude-code) plugin that helps you make 
 
 Most Roblox skills teach an agent the API. This one also teaches it **game design**: [24 genre playbooks](#genre-playbooks), [28 teardowns of hit games](references/case-studies-teardowns.md), dated market data, and [pictures of what good looks like](references/visual-library/reference-sheets.md).
 
-It builds, it does not only advise. A [starter kit](kit/README.md) of tested Luau modules covers the parts that are easy to get wrong: saves that survive two servers, purchases that never lose a payment, honest odds, offers that do not annoy, and menus that fit a phone.
+It builds, it does not only advise. A [starter kit](kit/README.md) of tested Luau modules covers the parts that are easy to get wrong: saves that survive two servers, purchases confirmed only once they are saved, honest odds, offers that do not annoy, and menus that fit a phone.
 
 **Market data last measured: 28 December 2026.** [Read the scan](references/market-scan-2026-12.md) · [Download the top 100 as CSV](assets/data/roblox-top-100-2026-12-28.csv)
 
