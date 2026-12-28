@@ -145,6 +145,7 @@ references/networking-and-security.md|sec|Networking and Security|type/guide top
 references/data-and-purchases.md|sec|Data, Purchases and Teleports|type/guide topic/data topic/purchases
 references/monetization-and-policy.md|money|Monetization and Policy|type/guide topic/monetization topic/policy
 references/economy-and-progression.md|money|Economy and Progression|type/guide topic/economy topic/progression
+references/roblox-changes-2027.md|eng|Roblox Changes 2027|type/guide topic/engineering
 references/liveops-quests-retention.md|ret|LiveOps, Quests and Retention|type/guide topic/retention topic/liveops
 references/tutorial-and-onboarding.md|ret|Tutorials and Onboarding|type/guide topic/onboarding topic/retention
 references/growth-and-marketing.md|growth|Growth and Marketing|type/guide topic/growth

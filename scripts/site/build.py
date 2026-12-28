@@ -23,6 +23,7 @@ REPO = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-
 OWNER, NAME = REPO.removeprefix("https://github.com/").split("/")
 SITE = f"https://{OWNER}.github.io/{NAME}/"
 REPORT = "market-scan-2026-12.md"
+CHANGES = "roblox-changes-2027.md"
 DATE = "2026-12-28"
 DATE_TEXT = "28 December 2026"
 CSV = f"assets/data/roblox-top-100-{DATE}.csv"
@@ -67,7 +68,8 @@ TAGS = {
     "[community]": "From experienced developers, not official",
     "[lihfolk]": "Adapted from LihFolk Vault V2 (CC BY 4.0)",
 }
-PAGE_NAMES = {f"genres/{stem}/": f"{name} playbook" for stem, (name, _) in GENRES.items()} | {"roblox-trends/": "December 2026 trend report"}
+PAGE_NAMES = {f"genres/{stem}/": f"{name} playbook" for stem, (name, _) in GENRES.items()} | {
+    "roblox-trends/": "December 2026 trend report", "roblox-changes-2027/": "Roblox changes in 2027"}
 problems = []
 
 
@@ -80,6 +82,8 @@ def page_url(rel):
     """Site path for a repository file that has its own page, else None."""
     if rel == f"references/{REPORT}":
         return "roblox-trends/"
+    if rel == f"references/{CHANGES}":
+        return "roblox-changes-2027/"
     match = re.fullmatch(r"references/genres/([\w-]+)\.md", rel)
     if match and match[1] in GENRES:
         return f"genres/{match[1]}/"
@@ -163,7 +167,7 @@ def shell(path, title, description, main, data, kind="website", wide=False):
     here = path.split("/")[0]
     nav = "".join(
         f'<a href="{up}{target}"{" aria-current=page" if here == target.split("/")[0] else ""}>{label}</a>'
-        for target, label in (("roblox-trends/", "Trends"), ("top-roblox-games/", "Top 100"), ("genres/", "Genres")))
+        for target, label in (("roblox-trends/", "Trends"), ("top-roblox-games/", "Top 100"), ("genres/", "Genres"), ("roblox-changes-2027/", "2027 changes")))
     graph = json.dumps({"@context": "https://schema.org", "@graph": data}, ensure_ascii=False).replace("</", "<\\/")
     return f"""<!doctype html>
 <html lang="en">
@@ -218,13 +222,13 @@ def call_to_action(line):
             f'<p><a href="{REPO}">See the project on GitHub</a></p></aside>')
 
 
-def guide_page(rel, path, title, heading, crumb, cta):
+def guide_page(rel, path, title, heading, crumb, cta, read="Market data read"):
     up = "../" * path.count("/")
     _, body, contents = convert(rel, up)
     description = summary(rel)
     toc = "".join(f'<li><a href="#{anchor}">{name}</a></li>' for anchor, name in contents)
     main = (f'<div class="guide"><details class="toc" open><summary>On this page</summary><ol>{toc}</ol></details><article>'
-            f'<h1>{html.escape(heading)}</h1><p class="meta">Market data read on <time datetime="{DATE}">{DATE_TEXT}</time> · '
+            f'<h1>{html.escape(heading)}</h1><p class="meta">{read} on <time datetime="{DATE}">{DATE_TEXT}</time> · '
             f'<a href="{REPO}/blob/main/{rel}">View or correct this page on GitHub</a></p>{body}</article></div>{call_to_action(cta)}')
     data = [{"@type": "TechArticle", "headline": heading, "description": description, "url": SITE + path, "dateModified": DATE,
              "image": SITE + "assets/social-preview.png", "author": {"@type": "Person", "name": OWNER, "url": f"https://github.com/{OWNER}"},
@@ -295,6 +299,7 @@ def home(rows):
 <ul><li>A turn-based RPG is number one, seven weeks after it was created.</li><li>Doing it by hand, then carrying it home, is the rising format.</li><li>Throwing things for distance is fading: its November leader fell from 168K to 9.5K players.</li><li>No game built around Christmas passed 10K players.</li></ul>
 <p><a href="roblox-trends/">Read the December report</a> · <a href="top-roblox-games/">See the top 100</a></p></div>
 <ol class="leaders" aria-label="Five most played games">{leaders}</ol></section>
+<section><h2>Before your next update</h2><p class="lead">Client-side character deletion stops on 12 January, <code>ProductId</code> turns into 0 for passes on 21 January, players can join behind an ad from 15 February, and every R15 avatar gets new joints on 18 February.</p><p><a href="roblox-changes-2027/">Dates, six searches and the fix for each</a></p></section>
 <section><h2>Playbooks for 24 genres</h2>{genre_list("")}</section>
 <section><h2>Say what is wrong. The right skill loads.</h2>
 <dl class="asks"><div><dt>“Players leave after a minute”</dt><dd>Finds where they drop off and fixes the first minute, the loop and the reasons to return.</dd></div>
@@ -314,7 +319,8 @@ def llms():
     lines = ["# Roblox Game Design Skill", "", "> A free Claude Code plugin (also installs in Codex) with Roblox game design and development guides: 24 genre playbooks, 28 hit-game teardowns, dated market data, Luau systems, UI, monetization, performance and security.", "",
              f"Install in Claude Code: `/plugin marketplace add {OWNER}/{NAME}`, then `/plugin install roblox-dev@roblox-game-design`.", "", "## Market data", "",
              f"- [Roblox trends, December 2026]({SITE}roblox-trends/): formats rising and fading, prices, thumbnails, gaps and ideas, read {DATE_TEXT}",
-             f"- [Top 100 Roblox games]({SITE}top-roblox-games/): table and CSV", "", "## Genre playbooks", ""]
+             f"- [Top 100 Roblox games]({SITE}top-roblox-games/): table and CSV", "", "## Platform changes", "",
+             f"- [Roblox changes that can break your game, January to May 2027]({SITE}roblox-changes-2027/): dates, what to search for, fixes and tests", "", "## Genre playbooks", ""]
     lines += [f"- [{name}]({SITE}genres/{stem}/): {title}" for stem, (name, title) in GENRES.items()]
     lines += ["", "## Source", "", f"- [Every guide by job]({REPO}/blob/main/references/INDEX.md)", f"- [Repository]({REPO})", ""]
     return "\n".join(lines)
@@ -335,7 +341,9 @@ def main():
         rows = list(csv.DictReader(file))
     pages = {"": home(rows), "top-roblox-games/": top_page(rows), "genres/": genres_page(),
              "roblox-trends/": guide_page(f"references/{REPORT}", "roblox-trends/", "Roblox trends, December 2026: what is trending and what to build",
-                                          "Roblox trends, December 2026", (), "Turn a trend into your own game")}
+                                          "Roblox trends, December 2026", (), "Turn a trend into your own game"),
+             "roblox-changes-2027/": guide_page(f"references/{CHANGES}", "roblox-changes-2027/", "Roblox API changes in January to March 2027 that can break your game",
+                                                "Roblox changes that can break your game, January to May 2027", (), "Check your own scripts against these dates", "Read from staff posts")}
     for stem, (name, title) in GENRES.items():
         pages[f"genres/{stem}/"] = guide_page(f"references/genres/{stem}.md", f"genres/{stem}/", title, title, (("Genres", "genres/"),), f"Use the {name.lower() if name[0] != 'R' else name} playbook on your own game")
     if problems:

@@ -107,6 +107,12 @@ An illustration of the format. The game and its numbers are made up.
 python scripts/market/snapshot.py --compare assets/data/roblox-top-100-2026-12-28.csv
 ```
 
+## Roblox changes that can break your game in early 2027
+
+Client-side character deletion stops on 12 January, `ProductId` turns into 0 for passes on 21 January, players can join behind an ad from 15 February, and every R15 avatar gets new joints on 18 February. [Dates, six searches and the fix for each](references/roblox-changes-2027.md), or ask:
+
+> Check my scripts against the Roblox changes coming in 2027. Report only, do not edit.
+
 ## Genre playbooks
 
 Each has a core loop with timings, the first five minutes, economy shape, systems in build order, what to sell, common failures and a checklist for a live game.

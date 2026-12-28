@@ -33,6 +33,7 @@ Pick the row that matches the task and read only those sections, in that order, 
 | Score the ten dimensions | audit-existing-game.md §3, §7, §Review gate; game-audit-report.md §2; tutorial-and-onboarding.md §13; core-loop-tuning.md §4; ui-design-figma.md §9; art-direction-and-quality-bar.md §8; icons-thumbnails-and-store-page.md §15 | 264 |
 | Triage, rank, plan | audit-existing-game.md §4, §6, §2, §Review gate; game-audit-report.md §0, §4, §5, §6 | 201 |
 | Ship a live fix safely | audit-existing-game.md §9; analytics-and-discovery.md §Experiments and Configs; engineering-architecture.md §Runbook; liveops-quests-retention.md §Shipping an update; checklists.md §Gate A | 160 |
+| Upcoming Roblox changes that could break it | roblox-changes-2027.md §All dates in one table, §Six searches, §Review gate; then the section for each hit | 44 |
 | Genre level-up checklist | genres/<genre>.md §Level-up checklist for a live game, §Common failure modes, §Core loop with timings, §Review gate; genre-playbooks.md §Level-up, §Cross-genre rules, §Routing table | 121–132 |
 
 ## What to read

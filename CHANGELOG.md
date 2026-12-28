@@ -23,6 +23,10 @@ Dated by data and content, newest first. The plugin has no version number on pur
 **Site**
 - The [trend report](https://jestermaxdelta.github.io/roblox-building-skill/roblox-trends/), the [top 100](https://jestermaxdelta.github.io/roblox-building-skill/top-roblox-games/) and the 24 [genre playbooks](https://jestermaxdelta.github.io/roblox-building-skill/genres/) can now be read as web pages.
 
+**Deadlines**
+- New guide: [Roblox changes that can break your game, January to May 2027](references/roblox-changes-2027.md).
+- Notifications can be scheduled for later without your own queue; the LiveOps guide now says how.
+
 **Images**
 - Reference sheet 23 (the life of a format wave) and 24 (the first-person thumbnail), light and dark market charts, a new header.
 

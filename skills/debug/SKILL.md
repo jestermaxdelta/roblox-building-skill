@@ -1,6 +1,6 @@
 ---
 name: debug
-description: "Find and fix bugs in a Roblox game. Use when the user says \"it's broken\", \"this script doesn't work\", \"I get an error\", \"infinite yield\", \"works in Studio but not in the real game\", \"it only happens sometimes\", \"players are stuck / rubber-banding / desynced\", \"memory keeps growing\", or pastes a Roblox error or stack trace."
+description: "Find and fix bugs in a Roblox game. Use when the user says \"it's broken\", \"this script doesn't work\", \"I get an error\", \"infinite yield\", \"works in Studio but not in the real game\", \"it only happens sometimes\", \"it worked last month\", \"did a Roblox update break this\", \"players are stuck / rubber-banding / desynced\", \"memory keeps growing\", or pastes a Roblox error or stack trace."
 argument-hint: "[the error or what goes wrong]"
 ---
 
@@ -33,6 +33,7 @@ Pick the row that matches the task and read only those sections, in that order, 
 | Only sometimes; infinite yield | debugging-and-testing.md §Races and load order, §The method, §Symptom → likely causes → confirm → fix, §Error handling and retries, §Review gate; luau-mastery.md §Coroutines and the scheduler | 175 |
 | Memory keeps growing | debugging-and-testing.md §Memory-leak hunting, §Review gate; luau-mastery.md §Memory model and GC; performance.md §Measured investigation by problem class, §Mobile crashes and memory | 146 |
 | Flinging, jitter, rubber-banding | physics-and-vehicles.md §Level-up, §1, §2, §3, §4, §6, §7, §Review gate | 143 |
+| It worked last month and nobody changed it | roblox-changes-2027.md §All dates in one table, §Six searches; debugging-and-testing.md §Live-only bugs, §The method | 90 |
 | Leave a test behind | debugging-and-testing.md §Test strategy, §Pre-release regression checklist, §Review gate; engineering-architecture.md §Testing | 116 |
 
 ## What to read
