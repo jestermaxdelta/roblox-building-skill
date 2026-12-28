@@ -145,6 +145,7 @@ local function release(player: Player)
 	if profile == nil then
 		return
 	end
+	profile.Data.LastSeen = os.time()
 	for _, callback in leavingCallbacks do
 		local ok, err = pcall(callback :: any, player, profile.Data) -- must not yield
 		if not ok then
@@ -170,6 +171,16 @@ function DataService.start(startOptions: Options)
 	for _, player in Players:GetPlayers() do
 		task.spawn(load, player)
 	end
+	task.spawn(function()
+		while true do -- LastSeen stays right after a crash or shutdown too; offline income reads it in onLoaded
+			task.wait(30)
+			for _, profile in profiles do
+				if profile:IsActive() then
+					profile.Data.LastSeen = os.time()
+				end
+			end
+		end
+	end)
 end
 
 -- The live table, or nil while loading, after a failed load and once the session has ended. Never keep it across a yield.

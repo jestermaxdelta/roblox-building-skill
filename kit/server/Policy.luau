@@ -8,7 +8,8 @@ local Policy = {}
 local allowed: { [Player]: boolean } = {}
 
 local function check(player: Player)
-	for attempt = 1, 6 do
+	local attempt = 0
+	while player.Parent == Players do
 		local ok, info = pcall(PolicyService.GetPolicyInfoForPlayerAsync, PolicyService, player)
 		if player.Parent ~= Players then
 			return
@@ -18,7 +19,8 @@ local function check(player: Player)
 			player:SetAttribute("PaidRandom", allowed[player])
 			return
 		end
-		task.wait(2 ^ attempt)
+		attempt += 1
+		task.wait(math.min(2 ^ attempt, 60)) -- keep trying: giving up would lock the player out until they rejoin
 	end
 end
 

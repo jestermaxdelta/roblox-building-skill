@@ -1,6 +1,6 @@
 # Starter kit
 
-Ready Luau modules for the parts of a Roblox game that are easy to get subtly wrong: saves, purchases, passes, remotes, offers, onboarding, odds and phone-safe UI. **Copy the files, then write only the wiring.** Do not retype or shorten them: each odd-looking line covers a failure the tests reproduce.
+Ready Luau modules for the parts of a Roblox game that are easy to get subtly wrong: saves, purchases, passes, remotes, offers, onboarding, odds and phone-safe UI. **Copy the files, then write only the wiring.** Do not retype or shorten them: each odd-looking line covers a failure the tests reproduce. This page is enough to use them; open a module's source only to change it or when it misbehaves.
 
 The server modules pass behaviour tests against a mock server (`tests/`), and every module passes a strict type check against Roblox's API. None has run in a live game from here: playtest after wiring.
 
@@ -30,6 +30,28 @@ curl -fsSL https://raw.githubusercontent.com/MadStudioRoblox/ProfileStore/45c984
 
 No Rojo: create ModuleScripts with the same names through the Studio MCP and paste each file in whole.
 
+## API
+
+`data` is the player's saved table. Callbacks and mutators marked * must not yield.
+
+| Module | Calls |
+|---|---|
+| DataService | `start{ profileStore, storeName, template, version?, migrations?, legacy? }` · `get(player)` → data or nil · `update(player, function(data) ... return false to refuse end*)` → boolean · `wait(player, seconds)` → data or nil · `onLoaded(function(player, data))` · `onLeaving(function(player, data)*)` · `data.LastSeen` = `os.time()` of the last visit when `onLoaded` runs (offline income) · attribute `DataLoaded` |
+| ReceiptService | `start{ data = DataService, products = { [id] = function(player, data, receipt)* }, onGranted? = function(player, productId, receipt) }` · id 0 is ignored |
+| Passes | `start{ passes = { Name = id }, data = DataService, onChanged? = function(player, name, owned) }` · `has(player, name)` · `prompt(player, name)` → false when id is 0 or already owned · gifted: `data.Entitlements[name] = true` · attribute `Pass_<name>` |
+| Boosts | `start(DataService)` · `add(player, data, id, seconds)` · `canAdd(player, id, seconds)`: check before prompting anything that contains the boost, packs included · `multiplier(player, id, factor)` → factor or 1 · `remaining(player, id)` · attribute `Boost_<id>` = server time it ends |
+| OfferGate | `start{ data = DataService, send = function(player, offerId), eligible? = function(player, offerId, data), rules? }` · `win(player)` · `request(player, offerId)` · `dismissed(player, offerId)` · `setBusy(player, reason, boolean)`; asked while busy, the offer shows when the panel closes |
+| Onboarding | `start{ data = DataService, steps = { { id, text, signal, count, reward?, grant?* } }, isVeteran? = function(data), onDone? = function(player, data) }` · `signal(player, name, amount?)` · `skip(player)` · `isDone(player)` · `setGoal(player, { text, progress, count, reward? })` |
+| Policy | `start()` · `canUsePaidRandom(player)` · attribute `PaidRandom`: nil while asking, then true or false |
+| RemoteGuard | `connect(remoteEvent, { burst, perSecond, args, validate?* }, function(player, ...))` · `Check.number(v, min, max)`, `.integer(v, min, max)`, `.string(v, maxLength)`, `.key(v, table)`, `.instance(v, className, ancestor)`, `.near(player, position, studs)` |
+| LiveConfig | `start{ key = default }` · `get(key)`: read it where it is used |
+| Odds | entries `{ id, weight, rare? }` · modifiers `{ luck?, misses?, pityAt? }` · `check(entries)` · `roll(entries, modifiers, rng)` → entry · `list(entries, modifiers)` → `{ id, percent, text }` rows |
+| Prices | `show(id, Enum.InfoType.Product or GamePass, function(text or nil))` · `get(id, infoType)` yields |
+| PetFollower | `start(folder)`: one Blender model per kind, facing -Z · the server sets the Player attribute `Pets` = `"Fox,Fox,Dragon"` |
+| Presenter | `set(name or nil)` · `isOpen(name?)` · `onChanged(function(name or nil))` |
+| Kit | `screen(name, displayOrder)` → `{ gui, root, size(), onResize(fn) }` · `window{ name, title, size, headerRole? }` → body, screen · `row(parent)` → sideways list · `card{ parent, title, line, button, onActivated, art?, featured?, order?, role? }` → frame, button · `button{ parent, text, onActivated?, role?, size?, textSize? }` → `{ root, set(state, text?) }` · `label(parent, text, size, properties?)` · `goalBar(screen)` · `offer{ screen, title, lines, price, onBuy, onDismiss }` → close function · `corner(parent, radius?)` · `make(className, properties, parent?)` |
+| Theme, Motion | tokens `Color`, `Role`, `Rarity`, `Font`, `TextSize`, `Space`, `Radius`, `Stroke` · `Motion.play(target, "press" / "enter" / "exit" / "emphasis" / ..., goal)`, `Motion.countUpTime(gain)` |
+
 ## Wire the server
 
 One server script starts everything. `DataService.start` goes last, so every module has registered before the first player loads. Take the blocks you need.
@@ -55,11 +77,14 @@ OfferGate.start({
 	send = function(player, offerId)
 		Remotes.Offer:FireClient(player, offerId)
 	end,
+	eligible = function(_, _, data) -- never sell a pack to someone who already has what is in it
+		return not data.StarterPack and not data.Owned.iron
+	end,
 })
 Onboarding.start({
 	data = DataService,
 	steps = {
-		{ id = "first_hit", text = "Smash a slime", signal = "Smashed", count = 1 },
+		{ id = "first_hit", text = "Smash a slime", signal = "Smashed", count = 1, reward = "+5 coins" },
 		{ id = "first_upgrade", text = "Buy the Stone Hammer", signal = "Upgraded", count = 1, reward = "3x power" },
 	},
 	isVeteran = function(data) -- saves from before the tutorial
@@ -121,15 +146,19 @@ DataService.start({
 			return userId -- exactly what the old code passed
 		end,
 		convert = function(old, data)
-			data.Coins = math.clamp(tonumber(old.coins) or 0, 0, Config.MaxLegitCoins)
+			data.Coins = math.clamp(tonumber(old.coins) or 0, 0, Config.MaxLegitCoins) -- see "Moving a live game"
 		end,
 	},
 })
 ```
 
-**Moving a live game to DataService.** The old store is never written, so its data stays as a backup. Tell the owner two things: restart all servers right after publishing (an old server still saves to the old store), and progress made after the switch is not in the old store if they roll back. In Studio, saves are mocked and the import is skipped.
+**Moving a live game to DataService.** The old store is never written, so its data stays as a backup. Tell the owner two things: restart all servers right after publishing (an old server still saves to the old store), and progress made after the switch is not in the old store if they roll back. In Studio, saves are mocked and the import is skipped. If the old game let clients set their own coins, set `MaxLegitCoins` to what the best honest player could have earned (best income per hour × most hours played), not to a round big number, log each save it caps, and tell the owner the rule.
 
 **Where a value lives.** `DataService.get(player)` for one read, `DataService.update` for every check-and-change, attributes for what the client shows. Remotes for anything the player asks for. Never hold `data` across a yield.
+
+**What every paid grant needs.** It gives something to every buyer: when they already own the item inside, give its worth in coins instead. Anything sold earlier that never granted gets a make-good list (user ids the owner pastes from the sales page) and a one-time grant in `onLoaded`.
+
+**Test your wiring.** Put rules (prices, rolls, rewards, what a kill pays) in plain modules that take `data` and config and touch no services; `luau` or `lune` runs those directly. For the rest `tests/mock.luau` stands in for the server: `M.join(userId)`, `M.run(seconds)` of virtual time, `M.leave(player)`; `../scripts/check_kit.py` shows how the modules are loaded onto it.
 
 ## Wire the client
 

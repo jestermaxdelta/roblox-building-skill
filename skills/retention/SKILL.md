@@ -12,7 +12,7 @@ Players leave too early or do not return. Find the earliest broken stage and reb
 
 1. **Look.** Read the project's scripts, README and numbers before judging. No access: give a first pass from what was said and ask at most three questions.
 2. **Read.** Take the matching row under "Fast routes". `[a–b]` are line numbers in that guide: read only those lines, several ranges per call, and keep each call under 25,000 characters (about 6K tokens), because longer output is cut to a preview. Guides are in `${CLAUDE_PLUGIN_ROOT}/references/` unless the row says otherwise.
-3. **Build all of it, in this turn.** When you can reach the files or Studio, advice is not the deliverable: finished work is. Meet every item under "Done when". Copy the kit modules the row names instead of writing your own (`${CLAUDE_PLUGIN_ROOT}/kit/README.md`: what to copy and the wiring). Keep the project's own style and workflow. Also fix what would make the request pointless: egg prices mean nothing while a client can set its own coins.
+3. **Build all of it, in this turn.** When you can reach the files or Studio, advice is not the deliverable: finished work is. Meet every item under "Done when". Copy the kit modules the row names instead of writing your own: `${CLAUDE_PLUGIN_ROOT}/kit/README.md` has what to copy, the API and the wiring, so their source need not be read. Keep the project's own style and workflow. Also fix what would make the request pointless: egg prices mean nothing while a client can set its own coins.
 4. **Ask first only before touching the live game or someone's money:** publishing, running code against live saves, creating or repricing products, spending, deleting the user's work. Editing project files is not on that list, save code included: write it so old saves still load, and say what publishing will do.
 5. **Check.** Run the project's build, lint and type check, test the risky logic (a mock, or a Studio MCP playtest when connected), then go through "Done when" and the guide's review gate item by item.
 6. **Report** in plain words at the user's level, most important first, in about 200 words: what was wrong and why, what works now, what they must do (ids and prices to create, what publishing changes), what you did not test, the one number to watch against today's value, then one next step and a bolder alternative. Explain any term they did not use. No file-by-file log.
@@ -40,7 +40,7 @@ Not in the table: `${CLAUDE_PLUGIN_ROOT}/references/INDEX.md` routes everything 
 - One new concept per beat. A hint appears after the time most players need plus 1 second (start at 11 s; test 5 s against 10 s).
 - Dailies, quests and passes amplify a loop that works; they do not rescue one that scores under 5/10.
 - Retention through content, collection, social play and seasons. Never through punishment: no resetting streaks, pay-to-idle or guilt notifications.
-- Shared targets pay everyone who did real damage, not only the last hit: losing a kill is a reason to leave.
+- Shared targets pay by share of the damage: not only the last hit (losing a kill is a reason to leave), and not the full reward for one tap.
 - Under about 1,000 DAU compare weekly new-player cohorts instead of running an A/B test.
 
 ## Trust and tags

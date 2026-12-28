@@ -26,6 +26,9 @@ OfferGate.start({
 	send = function(player, id)
 		table.insert(sent, id)
 	end,
+	eligible = function(_, id)
+		return id ~= "Owned"
+	end,
 })
 Boosts.start(DataService)
 Onboarding.start({
@@ -101,6 +104,9 @@ DataService.start({
 -- DataService
 local a = M.join(1)
 check("no data while loading", DataService.get(a) == nil)
+M.task.delay(100, function()
+	check("LastSeen follows the clock while playing", M.os.time() - DataService.get(a).LastSeen <= 30)
+end)
 M.run(2)
 check("new player gets the template", DataService.get(a).Coins == 0 and DataService.get(a).SchemaVersion == 2)
 check("DataLoaded is set", a:GetAttribute("DataLoaded") == true)
@@ -189,6 +195,9 @@ check(
 	"the shop can refuse a boost past the cap",
 	Boosts.canAdd(a, "DoubleCoins", 600) and not Boosts.canAdd(a, "DoubleCoins", 21600)
 )
+Boosts.add(a, DataService.get(a), "Damage", 5 * 3600)
+Boosts.add(a, DataService.get(a), "Damage", 5 * 3600)
+check("paid time is never cut", Boosts.remaining(a, "Damage") == 10 * 3600)
 M.run(700)
 check("boost ends", Boosts.multiplier(a, "DoubleCoins", 2) == 1 and a:GetAttribute("Boost_DoubleCoins") == nil)
 
@@ -234,9 +243,10 @@ OfferGate.win(g)
 check("no offer in the first minutes", not OfferGate.request(g, "Starter"))
 M.run(601)
 OfferGate.setBusy(g, "panel", true)
-check("no offer over an open panel", not OfferGate.request(g, "Starter"))
+check("no offer over an open panel", not OfferGate.request(g, "Starter") and #sent == 0)
 OfferGate.setBusy(g, "panel", false)
-check("offer after ten minutes and a win", OfferGate.request(g, "Starter") and sent[#sent] == "Starter")
+check("it follows when the panel closes", #sent == 1 and sent[1] == "Starter")
+check("a pack they already own is never offered", not OfferGate.request(g, "Owned") and #sent == 1)
 OfferGate.dismissed(g, "Starter")
 M.run(300)
 check("eight minutes apart", not OfferGate.request(g, "Starter"))
@@ -295,11 +305,11 @@ M.run(1)
 check("an old player is not sent to the tutorial", Onboarding.isDone(i))
 
 -- Policy
-M.policyFails = 1
+M.policyFails = 9
 local j = M.join(10)
 check("closed until Roblox answers", not Policy.canUsePaidRandom(j))
-M.run(5)
-check("opens after a retry", Policy.canUsePaidRandom(j))
+M.run(600)
+check("a long outage does not lock the player out", Policy.canUsePaidRandom(j))
 M.policyRestricted = true
 local k = M.join(11)
 M.run(5)

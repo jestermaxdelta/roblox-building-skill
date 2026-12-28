@@ -29,15 +29,15 @@ local function settle(player: Player, data: any)
 	end
 end
 
--- Ask before opening the purchase prompt: false means part of the paid time would be lost to the cap.
+-- Ask before opening the prompt of anything that contains this boost, packs included, and before giving free time.
 function Boosts.canAdd(player: Player, id: string, seconds: number): boolean
 	return Boosts.remaining(player, id) + seconds <= MAX_SECONDS
 end
 
--- Call inside a ReceiptService grant with its `data`, or with DataService.get(player). A paid boost is never refused here.
+-- Call inside a ReceiptService grant with its `data`, or with DataService.get(player). Never refuses and never cuts paid time.
 function Boosts.add(player: Player, data: any, id: string, seconds: number)
 	settle(player, data)
-	data.Boosts[id] = math.min((data.Boosts[id] or 0) + seconds, math.max(MAX_SECONDS, data.Boosts[id] or 0))
+	data.Boosts[id] = (data.Boosts[id] or 0) + seconds
 	publish(player, id, data.Boosts[id])
 end
 
