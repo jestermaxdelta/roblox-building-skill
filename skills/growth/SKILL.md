@@ -24,16 +24,18 @@ On a live game, change it safely: note the baseline number, put the change behin
 
 ## Fast routes
 
+**Outside Claude Code:** if a path below starts with an unresolved variable, replace that variable with the folder two levels above this file (`../..`) when it contains `references/INDEX.md`, otherwise with `../roblox-game-design`. If neither exists, only part of the package was installed: install all of it.
+
 Pick the row that matches the task and read only those sections, in that order, instead of whole guides. Guides are in `${CLAUDE_PLUGIN_ROOT}/references/`; `game-audit-report.md`, `monetization-product-plan.md`, `economy-balance-sheet.md`, `launch-checklist.md` and `analytics-event-plan.md` are in `${CLAUDE_PLUGIN_ROOT}/templates/`. §N is the section numbered N; any other § name is the opening words of the heading. Lines is the reading cost. For anything else, use the table under "What to read".
 
 | Task | Read exactly | Lines |
 |---|---|---|
-| Icon, thumbnails, title | icons-thumbnails-and-store-page.md §2, §3, §5, §8, §15, §1, §4, §10, §11, §12, §Review gate; market-scan-2026-11.md §Thumbnail and title playbook v2 | 240 |
-| Nobody plays (impressions, PTR) | analytics-and-discovery.md §Level-up, §Recommended For You, §Review gate; audit-existing-game.md §4; growth-and-marketing.md §1, §11; icons-thumbnails-and-store-page.md §Level-up; market-scan-2026-11.md §Discovery facts that change design decisions | 210 |
-| Should I run ads? | growth-and-marketing.md §1, §3, §10, §Review gate; checklists.md §Growth gate | 174 |
-| About to launch | launch-checklist.md (whole); checklists.md §Gate 5, §Growth gate; growth-and-marketing.md §1, §7; market-scan-2026-11.md §Launch checklist from the v2 report; analytics-and-discovery.md §Launch checklist | 234 |
+| Icon, thumbnails, title | icons-thumbnails-and-store-page.md §2, §3, §5, §8, §15, §1, §4, §10, §11, §12, §Review gate; market-scan-2026-12.md §Thumbnail and title playbook v3 | 250 |
+| Nobody plays (impressions, PTR) | analytics-and-discovery.md §Level-up, §Recommended For You, §Review gate; audit-existing-game.md §4; growth-and-marketing.md §1, §11; icons-thumbnails-and-store-page.md §Level-up; market-scan-2026-12.md §Discovery facts that change design decisions | 217 |
+| Should I run ads? | growth-and-marketing.md §1, §3, §10, §Review gate; checklists.md §Growth gate | 177 |
+| About to launch | launch-checklist.md (whole); checklists.md §Gate 5, §Growth gate; growth-and-marketing.md §1, §7; market-scan-2026-12.md §Launch checklist from the v2 report; analytics-and-discovery.md §Launch checklist | 234 |
 | TikTok, creators, codes, community | growth-and-marketing.md §4, §5, §6, §8, §10, §Review gate; community-moderation-safety.md §10, §14 | 189 |
-| Analytics events | analytics-and-discovery.md §Analytics: what to measure, §Event API and limits, §Experiments and Configs, §Review gate; analytics-event-plan.md (whole) | 218 |
+| Analytics events | analytics-and-discovery.md §Analytics: what to measure, §Event API and limits, §Experiments and Configs, §Review gate; analytics-event-plan.md (whole) | 221 |
 
 ## What to read
 
@@ -42,7 +44,7 @@ Pick the row that matches the task and read only those sections, in that order, 
 | Icons, thumbnails, video thumbnails, the game page: composition recipes, tile tests, AI-look tells, rubric | `${CLAUDE_PLUGIN_ROOT}/references/icons-thumbnails-and-store-page.md` |
 | KPIs, benchmarks, analytics events, Configs, Experiments, Recommended For You, age tiers | `${CLAUDE_PLUGIN_ROOT}/references/analytics-and-discovery.md` |
 | Ads, TikTok and YouTube Shorts, creators, community, launch and update marketing, what breaks the rules | `${CLAUDE_PLUGIN_ROOT}/references/growth-and-marketing.md` |
-| What is winning or saturated, thumbnail rules, the 100-play gate, launch timing | `${CLAUDE_PLUGIN_ROOT}/references/market-scan-2026-11.md` |
+| What is winning or saturated, thumbnail rules, the 100-play gate, launch timing | `${CLAUDE_PLUGIN_ROOT}/references/market-scan-2026-12.md` |
 | Community, moderation, child safety, content ratings | `${CLAUDE_PLUGIN_ROOT}/references/community-moderation-safety.md` |
 | Launch gate | `${CLAUDE_PLUGIN_ROOT}/templates/launch-checklist.md` and `${CLAUDE_PLUGIN_ROOT}/references/checklists.md` |
 | Event plan to fill in | `${CLAUDE_PLUGIN_ROOT}/templates/analytics-event-plan.md` |

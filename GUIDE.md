@@ -116,7 +116,7 @@ Claude checks what's trending and what's overcrowded, then gives you one safe pi
 
 > Add monetization to my simulator. It has egg hatching.
 
-Claude plans boosts, a starter pack, gift passes and convenience passes, times offers so they never annoy players, shows odds the way Roblox requires, and writes purchase code that never charges twice or loses a purchase.
+Claude plans boosts, a starter pack, gift passes and convenience passes, times offers so they never annoy players, shows odds the way Roblox requires, and writes purchase code that handles repeated receipts and failed saves. Test it with a test account before you sell anything.
 
 **"Design my UI"**
 
@@ -135,9 +135,10 @@ Claude runs the matching checklist and fixes problems in order of impact.
 | | |
 |---|---|
 | 🎯 **Game design** | Core loops, first-time experience, progression, what makes players come back |
-| 🗂️ **22 genre playbooks** | Tycoon, simulator, pet collecting, obby, horror, RPG, fighting, tower defense, roleplay, survival, shooter, racing, fishing and more |
-| 🔍 **Real game teardowns** | How 18 hit games actually work, and why some collapsed |
+| 🗂️ **24 genre playbooks** | Tycoon, simulator, pet collecting, hero collecting, obby, horror, one versus all, RPG, fighting, tower defense, roleplay, survival, shooter, racing, fishing and more |
+| 🔍 **Real game teardowns** | 28 hit games taken apart, and why some collapsed |
 | 💰 **Monetization** | What to sell, what to charge, when to offer it, and Roblox's rules |
+| 🔥 **What is trending** | A dated market scan (28 December 2026): formats rising and fading, what new hits charge, gaps, ideas and the top 100 as a table |
 | 📈 **Economy** | Currencies, upgrade costs, rebirths, luck odds, trading, inflation |
 | 🎨 **Art direction** | How to give a game its own look, and the exact things that make a game look generic or AI-made, with the fix for each |
 | 🖼️ **UI and Figma** | Design systems, screen recipes (HUD, shop, inventory, settings), animation, phone layouts |
@@ -147,7 +148,7 @@ Claude runs the matching checklist and fixes problems in order of impact.
 | 🧭 **Icons and thumbnails** | What earns clicks honestly, tested at the sizes players really see |
 | 🧱 **Game systems** | 24 designs including inventory, shop, pets, quests, combat, rounds, trading, leaderboards... |
 | 💻 **Code** | Luau from first script to expert, project structure, physics and vehicles, debugging |
-| 🛡️ **Security and saving** | Stopping exploiters, never losing player data, safe purchases |
+| 🛡️ **Security and saving** | Server checks against exploiters, careful saving, purchases that survive retries |
 | ⚡ **Performance** | Making it run on cheap phones |
 | 📊 **Growth** | Analytics, the Roblox algorithm, thumbnails, ads, TikTok and YouTube, launch |
 | 🤝 **People** | Accessibility, community and moderation, child safety, teams and business basics |
@@ -156,7 +157,7 @@ Claude runs the matching checklist and fixes problems in order of impact.
 
 The skill ships with a visual library, and Claude studies a few examples that fit your game before it designs anything.
 
-- **22 original reference sheets** provide diagrams for HUD layout, shop screens, buttons, colour, effect timing, camera shots, lighting, level metrics and more. Claude can open them at any time, even offline.
+- **24 original reference sheets** provide diagrams for HUD layout, shop screens, buttons, colour, effect timing, camera shots, lighting, level metrics, thumbnails and more. Claude can open them at any time, even offline.
 - **About 720 curated references** across 13 topics (HUDs, menus, effects, cutscenes, tutorials, maps, models, lighting, animation, sound, icons and thumbnails). Each one has a note saying exactly what to study in it. Roughly 430 are images the curators actually looked at before listing them. Weak, generic or AI-looking examples were thrown out.
 - These are for **studying, never for copying**. The library links to images that belong to their creators.
 
@@ -212,27 +213,27 @@ If you leave something out, Claude picks a sensible default and tells you.
 | `SKILL.md` | The main skill covers the three modes, the rules, and the trigger table. Kept short on purpose |
 | `skills/` | The 13 focused skills (level-up, retention, monetization, ui, vfx-and-audio, cinematics, world-and-lighting, models-and-animation, systems, debug, performance, security-data, growth). Each is short and points at its own guides |
 | `.claude-plugin/` | What makes this installable as a plugin |
-| `references/` | 49 topic guides, plus `INDEX.md` (which guide to open for which job). Each guide starts with a "start here by level" table and ends with a checklist |
-| `references/genres/` | 22 genre playbooks |
+| `references/` | About 50 topic guides, plus `INDEX.md` (which guide to open for which job). Each guide starts with a "start here by level" table and ends with a checklist |
+| `references/genres/` | 24 genre playbooks |
 | `references/visual-library/` | The curated reference library, one file per topic |
-| `assets/reference/` | The 22 bundled reference sheets, with their sources |
+| `assets/reference/` | The 24 bundled reference sheets, with their sources |
+| `assets/data/`, `assets/charts/` | The top 100 of 28 December 2026 as CSV, and the market charts |
 | `templates/` | Templates for the audit report, one-page plan, design doc, economy sheet, product plan, analytics plan, playtest plan, launch checklist |
-| `scripts/` | Ready-to-run helper scripts (Blender export and checks, thumbnail tile test, a read-only Studio scan for house-rule problems, and an Obsidian vault builder with a search script) |
+| `scripts/` | Ready-to-run helper scripts (Blender export and checks, thumbnail tile test, a market snapshot, a read-only Studio scan for house-rule problems, and an Obsidian vault builder with a search script) |
 | `CREDITS.md` | Where the knowledge comes from |
 
 ## Where the knowledge comes from
 
 - **Roblox's official Creator Docs**, for every platform fact
 - **31 open-source repositories**, for the original knowledge base
-- **The owner's market research**, a November 2026 snapshot of what's winning on Roblox
-- **Live chart data, refreshed 26 Nov 2026**, covering 931 games from Roblox's own charts, 60 games' icons and thumbnails looked at one by one, store prices, update dates and player-count history, plus Roblox's Q3 2026 shareholder letter. This refresh added the throw-for-distance genre, five new teardowns, a 13-idea bank, a 2026–27 holiday LiveOps calendar and every platform change from mid-October to 26 Nov
+- **Live chart data, read on 28 December 2026**: 902 games from 26 of Roblox's own charts, 42 format searches, 168 thumbnails of the 60 biggest games looked at one by one, and the store prices of 28 breakout games. Earlier readings from 7 and 26 November are kept as an archive. See [CHANGELOG.md](CHANGELOG.md) for what each refresh added
 - **[LihFolk Vault V2](https://github.com/lihfolk-cy/v2-vault)** (CC BY 4.0), compared against our research and credited wherever we learned from it
 - **The Roblox DevForum and RealtimeVFX**, including tutorials, staff announcements, and threads where experienced developers critique each other's work
 - **Game-craft writing and talks from outside Roblox** (UI, effects, animation, cinematography, onboarding), where the principles carry over
 
 The review checked guides against Roblox documentation, corrected factual errors, read code sketches, merged duplicate material and cut weak text.
 
-Prices, limits and policies on Roblox change, so the skill tells Claude to re-check those against the live docs. Tips from the community are labelled separately. Most code examples were reviewed by reading only, so treat them as starting points to test. Reddit could not be read directly, so anything from there came through search results. Business and legal notes give dated background only.
+Prices, limits and policies on Roblox change, so the skill tells Claude to re-check those against the live docs. Tips from the community are labelled separately. Most code examples were reviewed by reading only, so treat them as starting points to test. The hit games in the market scan were studied from their public pages, not played. Reddit could not be read directly, so anything from there came through search results. Business and legal notes give dated background only.
 
 Full details in [CREDITS.md](CREDITS.md).
 
@@ -244,6 +245,8 @@ Full details in [CREDITS.md](CREDITS.md).
 
 Run `python scripts/check_guides.py` with Python 3.12 to check local Markdown links, linked images and file paths in SKILL.md files and the main reference index. Add `--luau /path/to/luau` to exercise the amount validator, tagged effects and spring example directly from the guide. CI uses Luau 0.750. The remaining examples still need testing in their target environment.
 
-Run `python scripts/check_routes.py` to check installation examples and the section references marked with § in the **Read exactly** column of each focused skill. The checker resolves aliases and templates, expands genre routes across the genre guides and reports the affected skill, line and destination when a section moves. Dynamic cookbook choices depend on the requested system and are skipped.
+Run `python scripts/check_routes.py` to check installation examples and the section references marked with § in the **Read exactly** column of the main skill and each focused skill. The checker resolves aliases and templates, expands genre routes across the genre guides and reports the affected skill, line and destination when a section moves. Dynamic cookbook choices depend on the requested system and are skipped.
 
 After a repository rename, update the repository and homepage in `.claude-plugin/plugin.json`. Run `python scripts/check_routes.py --write-install` to regenerate the four commands from the plugin and marketplace manifests. Inspect the README diff before committing.
+
+Run `python scripts/market/snapshot.py` to take a new market reading and `python scripts/market/charts.py` to redraw the charts.

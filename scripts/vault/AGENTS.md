@@ -41,7 +41,7 @@ This folder is a playbook for designing, building, monetizing and growing Roblox
 | `00 Start Here` | Agent tutorial, task router, house rules, vault map, glossary |
 | `01 Workflow and Process` | Twelve phases, decision rules, playtesting, Studio workflow, audits, ship gates, AI tooling |
 | `02 Game Design` | Fun, motivation, core loops, game feel, camera, AI, accessibility, teardowns |
-| `03 Genres` | 22 genre playbooks plus cross-genre rules |
+| `03 Genres` | 24 genre playbooks plus cross-genre rules |
 | `04 Market Research` | What is winning or saturated on Roblox, gaps, timing (Nov 2026) |
 | `05 UI and UX` | Visual design and Figma, screen recipes, motion, input and cross-platform |
 | `06 VFX, Audio and Game Feel` | VFX principles, 22 effect recipes, audio |
@@ -55,7 +55,7 @@ This folder is a playbook for designing, building, monetizing and growing Roblox
 | `14 Growth, Analytics and Launch` | Discovery, analytics, marketing, icons, thumbnails, store page |
 | `15 Team, Business and Community` | Team, business, legal, moderation, safety |
 | `16 Visual Library` | Checked example libraries per discipline (linked) |
-| `17 Reference Sheets` | 22 original diagrams (PNG), gallery, HTML sources |
+| `17 Reference Sheets` | 24 original diagrams (PNG), gallery, HTML sources |
 | `18 Skills` | The 14 agent skills as notes, plus Skills Overview |
 | `19 Templates` | Fill-in documents for each phase |
 | `20 Scripts and Tools` | Blender helpers and exporter, Studio house-rule scan, image tile test |

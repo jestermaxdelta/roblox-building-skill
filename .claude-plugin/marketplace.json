@@ -6,7 +6,9 @@
     {
       "name": "roblox-dev",
       "source": "./",
-      "description": "Takes any Roblox game to the next level: design, build, monetize, optimize, launch. One main skill plus 13 focused skills that trigger on plain phrases."
+      "description": "Roblox game design and development for Claude Code: plan, build, monetize, optimize and launch. 14 skills that trigger on plain phrases, 24 genre playbooks, 28 hit-game teardowns and dated market data.",
+      "category": "development",
+      "keywords": ["roblox", "roblox-studio", "luau", "game-design", "studio-mcp", "blender"]
     }
   ]
 }

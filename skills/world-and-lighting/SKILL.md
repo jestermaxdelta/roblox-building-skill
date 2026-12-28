@@ -24,6 +24,8 @@ On a live game, change it safely: note the baseline number, put the change behin
 
 ## Fast routes
 
+**Outside Claude Code:** if a path below starts with an unresolved variable, replace that variable with the folder two levels above this file (`../..`) when it contains `references/INDEX.md`, otherwise with `../roblox-game-design`. If neither exists, only part of the package was installed: install all of it.
+
 Pick the row that matches the task and read only those sections, in that order, instead of whole guides. Guides are in `${CLAUDE_PLUGIN_ROOT}/references/` (`AD` = `art-direction-and-quality-bar.md`, `LA` = `lighting-and-atmosphere.md`, `LD` = `level-design-worldbuilding.md`, `BM` = `blender-modeling-craft.md`, `AP` = `art-pipeline-blender.md`, `AR` = `animation-and-rigs.md`); library files (`env` = `environments-and-maps.md`, `light` = `lighting-and-mood.md`, `models` = `models-props-characters.md`) are in `${CLAUDE_PLUGIN_ROOT}/references/visual-library/`; sheets are `${CLAUDE_PLUGIN_ROOT}/assets/reference/NN-*.png`. §N is the section numbered N; any other name is the opening words of a heading. For anything else, use the table under "What to read".
 
 | Task | Read exactly | Look at |

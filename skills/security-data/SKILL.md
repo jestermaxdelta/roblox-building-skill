@@ -22,16 +22,18 @@ On a live game, change it safely: note the baseline number, put the change behin
 
 ## Fast routes
 
+**Outside Claude Code:** if a path below starts with an unresolved variable, replace that variable with the folder two levels above this file (`../..`) when it contains `references/INDEX.md`, otherwise with `../roblox-game-design`. If neither exists, only part of the package was installed: install all of it.
+
 Pick the row that matches the task and read only those sections, in that order, instead of whole guides. Guides are in `${CLAUDE_PLUGIN_ROOT}/references/`; `game-audit-report.md`, `monetization-product-plan.md`, `economy-balance-sheet.md`, `launch-checklist.md` and `analytics-event-plan.md` are in `${CLAUDE_PLUGIN_ROOT}/templates/`. §N is the section numbered N; any other § name is the opening words of the heading. Lines is the reading cost. For anything else, use the table under "What to read".
 
 | Task | Read exactly | Lines |
 |---|---|---|
-| Is it secure? (remotes) | networking-and-security.md §Remote review procedure, §Level-up audit, §Validation layers, §Remote guard and rate limiter, §Threat model: what an exploiting client can always do, §Threat modelling, §Review gate | 310 |
-| Speed, fly, teleport exploits | networking-and-security.md §Movement and combat checks, §Detection, §Threat model: what an exploiting client can always do, §Exploit landscape, §Server authority mode, §Review gate; physics-and-vehicles.md §11; community-moderation-safety.md §7, §9 | 167 |
-| Lost data, rollback | data-and-purchases.md §Runbook: data incident and rollback, §Practices that prevent data loss, §ProfileStore essentials, §DataStore limits, §Level-up audit, §Review gate; community-moderation-safety.md §15 | 155 |
-| Duped items | data-and-purchases.md §Runbook: dupe incident, §Duplication, §Level-up audit, §Review gate; community-moderation-safety.md §9, §15 | 223 |
-| Paid, got nothing | data-and-purchases.md §Developer products, §Game passes, §Subscriptions, §ProfileStore essentials, §Level-up audit, §Review gate; monetization-and-policy.md §Refunds | 192 |
-| Backdoor or hijacked account | networking-and-security.md §Backdoors, §Level-up audit, §Ownership, §HttpService and secrets, §Review gate; community-moderation-safety.md §15 | 178 |
+| Is it secure? (remotes) | networking-and-security.md §Remote review procedure, §Level-up audit, §Validation layers, §Remote guard and rate limiter, §Threat model: what an exploiting client can always do, §Threat modelling, §Review gate | 312 |
+| Speed, fly, teleport exploits | networking-and-security.md §Movement and combat checks, §Detection, §Threat model: what an exploiting client can always do, §Exploit landscape, §Server authority mode, §Review gate; physics-and-vehicles.md §11; community-moderation-safety.md §7, §9 | 174 |
+| Lost data, rollback | data-and-purchases.md §Runbook: data incident and rollback, §Practices that prevent data loss, §ProfileStore essentials, §DataStore limits, §Level-up audit, §Review gate; community-moderation-safety.md §15 | 159 |
+| Duped items | data-and-purchases.md §Runbook: dupe incident, §Duplication, §Level-up audit, §Review gate; community-moderation-safety.md §9, §15 | 225 |
+| Paid, got nothing | data-and-purchases.md §Developer products, §Game passes, §Subscriptions, §ProfileStore essentials, §Level-up audit, §Review gate; monetization-and-policy.md §Refunds | 198 |
+| Backdoor or hijacked account | networking-and-security.md §Backdoors, §Level-up audit, §Ownership, §HttpService and secrets, §Review gate; community-moderation-safety.md §15 | 179 |
 
 ## What to read
 

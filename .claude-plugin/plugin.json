@@ -4,6 +4,6 @@
   "author": { "name": "jestermaxdelta" },
   "homepage": "https://github.com/jestermaxdelta/roblox-building-skill",
   "repository": "https://github.com/jestermaxdelta/roblox-building-skill",
-  "keywords": ["roblox", "luau", "game-design", "game-development", "roblox-studio", "blender", "figma", "monetization"],
+  "keywords": ["roblox", "roblox-studio", "luau", "game-design", "game-development", "roblox-game-design", "studio-mcp", "blender", "figma", "ui-design", "monetization", "retention", "tycoon", "simulator", "agent-skills"],
   "skills": ["./skills/", "."]
 }

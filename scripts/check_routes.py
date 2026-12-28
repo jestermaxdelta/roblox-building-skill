@@ -1,4 +1,4 @@
-"""Verify install commands and section references in skill fast-route tables."""
+"""Verify install commands and section references in every fast-route table (root and topic skills)."""
 import argparse
 from functools import lru_cache
 import json
@@ -67,7 +67,7 @@ def check_rows(root, page):
     text = page.read_text(encoding="utf-8")
     aliases = dict(re.findall(r"`(\w+)` = `([\w-]+\.md)`", text))
     if "## Fast routes" not in text:
-        yield f"{page.relative_to(root)} missing Fast routes"
+        yield f"{page.relative_to(root).as_posix()} missing Fast routes"
     active = False
     for row, line in enumerate(text.splitlines(), 1):
         if line.startswith("## "):
@@ -79,7 +79,7 @@ def check_rows(root, page):
         route = line.split("|")[2]
         # Two aliases can share a heading, e.g. "recipes and motion §Level-up".
         route = re.sub(r"(\w+) and (\w+) (§[^,;·]+)", r"\1 \3 · \2 \3", route)
-        context = f"{page.relative_to(root)}:{row}"
+        context = f"{page.relative_to(root).as_posix()}:{row}"
         for part in re.split(r"[;·]", route):
             part = part.strip().replace("`", "")
             name = part.split(" ")[0].rstrip(",")
@@ -99,12 +99,13 @@ def check_rows(root, page):
                 for ref in requests(part):
                     key = normalize(ref)
                     if not any(title == key or title.startswith(key + " ") for title in available):
-                        yield f"{context} -> {path.relative_to(root)} §{ref}"
+                        yield f"{context} -> {path.relative_to(root).as_posix()} §{ref}"
 
 
 def check(root):
     headings.cache_clear()
-    errors = [err for page in sorted(root.glob("skills/*/SKILL.md")) for err in check_rows(root, page)]
+    pages = [root / "SKILL.md", *sorted(root.glob("skills/*/SKILL.md"))]
+    errors = [err for page in pages if page.is_file() for err in check_rows(root, page)]
     if errors:
         raise ValueError("\n".join(errors))
 

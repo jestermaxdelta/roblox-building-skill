@@ -31,6 +31,15 @@ class RouteTests(unittest.TestCase):
         for item in ("skills/demo/SKILL.md:3", "sports.md §Review gate", "guide.md §2", "missing plan.md"):
             self.assertIn(item, str(failure.exception))
 
+    def test_root_skill_routes_are_checked(self):
+        page = self.root / "SKILL.md"
+        page.write_text("## Fast routes\n| Task | guide.md §1 | 5 |\n", encoding="utf-8")
+        check(self.root)
+        page.write_text("## Fast routes\n| Task | guide.md §9 | 5 |\n", encoding="utf-8")
+        with self.assertRaises(ValueError) as failure:
+            check(self.root)
+        self.assertIn("SKILL.md:2", str(failure.exception))
+
     def test_install_examples_follow_manifest(self):
         url = "https://github.com/team/project"
         folder = self.root / ".claude-plugin"

@@ -26,7 +26,7 @@ Read `AGENTS.md` at the top of this folder. In short: use the Task Router, or ru
 
 - Folders `01`–`15`: the guides, by discipline.
 - `16 Visual Library`: checked examples to study (linked, not bundled).
-- `17 Reference Sheets`: 22 original diagrams. See [[Reference Sheets Gallery]].
+- `17 Reference Sheets`: 24 original diagrams. See [[Reference Sheets Gallery]].
 - `18 Skills`: the 14 agent skills, each with an "At a glance" box.
 - `19 Templates`: documents to fill in at each step.
 - `20 Scripts and Tools`: Blender and Studio helpers.

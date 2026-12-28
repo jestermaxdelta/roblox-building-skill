@@ -67,7 +67,7 @@ FOLDER_ABOUT = {
     "growth": "Discovery, analytics, marketing, icons, thumbnails and store page.",
     "biz": "Team, business, legal, community, moderation and safety.",
     "lib": "Curated, checked example libraries (linked images, videos, breakdowns) per discipline. Study, never copy.",
-    "sheets": "22 original reference-sheet diagrams (PNG) with their HTML sources and a gallery note.",
+    "sheets": "24 original reference-sheet diagrams (PNG) with their HTML sources and a gallery note.",
     "skills": "The 14 agent skills: when each triggers, how it works, which notes it reads.",
     "tpl": "Fill-in templates: one-pager, lean GDD, economy sheet, monetization plan, analytics plan, playtest plan, launch checklist, audit report.",
     "scripts": "Shipped tools: Blender helpers and exporter, house-rule scanner for Studio, image tile test, UI device sweep.",
@@ -96,6 +96,8 @@ references/genre-playbooks.md|genres|Genre Playbooks - Index|type/guide topic/ge
 references/genres/fashion-dress-up.md|genres|Genre - Fashion and Dress-Up|type/genre topic/genre
 references/genres/fighting-battlegrounds.md|genres|Genre - Fighting and Battlegrounds|type/genre topic/genre
 references/genres/fishing.md|genres|Genre - Fishing|type/genre topic/genre
+references/genres/hero-collector-rpg.md|genres|Genre - Hero Collector RPG|type/genre topic/genre
+references/genres/one-vs-all.md|genres|Genre - One Versus All|type/genre topic/genre
 references/genres/horror-coop-escape.md|genres|Genre - Horror and Co-op Escape|type/genre topic/genre
 references/genres/obby-tower.md|genres|Genre - Obby and Tower|type/genre topic/genre
 references/genres/party-minigames.md|genres|Genre - Party and Minigames|type/genre topic/genre
@@ -114,7 +116,8 @@ references/genres/steal-and-defend.md|genres|Genre - Steal and Defend|type/genre
 references/genres/survival-crafting.md|genres|Genre - Survival and Crafting|type/genre topic/genre
 references/genres/tower-defense.md|genres|Genre - Tower Defense|type/genre topic/genre
 references/genres/tycoon-and-cozy-management.md|genres|Genre - Tycoon and Cozy Management|type/genre topic/genre
-references/market-scan-2026-11.md|market|Market Scan - Nov 2026|type/research topic/market
+references/market-scan-2026-12.md|market|Market Scan - Dec 2026|type/research topic/market
+references/market-scan-2026-11.md|market|Market Scan - Nov 2026 (Archive)|type/research topic/market
 references/market-research-v2-raw.md|market|Market Research v2 - Nov 2026 (Raw)|type/research topic/market
 references/ui-design-figma.md|ui|UI Design and Figma Hand-off|type/guide topic/ui topic/figma
 references/ui-screen-recipes.md|ui|UI Screen Recipes|type/guide topic/ui
@@ -602,7 +605,7 @@ add_note("House Rules", "start", ["type/rules", "topic/rules"],
 
 # Gallery of reference sheets
 gal = ["# Reference Sheets Gallery", "",
-       "The 22 original reference sheets drawn for the skill. Each sheet prints the guide and section its numbers come from. "
+       "The 24 original reference sheets drawn for the skill. Each sheet prints the guide and section its numbers come from. "
        "Descriptions and the 30 linked official-docs images are in [[Library - Reference Sheets]]; licensing in [[Reference Sheets - Attribution]]. "
        "HTML sources are in `src/` (rebuild with `node src/render.js`).", ""]
 for im in images:

@@ -1,0 +1,24 @@
+name: Wrong or outdated fact
+description: A guide says something about Roblox that is not true, or not true any more.
+labels: ["correction"]
+body:
+  - type: input
+    id: file
+    attributes:
+      label: File and section
+      placeholder: references/monetization-and-policy.md, "Paid random items"
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What it says now
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What is true, and how you know
+      description: A Creator Hub or DevForum link, or your own measurement and how you took it.
+    validations:
+      required: true

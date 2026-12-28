@@ -46,12 +46,12 @@ For this skill's own jobs, read only these sections, in this order. Guides are i
 
 | Task | Read exactly | Lines |
 |---|---|---|
-| Start a new game | workflow-phases.md (whole); market-scan-2026-11.md §The shape of the market, §The 14 shared patterns; genre-playbooks.md §How to pick a genre, §Routing table; process-and-playtesting.md §1, §2, §4, §5, §Review gate; design-foundations.md §1, §2; checklists.md §Gate 0 | 205 |
-| Choose a genre | genre-playbooks.md §How to pick a genre, §Routing table, §Hybrid genres, §Review gate; market-scan-2026-11.md §The shape of the market, §The 14 shared patterns, §Gap ranking, §Review gate; case-studies-teardowns.md §5; genres/<genre>.md §Snapshot, §Core loop with timings, §Systems to build, §The one-new-verb angle | 188–194 |
-| Beginner's first game | learning-paths.md §3, §8, §Review gate; studio-workflow.md §First hour; blender-modeling-craft.md §First kit walkthrough; genres/<genre>.md §Start here by level, §Systems to build | 317–318 |
-| Plan an economy | economy-and-progression.md §Design the economy before you build it, §Time to afford, §Progression curves, §Rebirth and prestige math, §Paid multipliers and the curve, §Offline income, §Hard currency or direct Robux prices?, §Pricing soft currency against Robux, §Review gate; economy-balance-sheet.md §Sheet 1, §Sheet 2, §Sheet 2b, §Sheet 3, §Sheet 3b, §Sheet 4, §Sheet 5, §Sheet 6, §Sheet 7, §Validation plan | 279 |
+| Start a new game | workflow-phases.md (whole); market-scan-2026-12.md §The shape of the market, §The 14 shared patterns; genre-playbooks.md §How to pick a genre, §Routing table; process-and-playtesting.md §1, §2, §4, §5, §Review gate; design-foundations.md §1, §2; checklists.md §Gate 0 | 223 |
+| Choose a genre | genre-playbooks.md §How to pick a genre, §Routing table, §Hybrid genres, §Review gate; market-scan-2026-12.md §The shape of the market, §The 14 shared patterns, §Gap ranking, §Review gate; case-studies-teardowns.md §5; genres/<genre>.md §Snapshot, §Core loop with timings, §Systems to build, §The one-new-verb angle | 221–227 |
+| Beginner's first game | learning-paths.md §3, §8, §Review gate; studio-workflow.md §First hour; blender-modeling-craft.md §First kit walkthrough; genres/<genre>.md §Start here by level, §Systems to build | 316–318 |
+| Plan an economy | economy-and-progression.md §Design the economy before you build it, §Time to afford, §Progression curves, §Rebirth and prestige math, §Paid multipliers and the curve, §Offline income, §Hard currency or direct Robux prices?, §Pricing soft currency against Robux, §Review gate; economy-balance-sheet.md §Sheet 1, §Sheet 2, §Sheet 2b, §Sheet 3, §Sheet 3b, §Sheet 4, §Sheet 5, §Sheet 6, §Sheet 7, §Validation plan | 281 |
 | Prepare a launch | as growth "About to launch" | 234 |
-| Team, pay, splits, DevEx | team-business-legal.md §20, §3, §4, §5, §6, §7, §8, §11, §Review gate | 190 |
+| Team, pay, splits, DevEx | team-business-legal.md §20, §3, §4, §5, §6, §7, §8, §11, §Review gate | 192 |
 
 ## How to work
 
@@ -119,7 +119,7 @@ A build and test tool, not a content generator.
 
 - Open only what the task needs. Each guide starts with a "Start here by level" table and ends with a review gate; files over 300 lines have a contents line, so read the section, not the file.
 - Tags: `[official]` Roblox docs; `[VS]` version-sensitive (API names, limits, prices, policy), re-check at https://create.roblox.com/docs or the `Roblox/creator-docs` mirror before relying on it; `[community]` and `[lihfolk]` are other developers' practice, to test rather than trust; `[house]` is a house estimate. Luau in the references is unexecuted: adapt it and test it.
-- `Conflict:` notes record real disagreements. Trust in this order: the house rules, current official docs, numbers measured on the user's own game, the market snapshot in `references/market-scan-2026-11.md` (2026-11-07; if the user's CLAUDE.md or memory names a local research vault, prefer its newer numbers), then community practice. `references/knowledge-base.md` is an unverified archive: where it differs from a guide, the guide is right.
+- `Conflict:` notes record real disagreements. Trust in this order: the house rules, current official docs, numbers measured on the user's own game, the market snapshot in `references/market-scan-2026-12.md` (28 December 2026; if the user's CLAUDE.md or memory names a local research vault, prefer its newer numbers), then community practice. `references/knowledge-base.md` is an unverified archive: where it differs from a guide, the guide is right.
 
 ## Done means
 

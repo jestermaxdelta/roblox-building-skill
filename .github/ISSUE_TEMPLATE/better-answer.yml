@@ -1,0 +1,28 @@
+name: The skill gave a bad answer
+description: You asked for help with your game and the advice was wrong, vague or missed the point.
+labels: ["answer-quality"]
+body:
+  - type: textarea
+    id: asked
+    attributes:
+      label: What you asked
+      description: Remove anything private about your game first. Issues are public.
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What it did
+    validations:
+      required: true
+  - type: textarea
+    id: wanted
+    attributes:
+      label: What would have helped
+    validations:
+      required: true
+  - type: input
+    id: skill
+    attributes:
+      label: Which skill loaded, if you know
+      placeholder: roblox-dev:retention

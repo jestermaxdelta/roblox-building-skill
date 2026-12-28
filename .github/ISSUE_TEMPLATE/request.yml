@@ -1,0 +1,11 @@
+name: Request a genre, teardown or topic
+description: Something the playbooks do not cover yet.
+labels: ["request"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should it cover?
+      description: For a game, give its Roblox link. For a topic, say what you were trying to do.
+    validations:
+      required: true

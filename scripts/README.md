@@ -9,6 +9,9 @@ Choose the check that fits the asset you are reviewing. Run commands from the re
 | Check mesh budgets and collisions | [Asset checker](blender/check_asset.py) | Blender 5.x |
 | Compare silhouettes | [Silhouette sheet](blender/silhouette_sheet.py) | Blender 5.x |
 | Preview store images at small sizes | [Tile test](images/tile_test.py) | Python and Pillow |
+| Take a market snapshot or compare with an old one | [Snapshot](market/snapshot.py) | Python; internet access |
+| Redraw the market charts | [Charts](market/charts.py) | Python |
+| Build the public site | [Site](site/build.py) | Python and `markdown` |
 | Review a place without changing it | [House rules](studio/house_rule_scan.luau) | Studio in Edit mode |
 | Check UI across devices | [Device check](ui/ui_device_check.luau) | Roblox Studio |
 | Search local project notes | [Vault](vault/Start%20Here.md) | Python |
