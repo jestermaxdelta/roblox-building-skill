@@ -6,63 +6,45 @@ argument-hint: "[where it lags or crashes]"
 
 # Performance and optimization
 
-Measure, find the biggest cost, fix that, measure again. Target a 3 GB Android phone.
+Measure, find the biggest cost, fix it, measure again. The target is a 3 GB Android phone.
 
 ## How to work
 
-Follow this loop every time.
+1. **Look.** Read the project's scripts, README and numbers before judging. No access: give a first pass from what was said and ask at most three questions.
+2. **Read.** Take the matching row under "Fast routes". `[a–b]` are line numbers in that guide: read only those lines, several ranges per call, and keep each call under 25,000 characters (about 6K tokens), because longer output is cut to a preview. Guides are in `${CLAUDE_PLUGIN_ROOT}/references/` unless the row says otherwise.
+3. **Build all of it, in this turn.** When you can reach the files or Studio, advice is not the deliverable: finished work is. Meet every item under "Done when". Copy the kit modules the row names instead of writing your own (`${CLAUDE_PLUGIN_ROOT}/kit/README.md`: what to copy and the wiring). Keep the project's own style and workflow. Also fix what would make the request pointless: egg prices mean nothing while a client can set its own coins.
+4. **Ask first only before touching the live game or someone's money:** publishing, running code against live saves, creating or repricing products, spending, deleting the user's work. Editing project files is not on that list, save code included: write it so old saves still load, and say what publishing will do.
+5. **Check.** Run the project's build, lint and type check, test the risky logic (a mock, or a Studio MCP playtest when connected), then go through "Done when" and the guide's review gate item by item.
+6. **Report** in plain words at the user's level, most important first, in about 200 words: what was wrong and why, what works now, what they must do (ids and prices to create, what publishing changes), what you did not test, the one number to watch against today's value, then one next step and a bolder alternative. Explain any term they did not use. No file-by-file log.
 
-1. **Look first.** Read what exists before judging: the relevant scripts and instances (Rojo tree, or the Studio MCP: `list_roblox_studios` and `get_studio_state` first, then `script_grep`, `search_game_tree`, `inspect_instance`, `screen_capture`) and any numbers the user gave. Without access, give a short first pass from what they said and ask for at most three things that would change the answer.
-2. **Diagnose.** Match what you see against the "Level-up: symptom → cause → fix" table in the reference for this topic. Name the cause in one sentence, with the evidence.
-3. **Recommend.** A short ranked list (impact × confidence ÷ effort), the option you recommend and one bolder alternative, pitched at the developer's level: three explained actions for a beginner, the full list with measurements for an expert.
-4. **Implement.** Do not stop at advice. Make the top changes in the same turn when you can reach the code or Studio. Pause and ask only before something hard to undo or outward-facing: publishing, changing save data or its schema, creating or repricing products, spending Robux or money, deleting the user's work, or a design choice that is truly the owner's taste.
-5. **Verify and report.** Check the work against the reference's review gate, playtest through the Studio MCP when it is connected, then say what changed, what was not verified, and which number will show whether it worked.
-
-On a live game, change it safely: note the baseline number, put the change behind a Config flag where possible, never break saves, change one variable at a time.
+**Paths outside Claude Code:** if `${CLAUDE_PLUGIN_ROOT}` is not filled in, it is the folder two levels above this file (`../..`) when that holds `references/INDEX.md`, otherwise `../roblox-game-design`. Neither there: only part of the package was installed, so install all of it.
 
 ## Fast routes
 
-**Outside Claude Code:** if a path below starts with an unresolved variable, replace that variable with the folder two levels above this file (`../..`) when it contains `references/INDEX.md`, otherwise with `../roblox-game-design`. If neither exists, only part of the package was installed: install all of it.
+Take one row. Read only its lines, then build until every "Done when" item is true. `≈` is the reading cost in tokens.
 
-Pick the row that matches the task and read only those sections, in that order, instead of whole guides. Guides are in `${CLAUDE_PLUGIN_ROOT}/references/`; `game-audit-report.md`, `monetization-product-plan.md`, `economy-balance-sheet.md`, `launch-checklist.md` and `analytics-event-plan.md` are in `${CLAUDE_PLUGIN_ROOT}/templates/`. §N is the section numbered N; any other § name is the opening words of the heading. Lines is the reading cost. For anything else, use the table under "What to read".
-
-| Task | Read exactly | Lines |
+| Task | Read | Done when |
 |---|---|---|
-| Low FPS | performance.md §Measured investigation by problem class, §Profiling workflow, §Frame budgets and device targets, §Rendering, §Luau performance idioms, §Physics and collision, §Review gate | 199 |
-| Phone crashes, memory | performance.md §Mobile crashes and memory, §Measured investigation by problem class, §Frame budgets and device targets, §Streaming, §Review gate; debugging-and-testing.md §Memory-leak hunting; art-pipeline-blender.md §Texturing strategy | 213 |
-| Server lag, high ping | performance.md §Measured investigation by problem class, §Frame budgets and device targets, §Physics and collision, §Parallel Luau, §VFX, §Profiling workflow, §Review gate; networking-and-security.md §Designing the network surface | 188 |
-| Slow join | performance.md §Loading and join, §Streaming, §Measured investigation by problem class, §Profiling workflow, §Review gate | 120 |
-| Performance audit (live) | performance.md §Level-up audit, §Profiling workflow, §Measured investigation by problem class, §Frame budgets and device targets, §Rendering, §Review gate | 253 |
-| Draw calls, triangles, textures | art-pipeline-blender.md §Level-up, §Platform limits and behaviours, §Mesh specifications, §Texturing strategy, §Collision authoring, §Modular kits, §Review gate; performance.md §Rendering, §Physics and collision | 166 |
+| Low FPS | performance.md §Measured investigation [330–377], §Profiling workflow [74–93], §Frame budgets [33–72], §Rendering [105–131], §Physics and collision [162–190], §Review gate [379–397] ≈6.4K | The top cost is named from a capture, or from code with its count × rate, and marked as unmeasured · it is fixed in the code · before and after are reported, or the exact capture steps for the user |
+| Phone crashes, memory | performance.md §Mobile crashes and memory [226–234], §Measured investigation [330–377], §Frame budgets [33–72], §Streaming [133–141], §Review gate [379–397]; debugging-and-testing.md §Memory-leak hunting [216–273]; art-pipeline-blender.md §Texturing strategy [75–97] ≈6.7K | Growth is told apart from size · every connection and instance created per player or per spawn has a cleanup path · texture memory is counted |
+| Server lag, high ping | performance.md §Measured investigation [330–377], §Frame budgets [33–72], §Physics and collision [162–190], §Profiling workflow [74–93], §Review gate [379–397]; networking-and-security.md §Designing the network surface [51–62] ≈6.1K | Heartbeat work is listed with count × rate · per-frame remotes are gone or merged · crowds moved to server data with client models |
+| Slow join | performance.md §Loading and join [206–224], §Streaming [133–141], §Profiling workflow [74–93], §Review gate [379–397] ≈2.7K | Time to control is measured or estimated by stage · nothing waits for assets the first screen does not need |
+| Performance audit (live) | performance.md §Level-up audit [236–328], §Profiling workflow [74–93], §Measured investigation [330–377], §Frame budgets [33–72], §Rendering [105–131], §Review gate [379–397] ≈7.3K | Dashboards, then a low-end phone, then read-only scans · findings ranked by milliseconds or megabytes · the top ones fixed |
+| Draw calls, triangles, textures | art-pipeline-blender.md §Level-up [275–291], §Platform limits [32–53], §Mesh specifications [69–73], §Texturing strategy [75–97], §Collision authoring [113–118], §Modular kits [242–255], §Review gate [293–306]; performance.md §Rendering [105–131] ≈4.8K | Counts before and after against the budgets · looks compared side by side at phone size |
 
-## What to read
-
-| When | Open |
-|---|---|
-| Budgets, MicroProfiler, investigation procedures A–E, streaming, rendering, physics, memory, crashes, audit scans | `${CLAUDE_PLUGIN_ROOT}/references/performance.md` |
-| Scripted measurement and leak hunting | `${CLAUDE_PLUGIN_ROOT}/references/debugging-and-testing.md` |
-| Art-side cost: triangles, textures, draw calls, collision fidelity | `${CLAUDE_PLUGIN_ROOT}/references/art-pipeline-blender.md` |
-| Effect budgets and quality scaling (§11); audio voice limits and memory (§6, §10) | `${CLAUDE_PLUGIN_ROOT}/references/vfx-and-juice.md` and `${CLAUDE_PLUGIN_ROOT}/references/audio-sfx-music.md` |
-| UI cost | `${CLAUDE_PLUGIN_ROOT}/references/ui-input-crossplatform.md` |
-| Bandwidth and replication cost | `${CLAUDE_PLUGIN_ROOT}/references/networking-and-security.md` |
-
-## Reading the references
-
-- Open only the rows you need. Files over 300 lines have a contents line: read the section, not the file. Anything not listed here: `${CLAUDE_PLUGIN_ROOT}/references/INDEX.md`.
-- Tags: `[official]` Roblox docs; `[VS]` version-sensitive, re-check at https://create.roblox.com/docs (or the `Roblox/creator-docs` mirror) before relying on it; `[community]` and `[lihfolk]` are other developers' practice, to test rather than trust; `[house]` is a house estimate. `Conflict:` notes record real disagreements; the house rules win, then official docs, then numbers measured on the user's own game.
-- Luau in the references is unexecuted: adapt it, keep `--!strict`, test it.
-- Unsure how deep to go for this person: `${CLAUDE_PLUGIN_ROOT}/references/learning-paths.md` §1–2. A term they may not know: `${CLAUDE_PLUGIN_ROOT}/references/glossary.md`.
+Not in the table: `${CLAUDE_PLUGIN_ROOT}/references/INDEX.md` routes everything else. In any guide, `grep -n '^## '` lists the sections.
 
 ## Rules for this topic
 
-- Order of work on a live game: dashboards, then one real low-end phone, then read-only scans, then fixes.
-- Never optimise without a capture: name the top cost from the MicroProfiler or the memory view first.
+- Never optimise without naming the top cost first.
 - House budgets: under 1,000 draw calls and 1 M triangles in the worst view, 30 FPS or better on low-end Android, 60 Hz server heartbeat.
 - Streaming on, interactive models Atomic, `RequestStreamAroundAsync` before teleports; static geometry anchored; cheap collision (`Box`, `Hull` or a `_COL` proxy).
-- Graphics tiers follow the player's own preset and measured frame time; never read `UserGameSettings.SavedQualityLevel`.
-- Crowds are server data with pooled client models. Effects and UI updates are event-driven, not per-frame polls.
-- Measure at the optimisation level the live game runs before reaching for `--!native`, `buffer` or Actors.
-- Re-measure after each fix and report before and after.
+- Graphics tiers follow the player's own preset and measured frame time, never `UserGameSettings.SavedQualityLevel`.
+- Effects and UI updates are event-driven. Reach for `--!native`, `buffer` or Actors only after a measurement at the live optimisation level.
+
+## Trust and tags
+
+`[VS]` is version-sensitive: re-check it at https://create.roblox.com/docs before relying on it. `[official]` is Roblox documentation, `[community]`, `[lihfolk]` and `[rei]` are other developers' practice to test, `[house]` is our estimate. Trust order: house rules, official docs, numbers from the user's own game, then the guides. Luau inside guides is unexecuted; the kit is tested. `knowledge-base.md` is an unverified archive: never answer from it.
 
 ## House rules (the owner's; they override generic advice)
 
@@ -70,10 +52,10 @@ Pick the row that matches the task and read only those sections, in that order, 
 2. **Everything in the world is solid.** Players and NPCs cannot walk through world objects. Held tools, pets that follow a player and short-lived effect meshes do not collide.
 3. **Monetisation is pushed heavily but never invasively.** Offers are small, dismissible, well-timed and rate-limited. No fake discounts, restarting countdowns or false scarcity, and no power sold in competitive modes.
 
-In a game that already breaks these, list each violation as a finding with a plan ranked by how visible it is; do not refuse to help or demand a rebuild. A first learning game does not need monetisation. Full text and resolutions: `${CLAUDE_PLUGIN_ROOT}/SKILL.md`, section "House rules".
+A game that already breaks these gets each violation listed as a finding with a plan (what to replace, in which order, with what collision), not a refusal or a forced rebuild. A stand-in Part you add is labelled as one, with the mesh it needs. A first learning game needs no monetisation. Full text: `${CLAUDE_PLUGIN_ROOT}/SKILL.md`, section "House rules".
 
 ## When it is really a different problem
 
-- If the cost is a system built the wrong way: use the `systems` skill.
+- If a system is built the wrong way: use the `systems` skill.
 - If the crash is really a script error: use the `debug` skill.
 - If it needs the whole picture (new game, genre choice, full plan): use the `roblox-game-design` skill.

@@ -6,61 +6,46 @@ argument-hint: "[your game and any numbers you have]"
 
 # Level up an existing Roblox game
 
-The game already exists. The job is a ranked, evidence-based improvement plan, and then doing the top items. Not a rebuild, and not a design document for a game that already ships.
+The game exists. Find what holds it back, with evidence, then fix the top items. Not a rebuild, and not a report that leaves the work to the user.
 
 ## How to work
 
-Follow this loop every time.
+1. **Look.** Read the project's scripts, README and numbers before judging. No access: give a first pass from what was said and ask at most three questions.
+2. **Read.** Take the matching row under "Fast routes". `[a–b]` are line numbers in that guide: read only those lines, several ranges per call, and keep each call under 25,000 characters (about 6K tokens), because longer output is cut to a preview. Guides are in `${CLAUDE_PLUGIN_ROOT}/references/` unless the row says otherwise.
+3. **Build all of it, in this turn.** When you can reach the files or Studio, advice is not the deliverable: finished work is. Meet every item under "Done when". Copy the kit modules the row names instead of writing your own (`${CLAUDE_PLUGIN_ROOT}/kit/README.md`: what to copy and the wiring). Keep the project's own style and workflow. Also fix what would make the request pointless: egg prices mean nothing while a client can set its own coins.
+4. **Ask first only before touching the live game or someone's money:** publishing, running code against live saves, creating or repricing products, spending, deleting the user's work. Editing project files is not on that list, save code included: write it so old saves still load, and say what publishing will do.
+5. **Check.** Run the project's build, lint and type check, test the risky logic (a mock, or a Studio MCP playtest when connected), then go through "Done when" and the guide's review gate item by item.
+6. **Report** in plain words at the user's level, most important first, in about 200 words: what was wrong and why, what works now, what they must do (ids and prices to create, what publishing changes), what you did not test, the one number to watch against today's value, then one next step and a bolder alternative. Explain any term they did not use. No file-by-file log.
 
-1. **Look first.** Read what exists before judging: the relevant scripts and instances (Rojo tree, or the Studio MCP: `list_roblox_studios` and `get_studio_state` first, then `script_grep`, `search_game_tree`, `inspect_instance`, `screen_capture`) and any numbers the user gave. Without access, give a short first pass from what they said and ask for at most three things that would change the answer.
-2. **Diagnose.** Match what you see against the "Level-up: symptom → cause → fix" table in the reference for this topic. Name the cause in one sentence, with the evidence.
-3. **Recommend.** A short ranked list (impact × confidence ÷ effort), the option you recommend and one bolder alternative, pitched at the developer's level: three explained actions for a beginner, the full list with measurements for an expert.
-4. **Implement.** Do not stop at advice. Make the top changes in the same turn when you can reach the code or Studio. Pause and ask only before something hard to undo or outward-facing: publishing, changing save data or its schema, creating or repricing products, spending Robux or money, deleting the user's work, or a design choice that is truly the owner's taste.
-5. **Verify and report.** Check the work against the reference's review gate, playtest through the Studio MCP when it is connected, then say what changed, what was not verified, and which number will show whether it worked.
-
-On a live game, change it safely: note the baseline number, put the change behind a Config flag where possible, never break saves, change one variable at a time.
+**Paths outside Claude Code:** if `${CLAUDE_PLUGIN_ROOT}` is not filled in, it is the folder two levels above this file (`../..`) when that holds `references/INDEX.md`, otherwise `../roblox-game-design`. Neither there: only part of the package was installed, so install all of it.
 
 ## Fast routes
 
-**Outside Claude Code:** if a path below starts with an unresolved variable, replace that variable with the folder two levels above this file (`../..`) when it contains `references/INDEX.md`, otherwise with `../roblox-game-design`. If neither exists, only part of the package was installed: install all of it.
+Take one row. Read only its lines, then build until every "Done when" item is true. `≈` is the reading cost in tokens.
 
-Pick the row that matches the task and read only those sections, in that order, instead of whole guides. Guides are in `${CLAUDE_PLUGIN_ROOT}/references/`; `game-audit-report.md`, `monetization-product-plan.md`, `economy-balance-sheet.md`, `launch-checklist.md` and `analytics-event-plan.md` are in `${CLAUDE_PLUGIN_ROOT}/templates/`. §N is the section numbered N; any other § name is the opening words of the heading. Lines is the reading cost. For anything else, use the table under "What to read".
+| Task | Read | Kit | Done when |
+|---|---|---|---|
+| Review it, or make it better, with the project in hand | audit-existing-game.md §Operating rules [57–63], §4 [143–182], §5 [184–262], §House-rule debt track [278–305], §Review gate [413–430]; analytics-and-discovery.md §Benchmarks [78–105] ≈6.0K | DataService, ReceiptService, RemoteGuard, Onboarding, whatever else the findings need | The report opens with the three findings that matter most, ranked, each with evidence (file and line, or a number against its benchmark) · fires are out first in code: client-trusted values, saves without a session lock, purchases granted by the client or not granted at all · then the first minute, the upgrade wait, forced popups, the shop on a phone, funnel events · every product on sale really gives something, and past buyers who got nothing are named · visible Parts and walk-through objects are listed with a replacement and collision plan · ten scores with one line of evidence each are saved in the project as `AUDIT.md` · the next content step has numbers, plus one bolder alternative |
+| A few numbers, no access | audit-existing-game.md §Numbers-only first pass [90–100], §2 [102–111], §4 [143–182], §Review gate [413–430]; analytics-and-discovery.md §Benchmarks [78–105] ≈4.5K | — | Each number is placed against its benchmark · one stage is named as the leak, with the reasoning · three actions with exact steps · at most three questions, each of which could change the answer |
+| Inspect a place read-only | audit-existing-game.md §5 [184–262], §Operating rules [57–63], §House-rule debt track [278–305], §7 [307–334], §Review gate [413–430]; checklists.md §Gate 4 [134–161] ≈4.7K | — | `${CLAUDE_PLUGIN_ROOT}/scripts/studio/house_rule_scan.luau` ran, or the reason it could not is stated · nothing in the place was changed · findings carry paths and counts |
+| Score the ten dimensions | audit-existing-game.md §3 [113–141], §7 [307–334], §Review gate [413–430]; tutorial-and-onboarding.md §13 [431–446]; core-loop-tuning.md §4 [103–120]; ui-design-figma.md §9 [299–314]; art-direction-and-quality-bar.md §8 [312–357]; icons-thumbnails-and-store-page.md §15 [321–348] ≈6.8K | — | Every score has evidence or says "assumed" and is scored low · the format is `${CLAUDE_PLUGIN_ROOT}/templates/game-audit-report.md` |
+| Rank and plan | audit-existing-game.md §4 [143–182], §6 [264–305], §2 [102–111], §Review gate [413–430] ≈3.8K | — | Actions ordered by impact × confidence ÷ effort in the owner's real weekly hours · each has an owner, a number to move and a rollback |
+| Ship a live fix safely | audit-existing-game.md §9 [357–371]; analytics-and-discovery.md §Experiments and Configs [128–167]; engineering-architecture.md §Runbook [199–228]; liveops-quests-retention.md §Shipping an update [422–443]; checklists.md §Gate A [21–68] ≈5.5K | LiveConfig | Baseline number written down · the change sits behind a LiveConfig key whose off value is the old behaviour · rollback trigger and check date set |
+| Upcoming Roblox changes that could break it | roblox-changes-2027.md §All dates in one table [15–34], §Six searches [36–47], §Review gate [117–125] ≈0.8K | — | All six searches ran on the project · each hit is fixed, or dated with the section that explains it |
+| Genre checklist | genres/<genre>.md (whole); genre-playbooks.md §Level-up [123–135], §Cross-genre rules [58–85] ≈5.8K | — | The game is compared with the genre's loop timings and failure modes, item by item |
 
-| Task | Read exactly | Lines |
-|---|---|---|
-| A few numbers, no access | audit-existing-game.md §Numbers-only first pass, §2, §4, §Review gate; analytics-and-discovery.md §Benchmarks | 112 |
-| Inspect read-only | audit-existing-game.md §5, §Operating rules, §House-rule debt track, §7, §Review gate; checklists.md §Gate 4 (scan: `scripts/studio/house_rule_scan.luau`) | 194 |
-| Score the ten dimensions | audit-existing-game.md §3, §7, §Review gate; game-audit-report.md §2; tutorial-and-onboarding.md §13; core-loop-tuning.md §4; ui-design-figma.md §9; art-direction-and-quality-bar.md §8; icons-thumbnails-and-store-page.md §15 | 264 |
-| Triage, rank, plan | audit-existing-game.md §4, §6, §2, §Review gate; game-audit-report.md §0, §4, §5, §6 | 201 |
-| Ship a live fix safely | audit-existing-game.md §9; analytics-and-discovery.md §Experiments and Configs; engineering-architecture.md §Runbook; liveops-quests-retention.md §Shipping an update; checklists.md §Gate A | 160 |
-| Upcoming Roblox changes that could break it | roblox-changes-2027.md §All dates in one table, §Six searches, §Review gate; then the section for each hit | 44 |
-| Genre level-up checklist | genres/<genre>.md §Level-up checklist for a live game, §Common failure modes, §Core loop with timings, §Review gate; genre-playbooks.md §Level-up, §Cross-genre rules, §Routing table | 121–132 |
-
-## What to read
-
-| When | Open |
-|---|---|
-| Always: the audit method, scorecard, triage tree and safe-change protocol | `${CLAUDE_PLUGIN_ROOT}/references/audit-existing-game.md` |
-| The report to fill in (use the compact variant for a first pass) | `${CLAUDE_PLUGIN_ROOT}/templates/game-audit-report.md` |
-| The genre's own level-up checklist | `${CLAUDE_PLUGIN_ROOT}/references/genre-playbooks.md` then one file in `${CLAUDE_PLUGIN_ROOT}/references/genres/` |
-| Benchmarks and how to read the dashboards | `${CLAUDE_PLUGIN_ROOT}/references/analytics-and-discovery.md` |
-| Gate A, and the house-rule scan in Gate 4 | `${CLAUDE_PLUGIN_ROOT}/references/checklists.md` |
-
-## Reading the references
-
-- Open only the rows you need. Files over 300 lines have a contents line: read the section, not the file. Anything not listed here: `${CLAUDE_PLUGIN_ROOT}/references/INDEX.md`.
-- Tags: `[official]` Roblox docs; `[VS]` version-sensitive, re-check at https://create.roblox.com/docs (or the `Roblox/creator-docs` mirror) before relying on it; `[community]` and `[lihfolk]` are other developers' practice, to test rather than trust; `[house]` is a house estimate. `Conflict:` notes record real disagreements; the house rules win, then official docs, then numbers measured on the user's own game.
-- Luau in the references is unexecuted: adapt it, keep `--!strict`, test it.
-- Unsure how deep to go for this person: `${CLAUDE_PLUGIN_ROOT}/references/learning-paths.md` §1–2. A term they may not know: `${CLAUDE_PLUGIN_ROOT}/references/glossary.md`.
+Not in the table: `${CLAUDE_PLUGIN_ROOT}/references/INDEX.md` routes everything else. In any guide, `grep -n '^## '` lists the sections.
 
 ## Rules for this topic
 
-- Fix in funnel order unless something is on fire: data loss, exploits and crashes first, then the first minute, the core loop, retention, monetisation, then growth. More players into a leaky first session are wasted.
-- Every score needs evidence. With no live numbers, say so, score conservatively and state what you assumed.
-- Count effort in the owner's real weekly hours.
+- Fix in funnel order unless something is on fire: data loss, exploits and crashes, then the first minute, the core loop, retention, monetisation, growth. More players into a leaky first session are wasted.
+- No live numbers: say so, score conservatively and state what you assumed.
 - Prefer three fixes inside the same universe over a rebuild; ranking history lives with the universe.
-- No live change without a baseline number, a Config flag and a rollback trigger.
-- The pass is done when the top actions are shipped or handed over with exact steps, not when the report is written.
+- The pass is done when the top actions are in the code or handed over with exact steps, not when the report is written.
+
+## Trust and tags
+
+`[VS]` is version-sensitive: re-check it at https://create.roblox.com/docs before relying on it. `[official]` is Roblox documentation, `[community]`, `[lihfolk]` and `[rei]` are other developers' practice to test, `[house]` is our estimate. Trust order: house rules, official docs, numbers from the user's own game, then the guides. Luau inside guides is unexecuted; the kit is tested. `knowledge-base.md` is an unverified archive: never answer from it.
 
 ## House rules (the owner's; they override generic advice)
 
@@ -68,7 +53,7 @@ Pick the row that matches the task and read only those sections, in that order, 
 2. **Everything in the world is solid.** Players and NPCs cannot walk through world objects. Held tools, pets that follow a player and short-lived effect meshes do not collide.
 3. **Monetisation is pushed heavily but never invasively.** Offers are small, dismissible, well-timed and rate-limited. No fake discounts, restarting countdowns or false scarcity, and no power sold in competitive modes.
 
-In a game that already breaks these, list each violation as a finding with a plan ranked by how visible it is; do not refuse to help or demand a rebuild. A first learning game does not need monetisation. Full text and resolutions: `${CLAUDE_PLUGIN_ROOT}/SKILL.md`, section "House rules".
+A game that already breaks these gets each violation listed as a finding with a plan (what to replace, in which order, with what collision), not a refusal or a forced rebuild. A stand-in Part you add is labelled as one, with the mesh it needs. A first learning game needs no monetisation. Full text: `${CLAUDE_PLUGIN_ROOT}/SKILL.md`, section "House rules".
 
 ## When it is really a different problem
 

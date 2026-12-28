@@ -6,68 +6,49 @@ argument-hint: "[the system to build]"
 
 # Gameplay systems and Luau
 
-Build the system properly the first time: server-authoritative, saved safely, and shaped to fit the rest of the game.
+Build the system so it works end to end the first time: decided by the server, saved safely, playable on a phone and shaped to fit the rest of the game.
 
 ## How to work
 
-Follow this loop every time.
+1. **Look.** Read the project's scripts, README and numbers before judging. No access: give a first pass from what was said and ask at most three questions.
+2. **Read.** Take the matching row under "Fast routes". `[a–b]` are line numbers in that guide: read only those lines, several ranges per call, and keep each call under 25,000 characters (about 6K tokens), because longer output is cut to a preview. Guides are in `${CLAUDE_PLUGIN_ROOT}/references/` unless the row says otherwise.
+3. **Build all of it, in this turn.** When you can reach the files or Studio, advice is not the deliverable: finished work is. Meet every item under "Done when". Copy the kit modules the row names instead of writing your own (`${CLAUDE_PLUGIN_ROOT}/kit/README.md`: what to copy and the wiring). Keep the project's own style and workflow. Also fix what would make the request pointless: egg prices mean nothing while a client can set its own coins.
+4. **Ask first only before touching the live game or someone's money:** publishing, running code against live saves, creating or repricing products, spending, deleting the user's work. Editing project files is not on that list, save code included: write it so old saves still load, and say what publishing will do.
+5. **Check.** Run the project's build, lint and type check, test the risky logic (a mock, or a Studio MCP playtest when connected), then go through "Done when" and the guide's review gate item by item.
+6. **Report** in plain words at the user's level, most important first, in about 200 words: what was wrong and why, what works now, what they must do (ids and prices to create, what publishing changes), what you did not test, the one number to watch against today's value, then one next step and a bolder alternative. Explain any term they did not use. No file-by-file log.
 
-1. **Look first.** Read what exists before judging: the relevant scripts and instances (Rojo tree, or the Studio MCP: `list_roblox_studios` and `get_studio_state` first, then `script_grep`, `search_game_tree`, `inspect_instance`, `screen_capture`) and any numbers the user gave. Without access, give a short first pass from what they said and ask for at most three things that would change the answer.
-2. **Diagnose.** Match what you see against the "Level-up: symptom → cause → fix" table in the reference for this topic. Name the cause in one sentence, with the evidence.
-3. **Recommend.** A short ranked list (impact × confidence ÷ effort), the option you recommend and one bolder alternative, pitched at the developer's level: three explained actions for a beginner, the full list with measurements for an expert.
-4. **Implement.** Do not stop at advice. Make the top changes in the same turn when you can reach the code or Studio. Pause and ask only before something hard to undo or outward-facing: publishing, changing save data or its schema, creating or repricing products, spending Robux or money, deleting the user's work, or a design choice that is truly the owner's taste.
-5. **Verify and report.** Check the work against the reference's review gate, playtest through the Studio MCP when it is connected, then say what changed, what was not verified, and which number will show whether it worked.
-
-On a live game, change it safely: note the baseline number, put the change behind a Config flag where possible, never break saves, change one variable at a time.
+**Paths outside Claude Code:** if `${CLAUDE_PLUGIN_ROOT}` is not filled in, it is the folder two levels above this file (`../..`) when that holds `references/INDEX.md`, otherwise `../roblox-game-design`. Neither there: only part of the package was installed, so install all of it.
 
 ## Fast routes
 
-**Outside Claude Code:** if a path below starts with an unresolved variable, replace that variable with the folder two levels above this file (`../..`) when it contains `references/INDEX.md`, otherwise with `../roblox-game-design`. If neither exists, only part of the package was installed: install all of it.
+Take one row. Read only its lines, then build until every "Done when" item is true. `≈` is the reading cost in tokens.
 
-Pick the row that matches the task and read only those sections, in that order, instead of whole guides. Guides are in `${CLAUDE_PLUGIN_ROOT}/references/`; `game-audit-report.md`, `monetization-product-plan.md`, `economy-balance-sheet.md`, `launch-checklist.md` and `analytics-event-plan.md` are in `${CLAUDE_PLUGIN_ROOT}/templates/`. §N is the section numbered N; any other § name is the opening words of the heading. Lines is the reading cost. For anything else, use the table under "What to read".
+| Task | Read | Kit | Done when |
+|---|---|---|---|
+| Pets, eggs, crates, spins | gameplay-systems-cookbook.md §0 [29–40], §4 [69–105], §2 [51–58], §Review gate [417–430]; monetization-and-policy.md §Policy [326–360] ≈4.4K | DataService, Odds, Policy, Passes, RemoteGuard, PetFollower, `ui/Kit` | Eggs stand in the world or a menu, and hatch, reveal, equip, follow and rejoin all work · one Odds table feeds roll and panel; the player sees exact percentages for their own luck before paying, and the boosted percentages before buying the luck pass · Policy gates everything Robux can buy or change, and restricted players are not offered the pass · distance, price and space are checked, then the roll and the write happen with no yield · pets have unique ids and a cap; deleting asks first and protects equipped and rare ones · the server computes the multiplier from equipped pets · the user gets the mesh list (name, size in studs, triangle budget) and the pass to create with a price |
+| Any other cookbook system (index below) | gameplay-systems-cookbook.md §0 [29–40], §Review gate [417–430] ≈1.3K | DataService, RemoteGuard, LiveConfig, `ui/Kit` | Read the system's own section too · data, server rule, remote, screen and feedback all exist and survive a rejoin · the client sends an id or a count, never a price, amount, result, progress or time · wrong types, NaN, spam, a full bag and a double click were tried · content sits in one config checked at boot · trading, gifting, codes and events have a LiveConfig switch |
+| Combat, abilities, projectiles | gameplay-systems-cookbook.md §12 [175–227], §14 [241–248], §0 [29–40], §Review gate [417–430]; networking-and-security.md §Movement and combat checks [287–311], §Validation layers [123–134]; physics-and-vehicles.md §9 [146–163] ≈5.7K | RemoteGuard | The attacker sees the hit at once and the server confirms it · reach, rate, line of sight and state are checked on the server · nothing deals damage from `Touched` · works at 150 ms ping |
+| Trading | gameplay-systems-cookbook.md §17 [297–308], §2 [51–58]; data-and-purchases.md §Duplication [73–169], §Runbook: dupe incident [320–336], §Review gate [499–513]; economy-and-progression.md §Trading [240–272] ≈8.1K | DataService, RemoteGuard, LiveConfig | The full two-profile commit protocol is built from its text, not a summary · its fault-injection test passes at every step · changing an offer clears both confirmations · ledger and kill switch exist |
+| Vehicles, physics objects | physics-and-vehicles.md §1 [28–34], §2 [36–43], §3 [45–73], §4 [75–93], §10 [165–281], §11 [283–324], §Review gate [364–375] ≈6.2K | — | Ownership is set on purpose and re-checked by the server · no BodyMovers · tested with a second player and on touch controls |
+| Project structure | engineering-architecture.md §Project architecture [47–121], §Client-server model essentials [21–45], §Luau standards [123–133], §Review gate [322–339]; studio-workflow.md §8 [179–210] ≈4.2K | — | One entry script per side · the user's workflow (Studio or Rojo) is kept · the game still runs after every step of the move |
+| Better Luau, patterns | luau-mastery.md §Intermediate [95–214], §Deprecated → modern [380–406], §Style conventions [408–416], §Review gate [432–442]; architecture-patterns-luau.md §Pattern table [15–37] ≈4.3K | — | `--!strict` passes · behaviour is unchanged and shown by a test |
 
-| Task | Read exactly | Lines |
-|---|---|---|
-| Build a cookbook system (§1–24) | gameplay-systems-cookbook.md §0, the system's §N, §Build order by genre, §Review gate; data-and-purchases.md §ProfileStore essentials, §DataService with schema migration; networking-and-security.md §Remote guard and rate limiter | 285–314 |
-| Project structure | engineering-architecture.md §Project architecture, §Client-server model essentials, §Luau standards, §Level-up audit, §Review gate; studio-workflow.md §8 | 230 |
-| Combat, abilities, projectiles | gameplay-systems-cookbook.md §12, §14, §0, §Review gate; networking-and-security.md §Movement and combat checks, §Validation layers; physics-and-vehicles.md §9, §6 | 167 |
-| Vehicles, physics objects | physics-and-vehicles.md §10, §3, §4, §2, §1, §11, §Review gate | 241 |
-| Trading | gameplay-systems-cookbook.md §17, §0, §2; data-and-purchases.md §Duplication, §ProfileStore essentials, §Runbook: dupe incident, §Review gate; economy-and-progression.md §Trading | 223 |
-| Better Luau, patterns | luau-mastery.md §Intermediate, §Deprecated → modern, §Style conventions, §Review gate; architecture-patterns-luau.md §Pattern table, §Review gate | 206 |
+Cookbook systems, each a section of `gameplay-systems-cookbook.md`:
+<!-- index: gameplay-systems-cookbook.md 1-24 -->
+1. Currency and wallet [42–49] · 2. Inventory and equip [51–58] · 3. Shop [60–67] · 4. Pets, eggs and hatching with odds [69–105] · 5. Upgrades and rebirth [107–113] · 6. Quests and achievements [115–124] · 7. Daily rewards and playtime rewards [126–133] · 8. Codes [135–142] · 9. Leaderboards [144–153] · 10. Rounds, match state machine and intermission [155–162] · 11. Teams, matchmaking, queues and reserved servers [164–173] · 12. Combat [175–227] · 13. NPC and enemy spawning and AI [229–239] · 14. Tools and abilities [241–248] · 15. Interaction [250–257] · 16. Plots, tycoon ownership and placement [259–295] · 17. Trading [297–308] · 18. Crafting [310–317] · 19. Stealing and base defence [319–326] · 20. Checkpoints and obby stages [328–335] · 21. Party and friends features [337–344] · 22. Chat commands and admin tools [346–353] · 23. Time and day cycle [355–362] · 24. Server-wide events and boosts [364–373]
 
-## What to read
-
-| When | Open |
-|---|---|
-| 24 system designs: data shape, server/client split, remotes, validation, exploit surface, build order | `${CLAUDE_PLUGIN_ROOT}/references/gameplay-systems-cookbook.md` |
-| Project structure, loader, Rojo layout, toolchain, live-update runbook | `${CLAUDE_PLUGIN_ROOT}/references/engineering-architecture.md` |
-| Patterns in Luau: state, command, observer, pooling, ECS choice | `${CLAUDE_PLUGIN_ROOT}/references/architecture-patterns-luau.md` |
-| Luau from first script to expert idioms; game math | `${CLAUDE_PLUGIN_ROOT}/references/luau-mastery.md` |
-| Physics, network ownership, ragdolls, projectiles, vehicles | `${CLAUDE_PLUGIN_ROOT}/references/physics-and-vehicles.md` |
-| Input buffer windows, NPC AI, procedural generation, save design | `${CLAUDE_PLUGIN_ROOT}/references/game-craft.md` |
-| Saving and purchases the system touches | `${CLAUDE_PLUGIN_ROOT}/references/data-and-purchases.md` |
-| Remotes the system adds | `${CLAUDE_PLUGIN_ROOT}/references/networking-and-security.md` |
-| Studio-native workflow, Script Sync or Rojo, the Studio MCP | `${CLAUDE_PLUGIN_ROOT}/references/studio-workflow.md` |
-
-## Reading the references
-
-- Open only the rows you need. Files over 300 lines have a contents line: read the section, not the file. Anything not listed here: `${CLAUDE_PLUGIN_ROOT}/references/INDEX.md`.
-- Tags: `[official]` Roblox docs; `[VS]` version-sensitive, re-check at https://create.roblox.com/docs (or the `Roblox/creator-docs` mirror) before relying on it; `[community]` and `[lihfolk]` are other developers' practice, to test rather than trust; `[house]` is a house estimate. `Conflict:` notes record real disagreements; the house rules win, then official docs, then numbers measured on the user's own game.
-- Luau in the references is unexecuted: adapt it, keep `--!strict`, test it.
-- Unsure how deep to go for this person: `${CLAUDE_PLUGIN_ROOT}/references/learning-paths.md` §1–2. A term they may not know: `${CLAUDE_PLUGIN_ROOT}/references/glossary.md`.
+Not in the table: `${CLAUDE_PLUGIN_ROOT}/references/INDEX.md` routes everything else. In any guide, `grep -n '^## '` lists the sections.
 
 ## Rules for this topic
 
-- Remotes carry intent only: never amounts, prices, results, progress or time. The server validates and decides.
 - No yield between a check and its write: that gap is where dupes live.
-- Every risky system (trading, gifting, codes, events) reads a Configs kill switch first. A `ConfigSnapshot` never updates itself: connect `UpdateAvailable` to `Refresh()`.
-- Trading is built from the full two-profile commit protocol in `data-and-purchases.md`, never from a summary.
-- Plain modules with a two-phase Init/Start loader by default; `--!strict` everywhere; untrusted input is `unknown`.
-- Player data through ProfileStore with session locking; a failed load never saves.
-- Crowds (enemies, pets, workers, droppers) are server data with pooled client-rendered models, never one Humanoid or physical part each.
-- Never put damage or rewards on `Touched`; prefer spatial queries.
-- Modern APIs only: `task.*`, no `wait`/`spawn`/`delay`, no BodyMovers. One function feeds both the displayed odds and the roll.
-- Match the developer's setup: Studio-native for a beginner, Rojo for a team. Do not convert a project's workflow unasked.
+- Crowds (enemies, pets, workers, droppers) are server data with pooled client models, never one Humanoid or physical part each.
+- Modern APIs only: `task.*`, no `wait`, `spawn`, `delay` or BodyMovers.
+- A beginner gets the same safety as a ready module with a short explanation, and Studio-native steps.
+
+## Trust and tags
+
+`[VS]` is version-sensitive: re-check it at https://create.roblox.com/docs before relying on it. `[official]` is Roblox documentation, `[community]`, `[lihfolk]` and `[rei]` are other developers' practice to test, `[house]` is our estimate. Trust order: house rules, official docs, numbers from the user's own game, then the guides. Luau inside guides is unexecuted; the kit is tested. `knowledge-base.md` is an unverified archive: never answer from it.
 
 ## House rules (the owner's; they override generic advice)
 
@@ -75,11 +56,11 @@ Pick the row that matches the task and read only those sections, in that order, 
 2. **Everything in the world is solid.** Players and NPCs cannot walk through world objects. Held tools, pets that follow a player and short-lived effect meshes do not collide.
 3. **Monetisation is pushed heavily but never invasively.** Offers are small, dismissible, well-timed and rate-limited. No fake discounts, restarting countdowns or false scarcity, and no power sold in competitive modes.
 
-In a game that already breaks these, list each violation as a finding with a plan ranked by how visible it is; do not refuse to help or demand a rebuild. A first learning game does not need monetisation. Full text and resolutions: `${CLAUDE_PLUGIN_ROOT}/SKILL.md`, section "House rules".
+A game that already breaks these gets each violation listed as a finding with a plan (what to replace, in which order, with what collision), not a refusal or a forced rebuild. A stand-in Part you add is labelled as one, with the mesh it needs. A first learning game needs no monetisation. Full text: `${CLAUDE_PLUGIN_ROOT}/SKILL.md`, section "House rules".
 
 ## When it is really a different problem
 
 - If it is built but broken: use the `debug` skill.
-- If it is built but exploitable or loses data: use the `security-data` skill.
-- If it needs a screen: use the `ui` skill.
+- If it is exploitable or loses data: use the `security-data` skill.
+- If it mostly needs a screen: use the `ui` skill.
 - If it needs the whole picture (new game, genre choice, full plan): use the `roblox-game-design` skill.
