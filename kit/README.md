@@ -17,7 +17,7 @@ The server modules pass behaviour tests against a mock server (`tests/`), and ev
 | Eggs, crates, spins | `shared/Odds.luau`, `server/Policy.luau` | One table for roll and display; paid random items gate |
 | Remotes | `server/RemoteGuard.luau` | Rate, types, validation, busy lock |
 | Tunables, kill switches | `server/LiveConfig.luau` | Creator Hub Configs with defaults |
-| Screens | `client/ui/*.luau`, `client/Prices.luau` | Buttons, windows, cards, offer card, goal bar, live prices. Keep the four `ui` files together; restyle in `Theme.luau` |
+| Screens | `client/ui/*.luau`, `client/Prices.luau` | Buttons, windows, cards, toasts, offer card, live balance, goal bar, live prices. Keep the `ui` files together; restyle in `Theme.luau` |
 | Following pets | `client/PetFollower.luau` | All players' pets, one loop, no collisions |
 
 ```sh
@@ -46,10 +46,11 @@ No Rojo: create ModuleScripts with the same names through the Studio MCP and pas
 | RemoteGuard | `connect(remoteEvent, { burst, perSecond, args, validate?* }, function(player, ...))` · `Check.number(v, min, max)`, `.integer(v, min, max)`, `.string(v, maxLength)`, `.key(v, table)`, `.instance(v, className, ancestor)`, `.near(player, position, studs)` |
 | LiveConfig | `start{ key = default }` · `get(key)`: read it where it is used |
 | Odds | entries `{ id, weight, rare? }` · modifiers `{ luck?, misses?, pityAt? }` · `check(entries)` · `roll(entries, modifiers, rng)` → entry · `list(entries, modifiers)` → `{ id, percent, text }` rows |
-| Prices | `show(id, Enum.InfoType.Product or GamePass, function(text or nil))` · `get(id, infoType)` yields |
+| Prices | `bind(button, id, Enum.InfoType.Product or GamePass)`: "...", then the price or "Unavailable"; leaves a button that became done or locked alone · `show(id, infoType, function(text or nil))` · `get(id, infoType)` yields |
 | PetFollower | `start(folder)`: one Blender model per kind, facing -Z · the server sets the Player attribute `Pets` = `"Fox,Fox,Dragon"` |
 | Presenter | `set(name or nil)` · `isOpen(name?)` · `onChanged(function(name or nil))` |
-| Kit | `screen(name, displayOrder)` → `{ gui, root, size(), onResize(fn) }` · `window{ name, title, size, headerRole? }` → body, screen · `row(parent)` → sideways list · `card{ parent, title, line, button, onActivated, art?, featured?, order?, role? }` → frame, button · `button{ parent, text, onActivated?, role?, size?, textSize? }` → `{ root, set(state, text?) }` · `label(parent, text, size, properties?)` · `goalBar(screen)` · `offer{ screen, title, lines, price, onBuy, onDismiss }` → close function · `corner(parent, radius?)` · `make(className, properties, parent?)` |
+| Kit | `screen(name, displayOrder)` → `{ gui, root, size(), onResize(fn) }` · `window{ name, title, size, balance?, headerRole? }` → body, screen; `balance` = the attribute of the currency it spends · `balance(parent, attribute, properties?)` → live "1,250 Coins" label · `row(parent)` → sideways list · `card{ parent, title, line, button, onActivated, art?, featured?, order?, role? }` → frame, button · `button{ parent, text, onActivated?, role?, size?, textSize? }` → `{ root, set(state, text?), rename(text), state() }` · `toast(text, key?)`: queued, above windows, the same key replaces · `label(parent, text, size, properties?)` · `goalBar(screen)` · `offer{ screen, title, lines, price, onBuy, onDismiss }` → close function · `corner(parent, radius?)` · `make(className, properties, parent?)` |
+| Format | `number(n)` → "9,840", "12.5K", "3.4M" |
 | Theme, Motion | tokens `Color`, `Role`, `Rarity`, `Font`, `TextSize`, `Space`, `Radius`, `Stroke` · `Motion.play(target, "press" / "enter" / "exit" / "emphasis" / ..., goal)`, `Motion.countUpTime(gain)` |
 
 ## Wire the server
@@ -186,16 +187,18 @@ Kit.goalBar(hud) -- draws the goal that Onboarding publishes
 local open = Kit.button({ parent = hud.root, text = "Shop", size = UDim2.fromOffset(72, 48), onActivated = function()
 	Presenter.set("Shop")
 end })
-open.root.AnchorPoint, open.root.Position = Vector2.new(1, 0), UDim2.new(1, -8, 0, 8)
+open.root.AnchorPoint, open.root.Position = Vector2.new(1, 0), UDim2.new(1, -8, 0, 8) -- menu column: right edge, above the jump button
+Kit.balance(hud.root, "Coins", { Position = UDim2.fromOffset(8, 4), Size = UDim2.fromOffset(180, 28), TextXAlignment = Enum.TextXAlignment.Left }) -- showCoins sets this attribute
 
-local body = Kit.window({ name = "Shop", title = "Hammer Shop", size = Vector2.new(680, 264) })
+local body = Kit.window({ name = "Shop", title = "Hammer Shop", size = Vector2.new(680, 264), balance = "Coins" })
 local row = Kit.row(body)
 local _, buy = Kit.card({ parent = row, title = "Stone Hammer", line = "3x power", art = Config.HammerArt.stone, featured = true, button = "500", onActivated = function()
 	Remotes.BuyHammer:FireServer("stone")
 end })
 buy.set("locked", "Need 120") -- ready, pending, done ("Owned"), locked (say what is missing)
-Prices.show(Config.Products.Coins1000, Enum.InfoType.Product, function(text)
-	packButton.set(if text then "ready" else "locked", text or "Unavailable")
+Prices.bind(packButton, Config.Products.Coins1000, Enum.InfoType.Product)
+Remotes.Granted.OnClientEvent:Connect(function(text) -- server: onGranted
+	Kit.toast(text)
 end)
 Presenter.onChanged(function(name)
 	hud.gui.Enabled = name == nil

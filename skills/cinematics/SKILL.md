@@ -1,6 +1,6 @@
 ---
 name: cinematics
-description: "Create and fix cutscenes, camera sequences and trailers in a Roblox game. Use when the user says \"make a cutscene\", \"add an intro cinematic\", \"boss intro\", \"the camera movement is robotic / janky\", \"camera animation\", \"letterbox\", \"dialogue scene\", \"make a trailer\", or asks about scripted cameras, camera paths, Moon Animator camera work, skippable scenes or cinematic moments."
+description: "Load first, before opening files, when the camera leaves the player in a Roblox game (.luau files): \"camera should fly over the map when you join\", \"make a cutscene\", \"boss intro\", \"the camera is robotic\", dialogue scenes, skippable scenes; also for game trailers."
 argument-hint: "[the scene or shot you want]"
 ---
 

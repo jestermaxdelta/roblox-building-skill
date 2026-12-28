@@ -1,6 +1,6 @@
 ---
 name: models-and-animation
-description: "Create, fix and import 3D models and animation for Roblox using Blender. Use when the user says \"my models look bad / amateur / like free models\", \"the style doesn't match\", \"make a prop / building / vehicle / pet / character in Blender\", \"export to Roblox\", \"the mesh imports wrong / wrong size / no collision\", \"rig this\", or \"the animation is broken / doesn't play / looks stiff\"."
+description: "Load first, before opening files, for any 3D object or animation in a Roblox game (.luau files): \"make a real model for the hammer / pet / slime\", \"the models look bad\", \"make it in Blender\", \"it imports wrong / too big / no collision\", rigging, \"the animation doesn't play / looks stiff\"."
 argument-hint: "[the asset or animation]"
 ---
 

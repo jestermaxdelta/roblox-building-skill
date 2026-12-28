@@ -1,6 +1,6 @@
 ---
 name: systems
-description: "Build and extend Roblox gameplay systems in Luau. Use when the user asks to \"make / add / script\" an inventory, shop, pets or egg hatching, quests, daily rewards, codes, leaderboard, rounds, teams, matchmaking, combat, abilities, NPCs or enemies, tycoon plots, placement, trading, crafting, checkpoints, vehicles or physics, or asks how to structure a Roblox codebase or write better Luau."
+description: "Load first, before opening files, to add or change a gameplay feature in a Roblox game (.luau files): \"add pets / inventory / a leaderboard / codes / trading / rounds / teams\", \"make the enemies chase you\", combat, abilities, NPCs, tycoon plots, crafting, checkpoints, vehicles, physics; also to structure a codebase or write better Luau."
 argument-hint: "[the system to build]"
 ---
 

@@ -10,6 +10,8 @@ local Policy = require("./Policy")
 local LiveConfig = require("./LiveConfig")
 local RemoteGuard = require("./RemoteGuard")
 local Odds = require("./Odds")
+local Format = require("./Format")
+local Prices = require("./Prices")
 
 local passed = 0
 local function check(name, condition)
@@ -388,5 +390,50 @@ check(
 	"small odds keep digits",
 	Odds.list({ { id = "A", weight = 1e6 }, { id = "B", weight = 1 } })[2].text == "0.0001%"
 )
+
+-- Numbers and late prices
+for value, text in
+	{
+		[0] = "0",
+		[999] = "999",
+		[9840.7] = "9,840",
+		[12500] = "12.5K",
+		[100000] = "100K",
+		[999950] = "999K",
+		[1e6] = "1M",
+		[1.02e9] = "1.02B",
+		[-2500] = "-2,500",
+	}
+do
+	check(`{value} reads {text}`, Format.number(value) == text)
+end
+local function fakeButton()
+	local button = { now = "ready", ready = "Buy", shown = "Buy" }
+	function button.state()
+		return button.now
+	end
+	function button.rename(text)
+		button.ready = text
+		if button.now == "ready" then
+			button.shown = text
+		end
+	end
+	function button.set(state, text)
+		button.now, button.shown = state, text or (if state == "pending" then "..." else button.ready)
+	end
+	return button
+end
+M.prices[5] = 99
+local forSale, owned, missing = fakeButton(), fakeButton(), fakeButton()
+Prices.bind(forSale, 5, M.Enum.InfoType.GamePass)
+Prices.bind(owned, 5, M.Enum.InfoType.GamePass)
+Prices.bind(missing, 0, M.Enum.InfoType.GamePass)
+check("a price waits", forSale.now == "pending" and forSale.shown == "...")
+M.run(1)
+owned.set("done", "Owned")
+M.run(5)
+check("the live price shows", forSale.now == "ready" and string.find(forSale.shown, "99") ~= nil)
+check("a late price leaves an owned button alone", owned.now == "done" and owned.shown == "Owned")
+check("no product, no prompt", missing.now == "locked" and missing.shown == "Unavailable")
 
 print(`{passed} kit checks passed`)

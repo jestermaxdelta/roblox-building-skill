@@ -1,6 +1,6 @@
 ---
 name: level-up
-description: "Audit and improve an existing Roblox game. Use when the user says \"make my game better\", \"review my game\", \"audit my game\", \"why is my game not growing / dying / losing players / not earning\", \"what should I fix first\", or shares stats (DAU, CCU, D1, D7, session time, conversion) for a Roblox game that already exists, even a prototype."
+description: "Load first, before opening files, for a verdict on a whole Roblox game (.luau files) or a vague wish to improve it: \"make my game better\", \"rate my game\", \"tell me what sucks\", \"review my game\", \"why isn't it growing\", \"what should I fix first\", or shared stats (CCU, D1, session time, likes)."
 argument-hint: "[your game and any numbers you have]"
 ---
 

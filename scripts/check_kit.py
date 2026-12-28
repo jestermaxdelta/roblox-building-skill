@@ -1,4 +1,4 @@
-"""Run the kit's server modules against a mock server in the Luau CLI, and optionally type-check every module."""
+"""Run every kit module that draws nothing against a mock server in the Luau CLI, and optionally type-check every module."""
 import argparse
 import json
 from pathlib import Path
@@ -17,7 +17,7 @@ def run_tests(luau):
         for name in ("mock.luau", "run.luau"):
             (folder / name).write_text((KIT / "tests" / name).read_text(encoding="utf-8"), encoding="utf-8")
         header = 'local M = require("./mock") :: any local ' + ", ".join(MOCKED) + " = " + ", ".join(f"M.{n}" for n in MOCKED)
-        for source in [*KIT.glob("server/*.luau"), *KIT.glob("shared/*.luau")]:
+        for source in [*KIT.glob("server/*.luau"), *KIT.glob("shared/*.luau"), KIT / "client/Prices.luau", KIT / "client/ui/Format.luau"]:
             # The header shares the first line with --!strict, so reported line numbers stay right.
             body = source.read_text(encoding="utf-8").replace("--!strict", header, 1)
             (folder / source.name).write_text(body, encoding="utf-8")

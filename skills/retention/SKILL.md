@@ -1,6 +1,6 @@
 ---
 name: retention
-description: "Fix or design the core loop, first-time experience, tutorial, progression pacing and retention of a Roblox game. Use when the user says \"players leave after a minute\", \"nobody comes back\", \"low D1/D7\", \"short sessions\", \"my game is boring\", \"players don't know what to do\", \"the tutorial is bad\", \"they run out of things to do\", or asks for rebirths, new worlds, quests, daily rewards, events, a season pass or an update plan."
+description: "Load first, before opening files, when players of a Roblox game (.luau files) leave, get bored or run out of things to do: \"everyone leaves after a minute\", \"nobody comes back\", \"they never buy the second upgrade\", \"it's boring\", a bad tutorial, low D1 or session time; also for daily rewards, quests, rebirths, new worlds, events, season passes and update plans."
 argument-hint: "[what players do or where they leave]"
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: ui
-description: "Design, build and fix Roblox UI and UX. Use when the user says \"my UI looks bad / cheap / generic / like AI made it\", \"the menu is broken on phone\", \"make a HUD / shop / inventory / settings screen\", \"the buttons are too small\", \"turn this Figma design into Roblox UI\", or asks about ScreenGui layout, scaling, safe areas, UI animation, controller or mobile input, accessibility or settings."
+description: "Load first, before opening files, for any menu, button, HUD or screen in a Roblox game (.luau files): \"make the shop look nicer\", \"looks generic\", \"buttons cover the jump button\", \"cut off on my phone\", \"make an inventory / settings screen\", \"turn this Figma design into UI\", UI animation, controller support, text size."
 argument-hint: "[the screen or problem]"
 ---
 

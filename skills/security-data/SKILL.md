@@ -1,6 +1,6 @@
 ---
 name: security-data
-description: "Secure a Roblox game and keep player data and purchases safe. Use when the user says \"exploiters are ruining my game\", \"can this be exploited\", \"players duped items\", \"players lost their data / progress / coins\", \"data rollback\", \"they paid and got nothing\", \"is my game secure\", or asks about RemoteEvents, anti-cheat, DataStores, ProfileStore, ProcessReceipt, bans or backdoors."
+description: "Load first, before opening files, when a Roblox game (.luau files) gets cheated or loses things: \"someone has 999T coins\", \"he got every item in 2 minutes, how\", \"players duped items\", \"my friend lost all his stuff\", \"coins don't save\", \"paid and got nothing\", \"is my game secure\"; and for remotes, saving, DataStores, ProfileStore, ProcessReceipt, bans or backdoors."
 argument-hint: "[what happened or what to check]"
 ---
 

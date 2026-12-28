@@ -1,6 +1,6 @@
 ---
 name: growth
-description: "Grow a Roblox game's audience. Use when the user says \"nobody plays my game\", \"how do I get players\", \"my game isn't getting impressions\", \"make a thumbnail / icon / title / description\", \"should I run ads\", \"how do I go viral on TikTok\", \"I'm about to launch\", or asks about the Roblox algorithm, Recommended For You, analytics, sponsored ads, creators, Discord or community."
+description: "Load first, before opening files, to get a Roblox game (.luau files) seen: \"nobody plays\", \"write a description / title\", \"make an icon / thumbnail\", \"should I run ads\", \"go viral on TikTok\", \"I'm launching / dropping an update\", the algorithm, impressions, analytics events, creators, Discord."
 argument-hint: "[your game and your goal]"
 ---
 

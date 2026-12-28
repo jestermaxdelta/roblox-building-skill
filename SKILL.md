@@ -1,6 +1,6 @@
 ---
 name: roblox-game-design
-description: "The full playbook for making a Roblox game better at any stage: a new idea, a prototype or a live game. Use for planning or building a whole Roblox game, choosing a genre or what to build, design documents, art direction, economy and progression plans, launch, team and business questions, a beginner's first game, and any Roblox, Luau or Roblox Studio task that no more specific Roblox skill covers. Also the fallback for vague requests such as \"help with my Roblox game\". Enforces the house rules: every model from Blender, everything solid, heavy but never invasive monetization."
+description: "Load first, before opening files, for a new Roblox game or a decision about a whole one: \"I have an idea, is it worth making\", \"what should I make\", \"set me up so I can build it\", a first game, choosing a genre, design documents, economy and launch plans, splitting money with friends, team, pay and legal questions; and for any Roblox, Luau or Roblox Studio task that no other Roblox skill covers. Enforces the house rules: every model from Blender, everything solid, heavy but never invasive monetization."
 argument-hint: "[your idea, your game, or what you need]"
 ---
 

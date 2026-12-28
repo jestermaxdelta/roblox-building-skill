@@ -1,6 +1,6 @@
 ---
 name: debug
-description: "Find and fix bugs in a Roblox game. Use when the user says \"it's broken\", \"this script doesn't work\", \"I get an error\", \"infinite yield\", \"works in Studio but not in the real game\", \"it only happens sometimes\", \"it worked last month\", \"did a Roblox update break this\", \"players are stuck / rubber-banding / desynced\", \"memory keeps growing\", or pastes a Roblox error or stack trace."
+description: "Load first, before opening files, when anything in a Roblox game (a folder with .luau files) misbehaves: \"nothing happens when I click\", \"it stopped working\", \"only sometimes\", \"gives coins 5 times\", \"attempt to index nil\", \"infinite yield\", \"works in Studio but not live\", \"idk why\". Finds the cause, fixes it and leaves a test."
 argument-hint: "[the error or what goes wrong]"
 ---
 
@@ -25,7 +25,7 @@ Take one row. Read only its lines, then build until every "Done when" item is tr
 
 | Task | Read | Done when |
 |---|---|---|
-| Error or broken script | debugging-and-testing.md §Reading errors [83–105], §Symptom → likely causes → confirm → fix [107–137], §The method [25–54], §Review gate [421–431]; luau-mastery.md §Deprecated → modern [380–406] ≈5.9K | The failing line and the state that caused it are named · the fix removes the cause, and the same mistake was searched for elsewhere in the project · a test or an exact manual test is left |
+| Error or broken script | debugging-and-testing.md §Reading errors [83–105], §Symptom → likely causes → confirm → fix [107–137], §The method [25–54], §Review gate [421–431]; luau-mastery.md §Deprecated → modern [380–406] ≈5.9K | The failing line and the state that caused it are named · the fix removes the cause, and the same mistake was searched for elsewhere in the project · every handler on that path checks its arguments, data that has not loaded and a player who left · the client decides no price or reward on it, and owned or unaffordable things cannot be clicked · a test or an exact manual test is left |
 | Works in Studio, not live | debugging-and-testing.md §Live-only bugs [181–204], §Symptom → likely causes → confirm → fix [107–137], §Races and load order [139–179], §Review gate [421–431]; studio-workflow.md §2 [52–91] ≈5.9K | Published version, asset owner, game settings, latency and `IsStudio()` branches were checked in that order · logging that would catch it next time is in |
 | Only sometimes; infinite yield | debugging-and-testing.md §Races and load order [139–179], §The method [25–54], §Symptom → likely causes → confirm → fix [107–137], §Error handling [265–301], §Review gate [421–431]; luau-mastery.md §Coroutines and the scheduler [177–195] ≈5.9K | The order of events that breaks it is written down and forced in a repro · no wait was added to hide it |
 | Memory keeps growing | debugging-and-testing.md §Memory-leak hunting [206–263], §Review gate [421–431]; luau-mastery.md §Memory model and GC [259–273]; performance.md §Mobile crashes and memory [216–224] ≈2.6K | The growing category and its owner are named · cleanup is tied to a lifetime |

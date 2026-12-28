@@ -1,6 +1,6 @@
 --!strict
 -- Prices: live Robux prices for passes and products. Regional and managed pricing make a typed-in number wrong.
--- Copy next to the UI. `Prices.show(id, Enum.InfoType.Product, function(text) button.set("ready", text) end)`
+-- For a Kit button: `Prices.bind(button, id, Enum.InfoType.Product)`.
 local MarketplaceService = game:GetService("MarketplaceService")
 
 local ROBUX = utf8.char(0xE002) -- the engine's Robux icon; takes the text colour
@@ -34,6 +34,23 @@ function Prices.show(id: number, infoType: Enum.InfoType, callback: (text: strin
 	task.spawn(function()
 		local price = Prices.get(id, infoType)
 		callback(if price then `{ROBUX} {price}` else nil)
+	end)
+end
+
+type PriceButton = { set: (state: any, text: string?) -> (), rename: (text: string) -> (), state: () -> string }
+-- Waits as "...", then shows the price, or "Unavailable". A button that became "done" or "locked" meanwhile stays so:
+-- a slow price must not bring back a Buy button for something already owned.
+function Prices.bind(button: PriceButton, id: number, infoType: Enum.InfoType)
+	if button.state() == "ready" then
+		button.set("pending")
+	end
+	Prices.show(id, infoType, function(text)
+		if text then
+			button.rename(text)
+		end
+		if button.state() == "pending" then
+			button.set(if text then "ready" else "locked", if text then nil else "Unavailable")
+		end
 	end)
 end
 

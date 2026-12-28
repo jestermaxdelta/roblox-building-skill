@@ -1,10 +1,11 @@
 --!strict
--- Kit: buttons, windows, cards, offers and the goal bar, all drawn from Theme and safe on a small phone.
--- Needs Theme, Motion and Presenter beside it. Author sizes in px for a phone's 705x280 safe frame; Kit scales up from there.
+-- Kit: buttons, windows, cards, toasts, offers, balances and the goal bar, all drawn from Theme and safe on a small phone.
+-- Needs Theme, Motion, Format and Presenter beside it. Author sizes in px for a phone's 705x280 safe frame; Kit scales up from there.
 -- Restyle through Theme and by adding the game's own art. Wiring and examples: kit/README.md.
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 
+local Format = require(script.Parent.Format)
 local Motion = require(script.Parent.Motion)
 local Presenter = require(script.Parent.Presenter)
 local Theme = require(script.Parent.Theme)
@@ -18,7 +19,12 @@ if Theme.Placeholder then
 end
 
 export type State = "ready" | "pending" | "done" | "locked"
-export type Button = { root: TextButton, set: (state: State, text: string?) -> () }
+export type Button = {
+	root: TextButton,
+	set: (state: State, text: string?) -> (), -- text shows in that state only
+	rename: (text: string) -> (), -- the text of the ready state, such as a price that loads late
+	state: () -> State,
+}
 export type Screen = { gui: ScreenGui, root: Frame, size: () -> Vector2, onResize: (() -> ()) -> () }
 
 local Kit = {}
@@ -127,6 +133,7 @@ function Kit.button(options: ButtonOptions): Button
 		TextColor3 = role.On,
 	})
 	local state: State = "ready"
+	local readyText = options.text
 	local function press(down: boolean)
 		Motion.play(
 			face,
@@ -156,6 +163,15 @@ function Kit.button(options: ButtonOptions): Button
 	root.Parent = options.parent
 	return {
 		root = root,
+		state = function()
+			return state
+		end,
+		rename = function(text: string)
+			readyText = text
+			if state == "ready" then
+				label.Text = text
+			end
+		end,
 		set = function(newState: State, text: string?)
 			state = newState
 			local quiet = newState ~= "ready"
@@ -163,13 +179,51 @@ function Kit.button(options: ButtonOptions): Button
 			gradient.Color = ColorSequence.new(if quiet then base else role.Light, base)
 			lip.BackgroundColor3 = if quiet then Theme.Color.Outline else role.Dark
 			label.TextColor3 = if quiet then Theme.Color.Ink else role.On
-			label.Text = text or (if newState == "pending" then "..." else options.text)
+			label.Text = text or (if newState == "pending" then "..." else readyText)
 			root.Interactable = not quiet
 		end,
 	}
 end
 
-export type WindowOptions = { name: string, title: string, size: Vector2, headerRole: string?, displayOrder: number? }
+-- A live number from a player attribute that the server sets: "1,250 Coins". Gains count up, spending shows at once.
+function Kit.balance(parent: Instance, attribute: string, properties: { [string]: any }?): TextLabel
+	local label = Kit.label(parent, "", Theme.TextSize.Hud, properties)
+	label.TextWrapped = false
+	local player = Players.LocalPlayer
+	local shown: number? = nil
+	local run = 0
+	local function draw()
+		local value = player:GetAttribute(attribute)
+		if type(value) ~= "number" then
+			return
+		end
+		run += 1
+		local mine, from, started = run, shown or value, os.clock()
+		local duration = if value <= from or Motion.reduced() then 0 else Motion.countUpTime(value - from)
+		while mine == run do
+			local progress = if duration == 0 then 1 else math.min((os.clock() - started) / duration, 1)
+			local now = from + (value - from) * progress
+			shown = now
+			label.Text = `{Format.number(now)} {attribute}`
+			if progress == 1 or not label:IsDescendantOf(game) then
+				break
+			end
+			task.wait()
+		end
+	end
+	player:GetAttributeChangedSignal(attribute):Connect(draw)
+	task.spawn(draw)
+	return label
+end
+
+export type WindowOptions = {
+	name: string,
+	title: string,
+	size: Vector2,
+	headerRole: string?,
+	displayOrder: number?,
+	balance: string?, -- the currency this window spends, as a player attribute: the HUD behind it is hidden
+}
 -- A titled window: fits the live screen, opens through Presenter, closes with the X, a tap outside or gamepad B.
 -- Put content in the returned body; `size` is the largest size in design px.
 function Kit.window(options: WindowOptions): (Frame, Screen)
@@ -216,9 +270,18 @@ function Kit.window(options: WindowOptions): (Frame, Screen)
 	}, header)
 	Kit.label(header, options.title, Theme.TextSize.Title, {
 		Position = UDim2.fromOffset(Theme.Space.L, 0),
-		Size = UDim2.new(1, -80, 1, 0),
+		Size = UDim2.new(if options.balance then 0.6 else 1, -80, 1, 0),
 		TextXAlignment = Enum.TextXAlignment.Left,
 	})
+	if options.balance then
+		Kit.balance(header, options.balance, {
+			Name = "Balance",
+			AnchorPoint = Vector2.new(1, 0),
+			Position = UDim2.new(1, -60, 0, 0),
+			Size = UDim2.fromScale(0.35, 1),
+			TextXAlignment = Enum.TextXAlignment.Right,
+		})
+	end
 	local close = Kit.button({
 		parent = header,
 		text = "X",
@@ -363,7 +426,8 @@ function Kit.goalBar(screen: Screen): Frame
 			return
 		end
 		local goal = HttpService:JSONDecode(raw)
-		label.Text = `{goal.text}  {goal.progress}/{goal.count}` .. (if goal.reward then `  {goal.reward}` else "")
+		label.Text = `{goal.text}  {Format.number(goal.progress)}/{Format.number(goal.count)}`
+			.. (if goal.reward then `  {goal.reward}` else "")
 		Motion.play(
 			fill,
 			"fill",
@@ -375,6 +439,95 @@ function Kit.goalBar(screen: Screen): Frame
 	return bar
 end
 
+-- Toasts: short news that needs no action, above every window. Two show, eight wait, the oldest waiting one drops out.
+-- The same `key` replaces the text in place ("Quest 4/10"). Errors belong on the button or field that caused them.
+type Toast = { text: string, key: string?, label: TextLabel?, born: number, ends: number }
+local toastLane: Frame? = nil
+local toasts: { Toast }, waiting: { Toast } = {}, {}
+
+local function toastEnd(text: string): number
+	local _, words = string.gsub(text, "%S+", "")
+	return os.clock() + math.clamp(1.6 + 0.3 * words, 2.5, 7)
+end
+
+local function getToastLane(): Frame
+	if toastLane then
+		return toastLane
+	end
+	local lane = make("Frame", {
+		Name = "Lane",
+		AnchorPoint = Vector2.new(0.5, 0),
+		BackgroundTransparency = 1,
+		Size = UDim2.new(1, -120, 0, 80),
+	}, Kit.screen("Toasts", 60).root)
+	make("UIListLayout", {
+		HorizontalAlignment = Enum.HorizontalAlignment.Center,
+		Padding = UDim.new(0, Theme.Space.XS),
+		SortOrder = Enum.SortOrder.LayoutOrder,
+	}, lane)
+	local function place()
+		lane.Position = UDim2.new(0.5, 0, 0, if Presenter.isOpen() then 8 else 44) -- under the goal bar, or on a window's header
+	end
+	Presenter.onChanged(place)
+	place()
+	toastLane = lane
+	return lane
+end
+
+local function nextToast()
+	if #toasts >= 2 or #waiting == 0 then
+		return
+	end
+	local toast = table.remove(waiting, 1) :: Toast
+	table.insert(toasts, toast)
+	local label = Kit.label(getToastLane(), toast.text, Theme.TextSize.Body, {
+		AutomaticSize = Enum.AutomaticSize.X,
+		BackgroundColor3 = Theme.Color.Surface,
+		BackgroundTransparency = 0.1,
+		Size = UDim2.fromOffset(0, 36),
+		TextTruncate = Enum.TextTruncate.AtEnd,
+		TextWrapped = false,
+	})
+	Kit.corner(label, Theme.Radius.Pill)
+	make("UIPadding", { PaddingLeft = UDim.new(0, 16), PaddingRight = UDim.new(0, 16) }, label)
+	make("UISizeConstraint", { MaxSize = Vector2.new(440, 36) }, label)
+	Motion.play(make("UIScale", { Scale = 0.8 }, label), "enter", { Scale = 1 })
+	toast.label, toast.born, toast.ends = label, os.clock(), toastEnd(toast.text)
+	task.spawn(function()
+		while os.clock() < toast.ends do
+			task.wait(toast.ends - os.clock())
+		end
+		toast.key = nil -- on its way out: a new message with this key gets its own toast
+		Motion.play(label, "exit", { BackgroundTransparency = 1, TextTransparency = 1 })
+		task.wait(0.15)
+		label:Destroy()
+		table.remove(toasts, table.find(toasts, toast))
+		nextToast()
+	end)
+end
+
+function Kit.toast(text: string, key: string?)
+	if key then
+		for _, list in { toasts, waiting } do
+			for _, toast in list do
+				if toast.key == key then
+					toast.text = text
+					if toast.label then
+						toast.label.Text = text
+						toast.ends = math.min(toastEnd(text), toast.born + 10) -- a trickle cannot pin it
+					end
+					return
+				end
+			end
+		end
+	end
+	table.insert(waiting, { text = text, key = key, born = 0, ends = 0 })
+	if #waiting > 8 then
+		table.remove(waiting, 1)
+	end
+	nextToast()
+end
+
 export type OfferOptions = {
 	screen: Screen,
 	title: string,
@@ -383,13 +536,13 @@ export type OfferOptions = {
 	onBuy: () -> (),
 	onDismiss: () -> (), -- report it: OfferGate rests an offer after two dismissals
 }
--- A small offer card: under a quarter of the screen, in the corner, closable at once. Show it only when OfferGate sends it.
+-- A small offer card: under a quarter of the screen, closable at once, clear of the goal bar and a menu column on the right edge. Show it only when OfferGate sends it.
 function Kit.offer(options: OfferOptions): () -> ()
 	local card = make("Frame", {
 		Name = "Offer",
 		AnchorPoint = Vector2.new(1, 0),
 		BackgroundColor3 = Theme.Color.Surface,
-		Position = UDim2.new(1, -8, 0, 8),
+		Position = UDim2.new(1, -88, 0, 48),
 		Size = UDim2.fromOffset(236, 176),
 	}, options.screen.root)
 	Kit.corner(card)

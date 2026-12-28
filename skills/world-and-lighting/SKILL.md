@@ -1,6 +1,6 @@
 ---
 name: world-and-lighting
-description: "Give a Roblox game a distinct, cohesive look and fix its maps and lighting. Use when the user says \"my game looks generic / cheap / like AI slop / like every other game\", \"the style doesn't fit together\", \"my map feels empty / cluttered / confusing\", \"players get lost\", \"the lighting looks flat / ugly\", \"make it look better\", \"build a map / lobby / obby / arena / town\", or asks about art style, a style guide, atmosphere or post-processing."
+description: "Load first, before opening files, when the place itself in a Roblox game (.luau files) should look or guide better: \"make the spawn less empty\", \"looks like every other game\", \"like AI slop\", \"players get lost\", \"the lighting is flat\", \"build a map / lobby / arena\", art style, terrain, sky and atmosphere."
 argument-hint: "[the map, area or mood]"
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: vfx-and-audio
-description: "Build and fix visual effects, game feel and sound in a Roblox game. Use when the user says \"the VFX is bad\", \"the effects look cheap\", \"combat feels flat / weightless\", \"hits have no impact\", \"add juice\", \"make it feel better / more satisfying\", \"the sounds are annoying / missing / too loud\", or asks for particles, beams, trails, ability effects, hit-stop, camera shake, SFX, music or mixing."
+description: "Load first, before opening files, when an action in a Roblox game (.luau files) should look, sound or feel better: \"add a hit sound and particles\", \"it feels boring / weak / no impact\", \"make it satisfying\", \"the effects look cheap\", \"the sounds are annoying\", trails, beams, explosions, camera shake, music."
 argument-hint: "[the action or effect]"
 ---
 

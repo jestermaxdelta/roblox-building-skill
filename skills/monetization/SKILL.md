@@ -1,6 +1,6 @@
 ---
 name: monetization
-description: "Design, fix and implement monetization and the in-game economy of a Roblox game. Use when the user says \"my monetization is bad\", \"my game isn't making money\", \"nobody buys anything\", \"what should I sell\", \"set prices\", \"add game passes / dev products / a shop / a starter pack / boosts\", \"the economy is inflated\", \"balance my upgrade costs or rebirths\", or asks about Robux, DevEx or purchase policy."
+description: "Load first, before opening files, for what a Roblox game (.luau files) sells and how its economy is balanced: \"what gamepasses should I make\", \"I only made 300 robux\", \"nobody buys anything\", \"add a starter pack / boosts / things to sell\", prices, \"how much should each enemy give\", \"too easy / too grindy\", upgrade costs, inflation, DevEx."
 argument-hint: "[your game and what it sells now]"
 ---
 

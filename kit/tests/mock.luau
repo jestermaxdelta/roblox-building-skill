@@ -143,6 +143,11 @@ end
 function Marketplace:PromptGamePassPurchase(player, id)
 	table.insert(M.prompts, id)
 end
+M.prices = {}
+function Marketplace:GetProductInfoAsync(id)
+	M.task.wait(2)
+	return { IsForSale = M.prices[id] ~= nil, PriceInRobux = M.prices[id] }
+end
 local snapshot = { UpdateAvailable = signal() }
 function snapshot:GetValue(key)
 	return self.values[key]
@@ -213,6 +218,7 @@ M.workspace = {
 }
 M.Enum = {
 	ProductPurchaseDecision = { PurchaseGranted = "PurchaseGranted", NotProcessedYet = "NotProcessedYet" },
+	InfoType = { Product = { Name = "Product" }, GamePass = { Name = "GamePass" } },
 	AnalyticsCustomFieldKeys = { CustomField01 = { Name = "CustomField01" } },
 }
 M.warnings = {}
