@@ -49,21 +49,35 @@ On newer versions of Claude Code (2.1.275 and up) one command does both.
 
 **Why the plugin is better:** it installs 14 small skills instead of one big one. When you say "my game is laggy", Claude loads only the performance skill and the guides for that topic, so answers come faster and less context is wasted.
 
-**To update:** run `/plugin marketplace update roblox-game-design`, then `/reload-plugins`. Or open `/plugin`, go to Marketplaces, and switch on auto-update.
-
 ### Standalone skill installation
 
 ```bash
 git clone https://github.com/jestermaxdelta/roblox-building-skill.git ~/.claude/skills/roblox-game-design
 ```
 
-Restart Claude Code. This gives you the same knowledge as one large skill. Use Git to update it.
-
-```bash
-cd ~/.claude/skills/roblox-game-design && git pull
-```
+Restart Claude Code. This gives you the same knowledge as one large skill.
 
 Choose a single installation method.
+
+### Installation in Codex
+
+Run this in your game's folder. It needs Git and Node.js 22.20 or newer.
+
+```bash
+npx skills add jestermaxdelta/roblox-building-skill -a codex -y
+```
+
+The installer reports one skill. Codex finds the other 13 inside it and lists all of them with names such as `roblox-dev:retention`.
+
+### Update or remove
+
+**Claude Code plugin.** Update with `/plugin marketplace update roblox-game-design`, then `/reload-plugins`. Remove with `/plugin uninstall roblox-dev@roblox-game-design`.
+
+**Standalone skill.** Update with `cd ~/.claude/skills/roblox-game-design && git pull`. To remove it, delete that folder.
+
+**Codex.** Run `npx skills update -p` or `npx skills remove roblox-game-design` in your game's folder.
+
+For the plugin you can also open `/plugin`, go to Marketplaces, and switch on auto-update.
 
 ## How to use it
 
@@ -71,7 +85,7 @@ Just talk to Claude about your Roblox game. The right skill turns on by itself.
 
 ## Trigger words
 
-You don't need to remember commands. Describe the problem in your own words and Claude picks the matching skill, reads only the guides for that topic, tells you what's wrong, recommends fixes in order, and then **starts fixing the top ones right away**. It only stops to ask before something that's hard to undo, like publishing, changing saved player data, or setting real prices.
+You don't need to remember commands. Describe the problem in your own words and Claude picks the matching skill, reads only the guides for that topic, tells you what's wrong, recommends fixes in order, and then **starts fixing the top ones right away**. It only stops to ask before something that's hard to undo, like publishing, touching live saves, or setting real prices.
 
 | Say something like... | Skill that wakes up | What Claude does |
 |---|---|---|
