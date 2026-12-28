@@ -12,14 +12,7 @@ Open it when a design includes anything unanchored, or when a live game has phys
 | Intermediate | Constraint movers with force limits; explicit ownership policy per object class; projectiles as swept casts; springs computed from frequency and damping ratio; one server teleport helper with movement exemptions | Custom character controllers, rewind |
 | Expert | Raycast chassis with a load-sensitive tyre model; float-point boats; aerodynamic flight with a derived stall speed; per-vehicle validators; streaming for fast vehicles; server authority mode and the Character Controller Library; fixed versus adaptive stepping measured in the MicroProfiler | — |
 
-## Fast routes
-
-For a common task, read only these sections, in this order; the last one is the gate to pass. §N is the section numbered N in that file; quoted names are exact headings (trailing `[tags]` omitted).
-
-| Task | Read |
-|---|---|
-| Vehicles, physics objects | §10, §3, §4, §2, §1, §11, "Review gate" (about 240 lines) |
-| Flinging, jitter, rubber-banding | "Level-up: symptom → cause → fix", §1, §2, §3, §4, §6, §7, "Review gate" (about 138 lines) |
+Which sections to read for a task, with line numbers: `skills/systems/SKILL.md` and `skills/debug/SKILL.md`.
 
 ## Contents
 

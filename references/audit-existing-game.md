@@ -18,17 +18,7 @@ Contents: 1 Intake (and the numbers-only first pass) · 2 Benchmarks · 3 Scorec
 
 Shortest route. The owner gave a few numbers and no access: read only "Numbers-only first pass" in §1, the four rules in §2 and the triage table in §4 (about 60 lines), then reply. Open §3 and §5–9 once there is a place, a repo or a dashboard to inspect; §10 is a lookup table.
 
-## Fast routes
-
-For a common task, read only these sections, in this order; the last one is the gate to pass. §N is the section numbered N in that file; quoted names are exact headings (trailing `[tags]` omitted).
-
-| Task | Read |
-|---|---|
-| A few numbers, no access | "Numbers-only first pass (no place access yet)", §2, §4; `analytics-and-discovery.md` "Benchmarks: one table"; this file "Review gate" (about 112 lines) |
-| Inspect read-only | §5, "Operating rules"; `checklists.md` "Gate 4: performance and content (HR)"; this file "House-rule debt track", §7, "Review gate" (about 309 lines) |
-| Score the ten dimensions | §3; `templates/game-audit-report.md` §2; this file §7; `tutorial-and-onboarding.md` §13; `core-loop-tuning.md` §4; `ui-design-figma.md` §9; `art-direction-and-quality-bar.md` §8; `icons-thumbnails-and-store-page.md` §15; this file "Review gate" (about 264 lines) |
-| Triage, rank, plan | §4, §6, §2; `templates/game-audit-report.md` §0, §4, §5, §6; this file "Review gate" (about 201 lines) |
-| Ship a live fix safely | §9; `analytics-and-discovery.md` "Experiments and Configs"; `engineering-architecture.md` "Runbook: shipping an update to a live game"; `liveops-quests-retention.md` "Shipping an update: flags and staged rollout"; `checklists.md` "Gate A: level-up audit (existing games)" (about 157 lines) |
+Which sections to read for a task, with line numbers: `skills/level-up/SKILL.md`.
 
 ## How the audit adapts to the developer
 

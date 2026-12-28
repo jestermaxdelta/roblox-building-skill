@@ -18,17 +18,7 @@ Terms: *frame time* is the milliseconds one frame takes (16.67 ms at 60 FPS). A 
 
 Related: lighting-and-atmosphere.md (cost of lights, shadows and post effects, low-detail order); vfx-and-juice.md (particle budgets and quality scaling); debugging-and-testing.md (leak hunting, Network Simulator); ui-input-crossplatform.md (UI performance).
 
-## Fast routes
-
-For a common task, read only these sections, in this order; the last one is the gate to pass. §N is the section numbered N in that file; quoted names are exact headings (trailing `[tags]` omitted).
-
-| Task | Read |
-|---|---|
-| Low FPS | "Measured investigation by problem class", "Profiling workflow", "Frame budgets and device targets", "Rendering", "Luau performance idioms", "Physics and collision", "Review gate" (about 197 lines) |
-| Phone crashes, memory | "Mobile crashes and memory", "Measured investigation by problem class", "Frame budgets and device targets", "Streaming"; `debugging-and-testing.md` "Memory-leak hunting"; `art-pipeline-blender.md` "Texturing strategy"; this file "Review gate" (about 210 lines) |
-| Server lag, high ping | "Measured investigation by problem class", "Frame budgets and device targets", "Physics and collision", "Parallel Luau", "VFX, animation and audio budgets"; `networking-and-security.md` "Designing the network surface"; this file "Profiling workflow", "Review gate" (about 188 lines) |
-| Slow join | "Loading and join", "Streaming", "Measured investigation by problem class", "Profiling workflow", "Review gate" (about 119 lines) |
-| Performance audit (live) | "Level-up audit: how to check an existing game", "Profiling workflow", "Measured investigation by problem class", "Frame budgets and device targets", "Rendering", "Review gate" (about 251 lines) |
+Which sections to read for a task, with line numbers: `skills/performance/SKILL.md`.
 
 ## Frame budgets and device targets
 
@@ -41,7 +31,7 @@ Measure milliseconds per frame, not FPS; consistency beats the average.
 | 72 FPS | 13.9 ms | Standalone VR (Quest 2) |
 | 120 / 240 FPS | 8.33 / 4.17 ms | High-refresh desktops |
 
-Device reality `[official][VS]`: Android is about 65% of a typical game's players; of those about 60% have 2–4 GB RAM, 35% have 4–8 GB and 5% more; more than half of all players score 10k–20k on Passmark. Test on an Infinix Smart 9, Moto G05, Oppo A18 or Fire HD 10 (2023) for the low end and a Galaxy S22 Ultra for the high end. Run a 10–15 minute thermal session; the Device Emulator gets screen size right but not memory or performance.
+Device reality `[official][VS]`: Android is about 65% of a typical game's players; of those about 60% have 2–4 GB RAM, 35% have 4–8 GB and 5% more; more than half of all players score 10k–20k on Passmark. Test on an Infinix Smart 9, Moto G05, Oppo A18 or Fire HD 10 (2023) for the low end and a Galaxy S22 Ultra for the high end. Run a 10–15 minute thermal session; the Device Simulator gets screen size right but not memory or performance.
 
 | Budget | Value | Source |
 |---|---|---|

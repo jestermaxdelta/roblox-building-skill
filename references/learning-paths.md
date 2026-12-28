@@ -60,8 +60,8 @@ What never changes with level `[house]`: the server decides currency, damage, in
 
 Worked example, "how do I save the player's coins?":
 
-- Beginner: "Saving goes wrong in ways that lose progress, so use the ProfileStore module instead of writing it by hand. Put this ModuleScript in ServerScriptService, this 25-line Script next to it, press `F5`, collect coins, stop, play again: the number should still be there. Saving in Studio only works after you switch on Studio API access in a test game." One next step: test by rejoining.
-- Intermediate: the DataService shape in data-and-purchases.md: template, schema version, migrations before `Reconcile`, what happens when the load fails, the shutdown test, and why their `SetAsync` in `PlayerRemoving` loses data on server close.
+- Beginner: "Saving goes wrong in ways that lose progress, so use these two ready modules (DataService and ProfileStore) instead of writing it by hand. Put them in ServerScriptService with this short Script next to them. Studio only pretends to save, so publish the game as private, join it, collect coins, leave and join again: the number should still be there." One next step: test by rejoining.
+- Intermediate: the kit's DataService (`kit/README.md`) and why it is shaped that way (data-and-purchases.md): template, schema version, migrations before `Reconcile`, what happens when the load fails, the shutdown test, and why their `SetAsync` in `PlayerRemoving` loses data on server close.
 - Expert: "ProfileStore; cost is one write per profile per auto-save interval. Risks at your scale: write budget under mass rejoin after a restart, 4 MB key ceiling on inventories, cross-place handoff. Measure `GetRequestBudgetForRequestType` during a restart drill. Bold option: split cold data into a second key."
 
 With AI assistance generally `[community]`: the DevForum and Reddit threads found in this pass both say a developer must know enough Luau to catch the assistant's mistakes (two threads: a heuristic, not a survey). So for beginners Claude always states how to verify (what to press, what Output should print) and asks for the result, and never reports a change as working when it was only written.
@@ -125,7 +125,7 @@ One verb (run and jump to collect), one progression axis (coins buy jump height 
 | World | One arena, about 100 × 100 studs, built only from the first kit below; SpawnLocation hidden under a kit piece | blender-modeling-craft.md |
 | Coins | Models tagged `Coin`, one server script (sketch below), respawn after 5 s | performance.md (spatial queries, later) |
 | Upgrades | Two pads. The client sends "buy jump"; the server checks the price, subtracts, raises `Humanoid.JumpHeight` | networking-and-security.md |
-| Saving | ProfileStore with coins and upgrade levels. Copy the module from its official repository into a ModuleScript and read it; do not insert it from the Toolbox | data-and-purchases.md |
+| Saving | `kit/server/DataService.luau` and ProfileStore from its official repository, with coins and upgrade levels in the template; do not insert either from the Toolbox | `kit/README.md` |
 | HUD | Coin counter and two buttons, sized with Scale not Offset, checked in the Device Simulator on an entry-level phone | ui-input-crossplatform.md |
 | Feel | A sound and a small pop when a coin is collected. It changes how fun the loop reads | game-craft.md §1 (feedback tiers), audio-sfx-music.md |
 

@@ -2,21 +2,9 @@
 
 What this is: the cross-discipline guide to the owner's bar ("very high-quality, cohesive, put-together, avoids the generic AI slop look"). It names what gives a Roblox game away as generic or AI-made in every discipline, gives the method that produces one distinct look across models, world, light, UI, effects, motion, sound and words (genre defaults and named directions in §4, a several-artists system in §8), sets the bar per release tier, and gives a review procedure and an ordered six-week rescue plan for a live game. Open it before the first asset of a new game, at every milestone review, when feedback says "looks like every other game" or "looks AI", and before commissioning art. It owns direction, the style bible (template in §6) and review; depth stays with the discipline files and is linked, not repeated: `blender-modeling-craft.md` (asset numbers and the per-asset rubric), `art-pipeline-blender.md` (export, import, collision), `lighting-and-atmosphere.md`, `level-design-worldbuilding.md`, `ui-design-figma.md`, `vfx-and-juice.md`, `animation-and-rigs.md`, `audio-sfx-music.md`, `icons-thumbnails-and-store-page.md` (icon, thumbnail and store-page recipes, tells and rubric), `growth-and-marketing.md` (ads and channels). Reference images: `visual-library/environments-and-maps.md`, `visual-library/models-props-characters.md`, `visual-library/lighting-and-mood.md`. Tags: `[official]` Roblox, `[community]` forum or named practitioner, `[lihfolk]`, `[VS]` version-sensitive, `[house]` house rule or estimate.
 
-Contents: Fast routes · 1 What generic means · 2 Slop tells by discipline · 3 Pillars to art direction · 4 Choosing the direction (intake, genre defaults and directions, style tiers, capacity) · 5 Reference board · 6 Style bible: template, measurable rules, tie-ins, palette scan · 7 Quality bar by tier · 8 Art review procedure, several artists on one look · 9 AI tools without slop · 10 Raising a live game: ordered passes and a six-week plan · 11 Level-up table · Review gate · Sources
+Contents: 1 What generic means · 2 Slop tells by discipline · 3 Pillars to art direction · 4 Choosing the direction (intake, genre defaults and directions, style tiers, capacity) · 5 Reference board · 6 Style bible: template, measurable rules, tie-ins, palette scan · 7 Quality bar by tier · 8 Art review procedure, several artists on one look · 9 AI tools without slop · 10 Raising a live game: ordered passes and a six-week plan · 11 Level-up table · Review gate · Sources
 
-## Fast routes
-
-Read only these for the commonest tasks (about 200–340 lines each). AD = this file, LA = `lighting-and-atmosphere.md`, LD = `level-design-worldbuilding.md`, BM = `blender-modeling-craft.md`, AP = `art-pipeline-blender.md`; library files are in `visual-library/` (env, models, light); sheets are `assets/reference/NN-*.png`.
-
-| Task | Read exactly (file §section, …) | Look at (sheet numbers, library file and row ranges) |
-|---|---|---|
-| Give a new game its look | AD Fast routes, §1, §3, §4, §5, §6, §8 steps 1–2; LA §2, §12 | Sheets 18, 16; env §G rows of the genre (63–81) plus 1 and 54; light: the "start here" rows of the chosen mood |
-| Make a generic-looking live game distinct | AD §1, §2, §4, §8, §10, §11; LA §12, §14 | Sheets 18, 16; env §G default rows (63, 70, 72, 75, 76) beside 1, 13, 16; light 1–2, 6 |
-| Keep a team of artists consistent | AD §3, §4 "Style tiers", §6, §8 (with "Several artists, one look"), §10 six-week table; BM "Edges and shading", "Colour and value", "Concept to model", "Quality rubric"; AP "Texturing strategy", "Naming and hierarchy", "Asset acceptance checklist" | Sheet 18; models 1, 8, 10–11; env 44 |
-| Fix an empty or confusing map | LD Start here, §1, §4, §5, §6, §7, §8, §16, §17, polish checklist; LA §2, §3 | Sheet 17; env 1–4, 6, 13–19, 23–24 and the genre's §G rows |
-| Fix flat lighting | LA Start here, §1, §2, §3, §4, §5, §6, §8, §9, §11, §12, §13, §14 | Sheet 16; light 1–3, 6, 10, 16; env 28 |
-| Model one prop to the bar | BM "The numbers", "Shape language", "Proportion", "Edges and shading", "Spending triangles", "Colour and value", "Recipes and budgets", "Concept to model", "Quality rubric"; AP "Asset acceptance checklist" | Sheet 18 (bevel and value panels); models 1–3, 8, then 16 and 25 (weak) and 17 (too realistic) |
-| Build a first kit | BM "The numbers" (first table), "Edges and shading", "Recipes and budgets", "Quality rubric", "First kit walkthrough"; LD §8, §9; AP "Naming and hierarchy", "Modular kits", "Asset acceptance checklist" | Sheet 17 (avatar metrics); env 7, 11, 29, 44, 55; models 1, 8, 10–11 |
+Which sections to read for a task, with line numbers: `skills/world-and-lighting/SKILL.md`.
 
 ## Start here by level
 

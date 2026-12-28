@@ -19,6 +19,14 @@ jobs:
           echo "4590dfc8af7dfcec163ab8a0947a5f90dbdca7bb5e12e2cb169dbe8f6e878cab  $RUNNER_TEMP/luau.zip" | sha256sum -c -
           unzip "$RUNNER_TEMP/luau.zip" luau -d "$RUNNER_TEMP"
           python scripts/check_guides.py --luau "$RUNNER_TEMP/luau"
+      - name: Test the starter kit and check its types
+        run: |
+          curl -fsSL https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.70.1/luau-lsp-linux-x86_64.zip -o "$RUNNER_TEMP/lsp.zip"
+          curl -fsSL https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/1.70.1/scripts/globalTypes.d.luau -o "$RUNNER_TEMP/globalTypes.d.luau"
+          echo "1a2ea1ae4f98f8946cefd970a4b54853e11ab4775e6932faa7f60cf920346567  $RUNNER_TEMP/lsp.zip" | sha256sum -c -
+          echo "2857efa8245485f8c25c19c018ee1ef9b46afab4efd2ea70fc3257cd3faf7080  $RUNNER_TEMP/globalTypes.d.luau" | sha256sum -c -
+          unzip "$RUNNER_TEMP/lsp.zip" luau-lsp -d "$RUNNER_TEMP"
+          python scripts/check_kit.py --luau "$RUNNER_TEMP/luau" --lsp "$RUNNER_TEMP/luau-lsp" --definitions "$RUNNER_TEMP/globalTypes.d.luau"
       - name: Verify installation commands and fast routes
         run: |
           python scripts/check_routes.py

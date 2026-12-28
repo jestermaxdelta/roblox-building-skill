@@ -20,7 +20,7 @@ This folder is a playbook for designing, building, monetizing and growing Roblox
 
 ## 2. Read efficiently
 
-- Guides are long (200 to 500 lines). Read the heading you need, not the whole file: `headings` in the index tells you which exist. Most guides start with a contents line and a "Fast routes" or beginner row.
+- Guides are long (200 to 500 lines). Read the heading you need, not the whole file: `headings` in the index tells you which exist. Which sections a task needs, with line numbers, is in the "Fast routes" table of the matching skill.
 - Links are Obsidian wikilinks: `[[Note name]]` is the file `Note name.md` somewhere in this folder; `[[Note name#Heading]]` is a heading inside it; `[[01-phone-hud-anatomy.png]]` is an image in `17 Reference Sheets/images/`.
 - Notes keep paths from the original skill repo (`references/x.md`, `${CLAUDE_PLUGIN_ROOT}/...`, `scripts/blender/...`, `assets/reference/...`). Translate them with `99 Meta/Path Map.md`.
 - Images: open the PNG directly to look at it. The gallery is `17 Reference Sheets/Reference Sheets Gallery.md`.

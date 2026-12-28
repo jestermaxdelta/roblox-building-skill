@@ -6,7 +6,7 @@ Open it when adding motion to a screen, staging a reward, or when players call t
 
 Tags: `[official]` Roblox docs and staff announcements, `[community]` DevForum, GitHub and third-party craft writing, `[lihfolk]` adapted from LihFolk Vault V2 (CC BY 4.0, rewritten; field values from one production game: starting points, not laws), `[rei]` Rei Ultra UI community package, supplied by the owner 2026-11-27, no licence; ideas restated, not copied, `[VS]` version-sensitive, `[house]` house rule or estimate.
 
-**Fast routes** (the full table with sheets and library rows: `ui-design-figma.md` §Fast routes). Motion pass on an existing UI: §1–5, §7, §8 and the Level-up table, plus the presenter in `ui-input-crossplatform.md` §UI architecture. Redesign one screen or a new HUD: §2 and §8 only. Apply a named look (`ui-design-figma.md` §7 "Style profiles"): §3 and §7. Every section here uses the tokens defined in §2.
+Which sections to read for a task, with line numbers: `skills/ui/SKILL.md`. Every section here uses the tokens defined in §2.
 
 ## Start here by level
 
@@ -220,55 +220,11 @@ return IdleLoop
 
 **Conflict:** the Rei studded kit calls motion "part of the style" (sunbursts always spinning, bounce on every open), and its motion module never reads `ReducedMotionEnabled` and writes `Camera.FieldOfView` itself `[rei]`. The setting wins; blur and FOV rules are in §3.
 
-## 8. Motion module (unexecuted sketch)
+## 8. Motion module
 
-```lua
---!strict
--- Shared/UI/Motion.luau: the only place a UI TweenInfo is created. Approach adapted from LihFolk's motion notes, rewritten.
-local GuiService = game:GetService("GuiService")
-local TweenService = game:GetService("TweenService")
-export type Token = "press" | "release" | "hover" | "enter" | "exit" | "move" | "emphasis" | "fill"
-local Out, In = Enum.EasingDirection.Out, Enum.EasingDirection.In
-local TOKENS: { [Token]: TweenInfo } = {
-	press = TweenInfo.new(0.08, Enum.EasingStyle.Quad, Out),
-	release = TweenInfo.new(0.2, Enum.EasingStyle.Back, Out),
-	hover = TweenInfo.new(0.11, Enum.EasingStyle.Quad, Out),
-	enter = TweenInfo.new(0.22, Enum.EasingStyle.Back, Out),
-	exit = TweenInfo.new(0.13, Enum.EasingStyle.Quad, In),
-	move = TweenInfo.new(0.28, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut),
-	emphasis = TweenInfo.new(0.3, Enum.EasingStyle.Back, Out),
-	fill = TweenInfo.new(0.35, Enum.EasingStyle.Quad, Out),
-}
--- Spatial properties jump to the goal under reduced motion; colour and transparency still fade.
-local SPATIAL: { [string]: boolean } = { Position = true, Size = true, Rotation = true, Scale = true, Offset = true }
-local Motion = { userReduced = false } -- in-game toggle on top of the platform setting
-function Motion.reduced(): boolean
-	return Motion.userReduced or GuiService.ReducedMotionEnabled
-end
--- fraction (0–1) shortens a retargeted tween. Returns nil when nothing is left to animate.
-function Motion.play(target: Instance, token: Token, goal: { [string]: any }, fraction: number?): Tween?
-	local base = TOKENS[token]
-	local info = TweenInfo.new(base.Time * math.clamp(fraction or 1, 0.3, 1), base.EasingStyle, base.EasingDirection)
-	if Motion.reduced() then
-		local fades: { [string]: any } = {}
-		for property, value in goal do
-			if SPATIAL[property] then (target :: any)[property] = value else fades[property] = value end
-		end
-		if next(fades) == nil then return nil end
-		goal, info = fades, TweenInfo.new(math.min(info.Time, 0.15), Enum.EasingStyle.Linear)
-	end
-	local tween = TweenService:Create(target, info, goal)
-	tween:Play()
-	return tween
-end
--- Count-up duration scaled by the size of the gain.
-function Motion.countUpTime(gain: number): number
-	return math.clamp(0.35 + 0.22 * math.log10(math.max(gain, 1)), 0.35, 1.8)
-end
-return Motion
-```
+Copy `kit/client/ui/Motion.luau`, the only place a UI `TweenInfo` is created. `Motion.play(target, token, goal, fraction?)` with the tokens `press` 0.08 s, `release` 0.2, `hover` 0.11, `enter` 0.22, `exit` 0.13, `move` 0.28, `emphasis` 0.3 and `fill` 0.35; `fraction` shortens a retargeted tween. Under reduced motion (platform setting or `Motion.userReduced`) position, size, scale and rotation jump to the goal while colour and transparency still fade. `Motion.countUpTime(gain)` gives the count-up length.
 
-The interruption-safe presenter that uses it is in `ui-input-crossplatform.md` §UI architecture.
+The interruption-safe presenter that uses it is `Presenter.luau` in the same folder.
 
 ## Level-up: motion and feedback symptoms → cause → fix
 

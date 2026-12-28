@@ -210,8 +210,9 @@ If you leave something out, Claude picks a sensible default and tells you.
 
 | Path | What it is |
 |---|---|
-| `SKILL.md` | The main skill covers the three modes, the rules, and the trigger table. Kept short on purpose |
-| `skills/` | The 13 focused skills (level-up, retention, monetization, ui, vfx-and-audio, cinematics, world-and-lighting, models-and-animation, systems, debug, performance, security-data, growth). Each is short and points at its own guides |
+| `SKILL.md` | The main skill: which focused skill fits the request, how to work, routes for new games, and the rules. Kept short on purpose |
+| `skills/` | The 13 focused skills (level-up, retention, monetization, ui, vfx-and-audio, cinematics, world-and-lighting, models-and-animation, systems, debug, performance, security-data, growth). Each lists, per task, the exact lines to read, the kit modules to copy and what must be true before the job is done |
+| `kit/` | Tested Luau modules Claude copies into your game: saves, purchases, passes, boosts, offers, onboarding, odds, remote guard and phone-safe UI. Start at `kit/README.md` |
 | `.claude-plugin/` | What makes this installable as a plugin |
 | `references/` | About 50 topic guides, plus `INDEX.md` (which guide to open for which job). Each guide starts with a "start here by level" table and ends with a checklist |
 | `references/genres/` | 24 genre playbooks |
@@ -245,7 +246,9 @@ Full details in [CREDITS.md](CREDITS.md).
 
 Run `python scripts/check_guides.py` with Python 3.12 to check local Markdown links, linked images and file paths in SKILL.md files and the main reference index. Add `--luau /path/to/luau` to exercise the amount validator, tagged effects and spring example directly from the guide. CI uses Luau 0.750. The remaining examples still need testing in their target environment.
 
-Run `python scripts/check_routes.py` to check installation examples and the section references marked with § in the **Read exactly** column of the main skill and each focused skill. The checker resolves aliases and templates, expands genre routes across the genre guides and reports the affected skill, line and destination when a section moves. Dynamic cookbook choices depend on the requested system and are skipped.
+Run `python scripts/check_routes.py` to check the installation examples and every **Fast routes** table: the sections, their line numbers, the kit modules and the text the focused skills share. After editing a guide run it with `--write-routes`, which refreshes all of that. The focused skills get their shared sections from `scripts/skill-shared.md`; edit them there.
+
+Run `python scripts/check_kit.py --luau /path/to/luau` to test the starter kit against a mock server. Add `--lsp /path/to/luau-lsp --definitions globalTypes.d.luau` to check its types, as CI does.
 
 After a repository rename, update the repository and homepage in `.claude-plugin/plugin.json`. Run `python scripts/check_routes.py --write-install` to regenerate the four commands from the plugin and marketplace manifests. Inspect the README diff before committing.
 

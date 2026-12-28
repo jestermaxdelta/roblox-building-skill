@@ -12,15 +12,7 @@ Open it when building a system, or when auditing a live one against its "Common 
 | Intermediate | All-or-nothing grants, stable ids and GUIDs, absolute end times instead of countdown remotes, one odds function for roll and display, exploit table per system, a Configs kill switch per risky feature | Journalled trades, custom queues, rewind |
 | Expert | Two-profile commit protocol for trades (17, specified in data-and-purchases.md), MemoryStore queues with a leased matcher (11), rewind-capped hit validation (12), spawn director and flow fields (13), budget maths for ordered stores (9), dupe detection jobs | — |
 
-## Fast routes
-
-For a common task, read only these sections, in this order; the last one is the gate to pass. §N is the section numbered N in that file; quoted names are exact headings (trailing `[tags]` omitted).
-
-| Task | Read |
-|---|---|
-| Build a cookbook system (§1–24) | §0, the system's own section (§1–§24), "Build order by genre"; `data-and-purchases.md` "ProfileStore essentials", "DataService with schema migration"; `networking-and-security.md` "Remote guard and rate limiter (server-only module)"; this file "Review gate" (about 285–314 lines; skip the `data-and-purchases.md` and `networking-and-security.md` sections if the project already has DataService and RemoteGuard) |
-| Combat, abilities, projectiles | §12, §14, §0; `networking-and-security.md` "Movement and combat checks", "Validation layers (cheapest first; reject silently)"; `physics-and-vehicles.md` §9, §6; this file "Review gate" (about 163 lines) |
-| Trading | §17; `data-and-purchases.md` "Duplication: four classes and the commit pattern"; `economy-and-progression.md` "Trading, gifting and duplication risk"; this file §0, §2; `data-and-purchases.md` "ProfileStore essentials", "Runbook: dupe incident", "Review gate (data and purchases)" (about 223 lines) |
+Which sections to read for a task, with line numbers: `skills/systems/SKILL.md`.
 
 ## Contents
 
@@ -28,8 +20,8 @@ For a common task, read only these sections, in this order; the last one is the 
 
 ## 0. Shared contract (every system below assumes this)
 
-- **Shape:** shared `Config` (display-safe content: ids, names, prices, odds) → server `Service` whose public functions are synchronous and return `(ok, code)` → thin remote handlers (`RemoteGuard.connect`: rate, arg count, type, then the service call) → replicated state → client `Controller` that renders server state and shows the returned code. Assert config at boot (every reward exists, odds sum, every product has a grant) `[lihfolk]`. Terms used below: an *intent* is a remote that says what the player wants, never the outcome; the *profile* is the session-locked saved table from `DataService`; a *mutator* is the synchronous function passed to `DataService:Update`; a *dupe* is an item or balance that exists twice; a *faucet* adds currency to the economy and a *sink* removes it.
-- **One of each:** one data writer (`DataService:Update`), one `ProcessReceipt`, one place that creates remotes, one server entry script.
+- **Shape:** shared `Config` (display-safe content: ids, names, prices, odds) → server `Service` whose public functions are synchronous and return `(ok, code)` → thin remote handlers (`RemoteGuard.connect`: rate, arg count, type, then the service call) → replicated state → client `Controller` that renders server state and shows the returned code. Assert config at boot (every reward exists, odds sum, every product has a grant) `[lihfolk]`. Terms used below: an *intent* is a remote that says what the player wants, never the outcome; the *profile* is the session-locked saved table from `DataService`; a *mutator* is the synchronous function passed to `DataService.update`; a *dupe* is an item or balance that exists twice; a *faucet* adds currency to the economy and a *sink* removes it.
+- **One of each:** one data writer (`DataService.update`), one `ProcessReceipt`, one place that creates remotes, one server entry script.
 - **Check and write in the same tick.** No `task.wait`, DataStore, HTTP, `MarketplaceService` or `IsInGroupAsync` call between a check and the mutation it guards. Web facts (group, policy, badges) are fetched at join and cached in memory or an attribute; pass ownership is re-checked when it matters, because a free trial (from 2 Dec 2026) or a refund ends it mid-session (data-and-purchases.md "Game passes"); a claim path that yields can interleave with itself `[lihfolk]`.
 - **All-or-nothing grants:** `Rewards.canGrant(player, bundle)` then `Rewards.grant`. A free reward into a full bag is refused and nothing is marked claimed; a paid receipt is always granted (overflow mailbox or forced add) because the player already paid `[lihfolk]`.
 - **Ids:** content uses stable string ids, never array positions; each unique item gets `HttpService:GenerateGUID(false)` at mint and keeps it for life; saved tables use string keys only.
@@ -76,39 +68,14 @@ For a common task, read only these sections, in this order; the last one is the 
 - **Performance:** follower cost is players × pets × per-pet work: 50 players × 3 pets is 150 models per client per frame. One loop, `workspace:BulkMoveTo`, ground raycasts at a lower rate, far pets at 10 Hz or hidden, one Blender mesh per pet with a far LOD. Never server-side `AlignPosition` pets (one assembly each, ownership churn, jitter) `[lihfolk]` `[community]`.
 - **Common bugs:** hand-typed odds labels that drift after a rebalance; pets visible only to their owner (removes the social reason to hatch); a connection per pet; code that waits forever for a streamed-out owner character; an unskippable hatch animation that blocks bulk hatching.
 
-```lua
---!strict
--- unexecuted sketch: one function feeds BOTH the odds panel and the roll
-export type Entry = { id: string, weight: number, rare: boolean }
-local LUCK_CAP = 8
-local function finalWeights(entries: { Entry }, luck: number, pity: number, pityAt: number): ({ number }, number)
-	local boost = math.clamp(luck, 1, LUCK_CAP)
-	local guaranteed = pityAt > 0 and pity + 1 >= pityAt
-	local weights, total = table.create(#entries), 0
-	for i, entry in entries do
-		local w = if entry.rare then entry.weight * boost elseif guaranteed then 0 else entry.weight
-		weights[i] = w; total += w
-	end
-	return weights, total -- display: weights[i] / total * 100, from this same call
-end
-local function roll(entries: { Entry }, weights: { number }, total: number, rng: Random): Entry
-	local r, last = rng:NextNumber() * total, entries[1]
-	for i, w in weights do
-		if w > 0 then
-			last = entries[i]
-			r -= w
-			if r < 0 then return last end
-		end
-	end
-	return last -- float edge: the last entry with a non-zero weight
-end
-```
+Copy `kit/shared/Odds.luau`: `Odds.check(entries)` at boot, `Odds.list(entries, { luck, pity })` for the panel and `Odds.roll(entries, sameModifiers, rng)` for the hatch, so the shown and the real chance cannot differ (luck cap 8, pity, rare flags). Show the list twice when a pass or boost changes it: the player's own odds and the boosted ones. `kit/server/Policy.luau` answers `canUsePaidRandom(player)` and stays closed until Roblox answers; `kit/client/PetFollower.luau` draws every player's equipped pets in one loop.
 
 ## 5. Upgrades and rebirth
 
 - **Purpose and data:** `Upgrades: { [id]: level }`, `Rebirths`, `Prestige`. Cost and multiplier formulas live in one shared module so the button shows what the server charges.
 - **Split and remotes:** `BuyUpgrade(id, count | "max")`, `Rebirth(count)`. The server derives the multiplier from saved counts; the client never sends it.
 - **Validate:** bulk cost in closed form, `cost = base × g^L × (g^n − 1) / (g − 1)`, and `maxN = floor(log(1 + balance × (g − 1) / (base × g^L)) / log g)`, then corrected by an exact check at `maxN ± 1` because of float error `[lihfolk]`. The reset list is explicit, and nothing bought with Robux is on it.
+- **Screen:** cost, what resets, what stays and what they gain, before a second tap confirms; then a celebration bigger than any normal reward, and the rebirth count and multiplier on the HUD. Coin packs and rewards scale with the new income, or they turn worthless.
 - **Exploit surface:** parallel requests that buy several rebirths at the price of one (never yield between the check and the reset, so the second request finds zero); NaN, negative, fractional or string counts; overflow to infinity (clamp every addition).
 - **Common bugs:** no immediate save after a rebirth or prestige (the moment a lost save hurts most); formulas typed twice and drifting; an autosave capturing half a reset (do every data change in one synchronous function, then rebuild the world); the exponential wall: with cost growth 1.5 against an additive +0.5 multiplier a 25-rebirth gate takes about 130 hours, and about 3.2 hours at 1.25 `[lihfolk]`. Tune with the wait-ratio rule in economy-and-progression.md and add the second layer before launch, not after.
 
@@ -302,6 +269,7 @@ end
 - **Two-phase confirm:** every edit increments `version` and clears both ready flags; `Ready` and `Confirm` carry the version the client saw and are refused on mismatch (kills the last-frame swap scam); both ready starts a 3–5 s countdown with the confirm button disabled; any edit cancels it.
 - **Commit:** when both players have confirmed the same version, re-validate from the **profiles**, not the offer, and build the plan (every uid present, locked to this trade, tradable, bags fit). Then run the **two-profile commit protocol in data-and-purchases.md** ("Two-profile commit protocol"), the only specification: saved intent, a write-once decision record, one settle mutation per profile, acknowledgement after confirmed saves, load-time recovery, the request cost (5–7 `UpdateAsync` per trade) and what it cannot guarantee. Do not build from this summary, and do not ship without its fault-injection test. Items keep their uid across owners.
 - **No shortcut is safe for a swap:** "swap in memory and save both at once" duplicates one side whenever a crash, a failed save or a shutdown lands between the two saves, in either order. Use the protocol, or a transaction library such as Lyra (data-and-purchases.md, library status). For a one-way gift, debit the giver and confirm that save before crediting the receiver.
+- **Window:** both names, both offers with real item names and values, and both ready and confirmed states, drawn from one server snapshot. An invite can be accepted, declined or run out, and the inviter hears which. Decline, cancel, leave and expiry close the window on both sides with a message that the next snapshot does not wipe. A received item can be equipped, and nobody can trade away their last usable one.
 - **Gates, all failing closed:** `IsPaidItemTradingAllowed` for `Paid` items; equal price levels for paid items; unlock requirements that make mules expensive (playtime, level, account age); a per-day cap from young accounts; the `trading_enabled` flag.
 - **Exploit surface:** a yield between check and swap; an item consumed elsewhere while offered (one `consume` path checks `Lock`); cross-server "trades" with two leases (make it a mailbox with single-key escrow and call it that); profile released mid-commit (the release path waits for the commit); teleport during a trade (refuse or cancel first).
 - **Operations:** append-only audit log covered by deletion handling; nightly uid-collision scan; supply-curve alert (copies of a roll-only item should track rolls × odds); on a dupe, follow "Runbook: dupe incident" in data-and-purchases.md: kill switch first, quarantine (kept, usable, untradeable, flagged) for good-faith holders, removal only from accounts with direct evidence.

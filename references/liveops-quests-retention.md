@@ -14,15 +14,7 @@ Terms: **LiveOps** = everything done to a game after launch (updates, events, of
 
 Contents: Onboarding (pointer) · Social rewards · Reading retention · Retention toolkit (daily rewards, playtime gifts, offline, AFK) · Notifications · Quests · Season pass · Cadence and seasons · LiveOps calendar (capacity, event types, overlap rules, calendar as data, event brief, timeline, holiday season 2026–27) · Update-day ritual · Shipping an update · Patch notes · Resets · Social design · Level-up table. Related (implementation): gameplay-systems-cookbook.md §6 Quests and achievements, §7 Daily rewards and playtime rewards, §8 Codes, §24 Server-wide events and boosts.
 
-## Fast routes
-
-For a common task, read only these sections, in this order; the last one is the gate to pass. §N is the section numbered N in that file; quoted names are exact headings (trailing `[tags]` omitted).
-
-| Task | Read |
-|---|---|
-| Nobody returns (D7, D30) | "Level-up: retention symptoms → likely cause → fix", "Reading retention", "Retention toolkit (no punishment anywhere)", "Social design"; `economy-and-progression.md` "Level-up: economy symptoms → likely cause → fix", "Time to afford: price everything from one income model"; this file "Review gate" (about 156 lines) |
-| Daily rewards, playtime gifts, quests | "Retention toolkit (no punishment anywhere)", "Quests and missions", "Notifications done right", "Social rewards (group join, like, favourite, friend join)"; `gameplay-systems-cookbook.md` §0, §6, §7; this file "Review gate" (about 149 lines) |
-| Events, season pass, update plan | "Update and event cadence", "LiveOps calendar: from capacity to dated events", "Season pass", "Patch notes and player communication", "Resets, seasons and wipes", "Review gate" (about 330 lines; the holiday plan alone is "Holiday season 2026–27 calendar", 27 lines) |
+Which sections to read for a task, with line numbers: `skills/retention/SKILL.md`.
 
 ## Onboarding (first session)
 

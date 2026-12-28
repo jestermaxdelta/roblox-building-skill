@@ -4,7 +4,7 @@ What this is: build sheets for the effects almost every Roblox game needs. Each 
 
 **Status of the numbers.** Values tagged `[official]` come from Roblox's own tutorials; `[lihfolk]` and `[community]` come from the sources named in `vfx-and-juice.md`. Everything else is a `[house]` starting point, **untested in engine**: build it, capture it on a phone, compare with a reference frame by frame, then tune. No Luau here except names from the `HitFeel` module (`game-craft.md` §1.3); the play path is `FxPool.play` and animation markers from `vfx-and-juice.md` §6, §10 and §11.
 
-**Fast route for one effect** (about 150 lines): this header, Conventions (curves, palette, kit with tonight stand-ins), then your recipe. A heavy hit on a standing target is recipe 3; a slam on the ground is recipe 4. Routes for other tasks: `vfx-and-juice.md` Fast routes.
+For one effect read this header, Conventions (curves, palette, kit with tonight stand-ins) and your recipe. A heavy hit on a standing target is recipe 3; a slam on the ground is recipe 4. Other tasks: `skills/vfx-and-audio/SKILL.md`.
 
 ## Contents
 

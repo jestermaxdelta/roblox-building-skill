@@ -18,16 +18,7 @@ Contents: Catalogue · Benchmarks, segments and unit economics · Default produc
 
 Related: economy-and-progression.md (currency design, sinks, the paid-multiplier cap); gameplay-systems-cookbook.md §3 Shop and §24 Server-wide events and boosts (implementation); data-and-purchases.md (ReceiptService, passes, gifts); ui-design-figma.md (shop screen recipe); liveops-quests-retention.md (season pass missions, social rewards).
 
-## Fast routes
-
-For a common task, read only these sections, in this order; the last one is the gate to pass. §N is the section numbered N in that file; quoted names are exact headings (trailing `[tags]` omitted).
-
-| Task | Read |
-|---|---|
-| What to sell | "The house default product set", "Price ladder and product mix by genre", "Policy: what is banned and what must be disclosed"; `genres/<genre>.md` "Monetisation set that fits"; `templates/monetization-product-plan.md` "Product set", "Ladder check", "Policy checklist for this plan"; this file "Review gate" (about 201–204 lines) |
-| Nobody buys (live) | "Level-up: monetisation symptoms → likely cause → fix", "What the numbers say (benchmarks, 2025–2026)"; `analytics-and-discovery.md` "Benchmarks: one table"; this file "The house default product set", "Price elasticity and experiments"; `templates/monetization-product-plan.md` "Mode and baseline"; this file "Review gate" (about 173 lines) |
-| Starter pack, offers, shop | "Offer and shop playbook (house rule: never invasive)", "Anti-patterns and the reason each is banned"; `templates/monetization-product-plan.md` "Offer timing map", "Offer gate configuration (Configs keys)"; this file "Review gate" (about 193 lines) |
-| Set or change prices | "Price ladder and product mix by genre", "Price elasticity and experiments", "What the numbers say (benchmarks, 2025–2026)"; `economy-and-progression.md` "Pricing soft currency against Robux", "Paid multipliers and the curve", "Hard currency or direct Robux prices?"; `templates/monetization-product-plan.md` "Ladder check"; this file "Review gate" (about 201 lines) |
+Which sections to read for a task, with line numbers: `skills/monetization/SKILL.md`.
 
 ## Catalogue of monetization surfaces
 
@@ -234,51 +225,18 @@ One row per loop moment. "Inline" means a button on a screen the player already 
 
 Friction and loss rows are inline only. "Positive triggers only" governs popups; a quiet button on a screen the player already sees is a passive surface, and Roblox's rewarded-video playbook names out-of-currency and end-of-run moments as the best opt-in placements `[official]`.
 
-Gate sketch (server-side, unexecuted fragment of an `OfferGate` module; `num(key)` reads a number from the game's config snapshot; the caller records `sessionShown`, `lastShownAt` and dismissals in the same step that fires the offer, with no yield in between):
+The gate, ready to copy: `kit/server/OfferGate.luau`.
 
-```lua
--- Defaults: offer_grace_seconds = 600, offer_min_gap_seconds = 480, offer_max_per_session = 3,
--- offer_dismiss_limit = 2, offer_dismiss_cooldown = 86400
-type OfferState = {
-	hadFirstWin: boolean, lifetimeSeconds: number, busy: boolean, -- busy = combat, roll animation, cutscene or any open panel
-	sessionShown: number, lastShownAt: number, dismissals: { [string]: { count: number, at: number } },
-}
-function OfferGate.canShow(state: OfferState, offerId: string): boolean
-	local now = os.time()
-	if not state.hadFirstWin or state.lifetimeSeconds < num("offer_grace_seconds") then return false end
-	if state.busy then return false end
-	if state.sessionShown >= num("offer_max_per_session") then return false end
-	if now - state.lastShownAt < num("offer_min_gap_seconds") then return false end
-	local d = state.dismissals[offerId]
-	if d and d.count >= num("offer_dismiss_limit") and now - d.at < num("offer_dismiss_cooldown") then return false end
-	return true
-end
-```
+- `OfferGate.start({ data, send, eligible, rules })`: `eligible` returns false for a player who already owns what is inside. Defaults 600 s of lifetime play and a first win, 480 s between offers, 3 a session, 2 dismissals then 24 hours of silence. State is saved, so a rejoin does not reset it.
+- `OfferGate.win(player)` at a real win; `OfferGate.request(player, offerId)` right after it: the gate decides and calls `send`. `OfferGate.dismissed(player, offerId)` from the X button's remote.
+- `OfferGate.setBusy(player, "combat", true)` during combat, roll animations, cutscenes and while any panel is open. A win inside the shop is not lost: the offer follows when the panel closes.
+- The card itself is `Kit.offer` in `kit/client/ui/Kit.luau`.
 
 The Bundles feature package sample prompts a StarterBundle on `PlayerAdded`. Do not copy that; call `Bundles.promptIfValidAsync(player, "StarterBundle")` from the offer gate after the first win.
 
-Boosts module sketch (unexecuted sketch; personal boosts are `{ [boostId]: remainingPlaySeconds }` in the profile, ticked by the server only while the player is online; a server-wide boost is a server-side `endsAt` in real time):
+Boosts, ready to copy: `kit/server/Boosts.luau`.
 
-```lua
---!strict
-local Boosts = {}
-local MAX_STACK_SECONDS = 6 * 60 * 60
-function Boosts.add(state: { [string]: number }, boostId: string, seconds: number)
-	state[boostId] = math.min((state[boostId] or 0) + seconds, MAX_STACK_SECONDS)
-end
-function Boosts.tick(state: { [string]: number }, dt: number) -- once a second per online player
-	for boostId, left in state do
-		state[boostId] = if left > dt then left - dt else nil
-	end
-end
-function Boosts.remaining(state: { [string]: number }, boostId: string): number
-	return state[boostId] or 0
-end
-function Boosts.multiplier(state: { [string]: number }, boostId: string): number
-	return if Boosts.remaining(state, boostId) > 0 then 2 else 1
-end
-return Boosts
-```
+Personal boosts are remaining play seconds in the profile, counted down only while the player is online: `Boosts.add(player, data, "DoubleCoins", 600)` inside the receipt grant, `Boosts.multiplier(player, "DoubleCoins", 2)` where coins are paid, and `Boosts.canAdd` before the prompt so nobody stacks past the 6-hour cap; check it for a pack that contains the boost too. Clients count down from the attribute `Boost_<id>` (server end time). A server-wide boost is one server-side end time in real time.
 
 ## Price elasticity and experiments
 

@@ -4,6 +4,12 @@ Dated by data and content, newest first. The plugin has no version number on pur
 
 ## 28 December 2026
 
+**Built for agents**
+- New [starter kit](kit/README.md): 17 Luau modules Claude copies into your game instead of rewriting them each time. They cover saves with a session lock and import from an old store, purchase receipts, game passes and free trials, boosts, offer timing, onboarding with a funnel, odds, paid random item rules, remote checks, live flags, prices, following pets and phone-safe UI. The server modules pass behaviour tests against a mock server and all of them pass a strict type check. None has run in a live game yet.
+- Every skill now lists, for each task, the exact lines to read, the kit modules to copy and a "Done when" list to check before reporting back.
+- Skill descriptions now match how people really ask ("nothing happens when I click", "why is my fps 20"). In our own test with 36 new wordings, the right skill loaded for 34, up from 22. It stayed quiet for 8 of 8 prompts about a normal website.
+- `scripts/check_routes.py --write-routes` keeps the line numbers right when a guide changes.
+
 **Market**
 - New [December 2026 market scan](references/market-scan-2026-12.md): 902 games from 26 Roblox charts, 42 format searches, the prices of 28 breakout games and 168 thumbnails viewed. The November scan is now an archive.
 - All genre playbooks carry 28 December numbers.

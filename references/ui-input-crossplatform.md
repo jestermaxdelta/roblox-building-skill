@@ -4,7 +4,7 @@ Build responsive Roblox screens and controls for touch, keyboard, mouse and game
 
 Open it when building or auditing any screen or control scheme. Siblings: `ui-design-figma.md` (hierarchy, design system, construction, critique, Figma hand-off), `ui-screen-recipes.md` (sizes, HUD layouts by genre, screen recipes), `ui-motion-and-feedback.md` (motion tokens, button feedback, reward sequences). Pictures: `visual-library/ui-hud.md` #18–#20 (reserved zones, jump-relative buttons, device-frame captures) and bundled sheets 01 and 19 (`visual-library/reference-sheets.md`). Re-verified against `Roblox/creator-docs`, staff announcements and the `PlayerModule` source on 2026-11-11. Tags: `[official]` Roblox docs, staff announcements and Roblox's own scripts, `[community]` DevForum, GitHub and third-party practice, `[lihfolk]` adapted from LihFolk Vault V2 (CC BY 4.0, rewritten), `[jocoding]` JoCoding-Inc `roblox-ui-layout` skill (MIT; measurements restated with credit, its device sweep shipped as `scripts/ui/ui_device_check.luau`), `[rei]` Rei Ultra UI community package, supplied by the owner 2026-11-27, no licence; ideas restated, not copied, `[VS]` version-sensitive (several UI and input systems are new), `[house]` house estimates.
 
-**Fast routes** (the full table with sheets and library rows: `ui-design-figma.md` §Fast routes). From this file: new HUD → §Containers, insets and sizing and §Mobile layout and thumb zones; phone layout fix → the same two plus §Text, numbers and localisation, the Level-up table, the UI audit scan and the device sweep (§Mobile layout); redesign one screen or motion pass → §UI architecture from the `DisplayOrder` band plan to the note under the presenter; critique → the pass criteria at the end of §Mobile layout and the Level-up table.
+Which sections to read for a task, with line numbers: `skills/ui/SKILL.md`.
 
 ## Start here by level
 
@@ -111,75 +111,10 @@ Authoring strategies:
 - Use `GuiButton.Activated` (mouse, touch and gamepad), not `MouseButton1Click`; set `Interactable = false` for disabled and pending buttons; every `UserInputService` gameplay handler returns early on `gameProcessedEvent`. `[lihfolk]`
 - New ScreenGuis use `ZIndexBehavior.Sibling` (hierarchy is draw order). In a legacy `Global` gui a new label can sit under its own background; do not flip a large gui's mode in place. `[lihfolk]`
 
-Presenter (the `Motion` module it requires, with token values and the reduced-motion rule, is in `ui-motion-and-feedback.md` §8; approach adapted from LihFolk's ScreenGui notes `[lihfolk]`, rewritten):
+Presenter, ready to copy: `kit/client/ui/Presenter.luau` (approach adapted from LihFolk's ScreenGui notes `[lihfolk]`).
 
-```lua
---!strict
--- Unexecuted sketch. Client/UI/Presenter.luau: one window open; state-driven, so rapid toggling ends in the last requested state.
-local ContextActionService = game:GetService("ContextActionService")
-local GuiService = game:GetService("GuiService")
-local UserInputService = game:GetService("UserInputService")
-local Motion = require(script.Parent.Motion)
-type Window = { gui: ScreenGui, face: CanvasGroup, scale: UIScale, firstFocus: GuiObject?, wantOpen: boolean }
-local windows: { [string]: Window } = {}
-local current: Window? = nil
-local Presenter = {}
-local function animate(w: Window)
-	if w.wantOpen then
-		w.gui.Enabled = true -- input and gamepad focus work from the first visible frame
-		if w.firstFocus and UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then
-			GuiService.SelectedObject = w.firstFocus
-		end
-		local remaining = math.clamp((1 - w.scale.Scale) / 0.1, 0, 1) -- proportional retarget
-		Motion.play(w.scale, "enter", { Scale = 1 }, remaining)
-		Motion.play(w.face, "enter", { GroupTransparency = 0 }, remaining)
-	else
-		Motion.play(w.scale, "exit", { Scale = 0.9 })
-		local fade = Motion.play(w.face, "exit", { GroupTransparency = 1 })
-		local function hide()
-			if not w.wantOpen then w.gui.Enabled = false end -- still wanted closed?
-		end
-		if fade then
-			fade.Completed:Once(function(state)
-				if state == Enum.PlaybackState.Completed then hide() end
-			end)
-		else
-			hide()
-		end
-	end
-end
-local function updateBack()
-	-- Bound only while a window is open, so gamepad B stays free for gameplay (a dash, a dodge) otherwise.
-	if current then
-		ContextActionService:BindActionAtPriority("UiBack", function(_, state)
-			if state == Enum.UserInputState.End then Presenter.set(nil) end -- close on release: press and release are both sunk
-			return Enum.ContextActionResult.Sink
-		end, false, Enum.ContextActionPriority.High.Value, Enum.KeyCode.ButtonB)
-	else
-		ContextActionService:UnbindAction("UiBack")
-		GuiService.SelectedObject = nil -- hand the stick back to the character
-	end
-end
-function Presenter.register(name: string, w: Window)
-	windows[name] = w
-	w.gui.Enabled, w.scale.Scale, w.face.GroupTransparency = false, 0.9, 1
-end
--- Presenter.set("Shop") opens it and closes whatever was open; Presenter.set(nil) closes.
-function Presenter.set(name: string?)
-	local nextWindow = if name then windows[name] else nil
-	if current and current ~= nextWindow then
-		current.wantOpen = false
-		animate(current)
-	end
-	current = nextWindow
-	if nextWindow then
-		nextWindow.wantOpen = true
-		animate(nextWindow)
-	end
-	updateBack()
-end
-return Presenter
-```
+- `Presenter.register(name, { gui, face, scale, firstFocus, wantOpen })` once per window (`Kit.window` does it for you); `Presenter.set("Shop")` opens it and closes whatever was open, `Presenter.set(nil)` closes; `Presenter.isOpen`, `Presenter.onChanged(listener)`.
+- State-driven, so rapid toggling ends in the last requested state; a reopened window plays only the part of the entrance that is left. Gamepad B is bound only while a window is open and closes on release.
 
 `face` is the window's fade group: a transparent `CanvasGroup` of static size, 20 px larger than the window on every side, so the close overhang, the outer stroke and the shadow stay inside it and fade with it (one per open window is affordable; see UI performance). `scale` is the pop `UIScale` on the `Window` frame inside it, so the group's own size never changes during the pop; the device `UIScale` sits on a plain frame above the group. Tree and numbers: `ui-design-figma.md` §6 Window. Extend with the modal blocker, restore-focus-to-opener and a drill-down stack as needed.
 
@@ -317,7 +252,7 @@ Pass criteria, measured on the drawn result after all scaling `[lihfolk]`: text 
 
 - Viewports for every pass `[lihfolk]`: 1920×1080, 1366×768, 1024×600, 932×430, 844×390 (notched, both landscape orientations), 667×375, plus TV at 1080p with `Large` display size and a gamepad. Automated overlap and tap checks must call the game's real placement code; a check with its own copy of the numbers drifts and goes green while players see overlaps.
 - What survives on small phones `[lihfolk]`: not shrinking (fails the text floor) and not zoom-and-pan, but a second arrangement of the same instances: pages instead of side-by-side panes, horizontal strips for tabs and filters, bigger cards in fewer columns, and store-set-restore of every touched property so switching back restores the desktop layout exactly.
-- Test matrix `[VS]`: Device Emulator, or the Device Simulator beta with Flagship, Mid-range and Entry-level phone presets, then the real 3 GB Android phone. The emulator does not show real thumbs.
+- Test matrix `[VS]`: the Device Simulator (Flagship, Mid-range and Entry-level phone presets), then the real 3 GB Android phone. The simulator does not show real thumbs.
 - **Device sweep** `[jocoding]`: `scripts/ui/ui_device_check.luau` (MIT, JoCoding-Inc) switches Studio's Device Simulator through the six presets above, reads the live `AbsolutePosition` and `AbsoluteSize` of every visible element, and returns per device: safe frame, HUD coverage and centre-box share, buttons inside the jump, resting-stick, hotbar, chat or player-list zones, buttons under 44 px on touch, text under the floors above, elements outside the safe frame, full-screen backdrops that stop short, and overlaps between ScreenGuis. Run it through the Studio MCP `execute_luau` in Play with the Client datamodel (`StudioDeviceSimulatorService` is plugin-only, works in Edit and Play Client and errors on the Play server `[official]`); in Edit it sees `StarterGui` only. It adds three probe ScreenGuis and changes the simulated device, then removes the probes and restores the device. Run it idle with panels closed, then once with each panel, card and tutorial state open; fix every `error` line. Attributes it reads: `SweepIgnore` (Studio-only debug UI), `KitTransient` (toasts and short effects; `KitMinScale` for one that shrinks on purpose), `KitRole = "target"` (a clicker's centre tap target) and `PassThrough` (a pattern from a JoCoding skill not bundled here: leave it unset).
 
 ## Gamepad and console
@@ -449,7 +384,7 @@ Extend it with the game's own rules: buttons under 44 px at the phone frame, col
 
 ## Review gate
 
-- [ ] Tested in the Device Emulator and on real devices: small phone portrait and landscape, tablet, desktop, 1080p TV with a gamepad.
+- [ ] Tested in the Device Simulator and on real devices: small phone portrait and landscape, tablet, desktop, 1080p TV with a gamepad.
 - [ ] Interactive UI uses `CoreUISafeInsets`; nothing interactive in the stick's touch area or within 8 px of jump; custom buttons placed from the live jump button; no hard-coded top-bar height or jump size.
 - [ ] Every action has keyboard, gamepad and touch bindings; gamepad reaches every element; designed focus ring visible on every surface; first focus and focus memory set; B closes every window; console chat disabled.
 - [ ] Hints follow `PreferredInput`; `PreferredTextSize` (tested at `Largest`), `PreferredTransparency` and `ReducedMotionEnabled` honoured; no body text relies on `TextScaled`.

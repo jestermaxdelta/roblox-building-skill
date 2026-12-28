@@ -9,6 +9,8 @@ One row per job. Find the row, open that file, and read only the section you nee
 | An existing game needs to get better (audit, review, "why is it not growing/retaining/earning"): intake, ten-dimension scorecard, triage tree, Studio MCP runbook, safe-change protocol | `references/audit-existing-game.md` (report template under "Templates and scripts") |
 | Building a new game from an idea: the twelve phases and their gates | `references/workflow-phases.md` |
 | Roblox changes from January to May 2027 that can break a working game: dates, what to search for, the fix and the test | `references/roblox-changes-2027.md` |
+| Ready, tested Luau to copy: saves with a session lock, purchase receipts, game passes, boosts, remote guard, offer gate, onboarding with funnel, odds, live flags, phone-safe UI, following pets | `kit/README.md` |
+| Which sections to read for a common task, with line numbers and a "Done when" list | the "Fast routes" table of the matching `skills/<name>/SKILL.md` |
 | Standing rules and never-do lines for a topic, each block naming its owner guide | `references/decision-rules.md` |
 | Who am I helping and how deep to go; a beginner's first game; realistic scope | `references/learning-paths.md` |
 | A term or acronym (CCU, RFY, FTUE, DevEx, PTR, rebirth) | `references/glossary.md` |

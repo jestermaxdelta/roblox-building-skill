@@ -16,14 +16,7 @@ Terms: **cost per play (CPP)** ad spend ÷ plays; **ROAS** value earned from an 
 
 Contents: 1 Order of operations and soft launch · 2 Channel map · 3 Ads Manager · 4 Short-form video · 5 Creators · 6 Community · 7 Updates, events, launch window · 8 Codes · 9 Cross-promotion, search and localisation · 10 What breaks the rules · 11 Rescuing a weak launch · Level-up table · Review gate · Sources.
 
-## Fast routes
-
-For a common task, read only these sections, in this order; the last one is the gate to pass. §N is the section numbered N in that file; quoted names are exact headings (trailing `[tags]` omitted).
-
-| Task | Read |
-|---|---|
-| Should I run ads? | §1, §3; `checklists.md` "Growth gate: before paid or creator-driven traffic"; this file §10, "Review gate" (about 174 lines) |
-| TikTok, creators, codes, community | §4, §5, §6, §8, §10; `community-moderation-safety.md` §10, §14; this file "Review gate" (about 189 lines) |
+Which sections to read for a task, with line numbers: `skills/growth/SKILL.md`.
 
 ## 1. Order of operations
 

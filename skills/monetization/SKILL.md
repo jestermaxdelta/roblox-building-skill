@@ -1,67 +1,49 @@
 ---
 name: monetization
-description: "Design, fix and implement monetization and the in-game economy of a Roblox game. Use when the user says \"my monetization is bad\", \"my game isn't making money\", \"nobody buys anything\", \"what should I sell\", \"set prices\", \"add game passes / dev products / a shop / a starter pack / boosts\", \"the economy is inflated\", \"balance my upgrade costs or rebirths\", or asks about Robux, DevEx or purchase policy."
+description: "Load first, before opening files, for what a Roblox game (.luau files) sells and how its economy is balanced: \"what gamepasses should I make\", \"I only made 300 robux\", \"nobody buys anything\", \"add a starter pack / boosts / things to sell\", prices, \"how much should each enemy give\", \"too easy / too grindy\", upgrade costs, inflation, DevEx."
 argument-hint: "[your game and what it sells now]"
 ---
 
 # Monetization and economy
 
-Recommend what to sell and what to charge, then build it: products, shop, offer timing and safe purchase code. Heavy on things to buy, never annoying, always within Roblox's rules.
+Decide what to sell and what to charge, then build it: products, shop, offer timing and purchase code that never loses a payment.
 
 ## How to work
 
-Follow this loop every time.
+1. **Look.** Read the project's scripts, README and numbers before judging. No access: give a first pass from what was said and ask at most three questions.
+2. **Read.** Take the matching row under "Fast routes". `[a–b]` are line numbers in that guide: read only those lines, several ranges per call, and keep each call under 25,000 characters (about 6K tokens), because longer output is cut to a preview. Guides are in `${CLAUDE_PLUGIN_ROOT}/references/` unless the row says otherwise.
+3. **Build all of it, in this turn.** When you can reach the files or Studio, advice is not the deliverable: finished work is. Meet every item under "Done when". Copy the kit modules the row names instead of writing your own: `${CLAUDE_PLUGIN_ROOT}/kit/README.md` has what to copy, the API and the wiring, so their source need not be read. Keep the project's own style and workflow. Also fix what would make the request pointless: egg prices mean nothing while a client can set its own coins.
+4. **Ask first only before touching the live game or someone's money:** publishing, running code against live saves, creating or repricing products, spending, deleting the user's work. Editing project files is not on that list, save code included: write it so old saves still load, and say what publishing will do.
+5. **Check.** Run the project's build, lint and type check, test the risky logic (a mock, or a Studio MCP playtest when connected), then go through "Done when" and the guide's review gate item by item.
+6. **Report** in plain words at the user's level, most important first, in about 250 words: what was wrong and why, what works now, what they must do (ids and prices to create, what publishing changes), how to try it in two to four steps (a second player when it is social), which file holds the numbers they may want to change, what you did not test, the most serious problem you saw and left alone, the one number to watch against today's value, then one next step and a bolder alternative. Explain any term they did not use. No file-by-file log.
 
-1. **Look first.** Read what exists before judging: the relevant scripts and instances (Rojo tree, or the Studio MCP: `list_roblox_studios` and `get_studio_state` first, then `script_grep`, `search_game_tree`, `inspect_instance`, `screen_capture`) and any numbers the user gave. Without access, give a short first pass from what they said and ask for at most three things that would change the answer.
-2. **Diagnose.** Match what you see against the "Level-up: symptom → cause → fix" table in the reference for this topic. Name the cause in one sentence, with the evidence.
-3. **Recommend.** A short ranked list (impact × confidence ÷ effort), the option you recommend and one bolder alternative, pitched at the developer's level: three explained actions for a beginner, the full list with measurements for an expert.
-4. **Implement.** Do not stop at advice. Make the top changes in the same turn when you can reach the code or Studio. Pause and ask only before something hard to undo or outward-facing: publishing, changing save data or its schema, creating or repricing products, spending Robux or money, deleting the user's work, or a design choice that is truly the owner's taste.
-5. **Verify and report.** Check the work against the reference's review gate, playtest through the Studio MCP when it is connected, then say what changed, what was not verified, and which number will show whether it worked.
-
-On a live game, change it safely: note the baseline number, put the change behind a Config flag where possible, never break saves, change one variable at a time.
+**Paths outside Claude Code:** if `${CLAUDE_PLUGIN_ROOT}` is not filled in, it is the folder two levels above this file (`../..`) when that holds `references/INDEX.md`, otherwise `../roblox-game-design`. Neither there: only part of the package was installed, so install all of it.
 
 ## Fast routes
 
-**Outside Claude Code:** if a path below starts with an unresolved variable, replace that variable with the folder two levels above this file (`../..`) when it contains `references/INDEX.md`, otherwise with `../roblox-game-design`. If neither exists, only part of the package was installed: install all of it.
+Take one row. Read only its lines, then build until every "Done when" item is true. `≈` is the reading cost in tokens.
 
-Pick the row that matches the task and read only those sections, in that order, instead of whole guides. Guides are in `${CLAUDE_PLUGIN_ROOT}/references/`; `game-audit-report.md`, `monetization-product-plan.md`, `economy-balance-sheet.md`, `launch-checklist.md` and `analytics-event-plan.md` are in `${CLAUDE_PLUGIN_ROOT}/templates/`. §N is the section numbered N; any other § name is the opening words of the heading. Lines is the reading cost. For anything else, use the table under "What to read".
+| Task | Read | Kit | Done when |
+|---|---|---|---|
+| Add things to sell, or fix how the game sells now | monetization-and-policy.md §The house default product set [94–118], §Offer and shop playbook [171–239], §Policy [284–318], §Review gate [383–406]; genres/<genre>.md (whole) ≈9.9K | DataService, ReceiptService, Passes, Boosts, OfferGate, Prices, `ui/Kit` | Purchases are granted only by ReceiptService and Passes; no remote grants anything · everything on sale is really delivered, and past buyers who got nothing are pointed out · fake discounts, countdowns and scarcity are gone · popups only through OfferGate, and its rules hold · at least one rung under 100 R$ and one repeatable product, each stated in the game's own unit · new ids are 0 in config and never prompted until set, and the user gets a table to create: type, name, price, what it gives · prices come from Prices at runtime · a boost past its cap, a pass already owned or a pack whose contents they already have is not offered, and a buyer who has part of it gets its worth instead · the shop works on a phone · when sessions are too short to earn, the report says so and what fixes that |
+| Nobody buys (live) | monetization-and-policy.md §Level-up [354–381], §What the numbers say [60–92], §The house default product set [94–118], §Price elasticity [241–253], §Review gate [383–406]; analytics-and-discovery.md §Benchmarks [71–98] ≈5.6K | as above | The purchase path was tested end to end first · conversion and D1 are compared with their benchmark · the cause is named: too few minutes played, no moment of need, wrong price, unclear value or a broken grant |
+| Starter pack, offers, shop | monetization-and-policy.md §Offer and shop playbook [171–239], §Anti-patterns [320–352], §Review gate [383–406] ≈4.2K | OfferGate, ReceiptService, Prices, `ui/Kit` offer card | The pack's contents are listed and granted once per account · the card covers under 25% of the screen with an X that works at once · shown only after a win, through OfferGate, and dismissals are reported back · visible as a shop tile from the first minute |
+| Set or change prices | monetization-and-policy.md §Price ladder [120–169], §Price elasticity [241–253], §What the numbers say [60–92], §Review gate [383–406]; economy-and-progression.md §Pricing soft currency against Robux [202–216], §Paid multipliers and the curve [139–158], §Hard currency or direct Robux prices? [53–77] ≈6.4K | Prices | A ladder table with price, minutes of play it replaces and who it is for · nobody's earlier purchase loses value · the user changes prices in Creator Hub; code never holds them |
+| Purchase code only | data-and-purchases.md §Developer products [257–267], §Game passes [269–276], §Subscriptions [278–286], §Review gate [351–365]; monetization-and-policy.md §Gift passes [266–268], §Refunds [270–282] ≈3.3K | DataService, ReceiptService, Passes, Boosts, Policy | One `ProcessReceipt` · grant and `PurchaseId` are saved before `PurchaseGranted` · pass perks apply right after purchase, are never saved, and end with ownership · a failed ownership check does not take a paid perk away |
+| Inflation, upgrade costs, rebirth | economy-and-progression.md §Level-up [387–414], §Time to afford [32–51], §Progression curves [79–118], §Rebirth and prestige math [120–137], §Simulate before launch [293–359], §Live rebalancing [361–385], §Review gate [416–436]; economy-balance-sheet.md §Sheet 0 [7–18] ≈5.8K | LiveConfig | A table of minutes to each purchase before and after, from a simulation you ran · no wait grows by more than the guide's ratio without a new layer · earned balances and Robux purchases keep their worth |
 
-| Task | Read exactly | Lines |
-|---|---|---|
-| What to sell | monetization-and-policy.md §The house default product set, §Price ladder and product mix by genre, §Policy, §Review gate; genres/<genre>.md §Monetisation set that fits; monetization-product-plan.md §Product set, §Ladder check, §Policy checklist for this plan | 208–212 |
-| Nobody buys (live) | monetization-and-policy.md §Level-up, §What the numbers say, §The house default product set, §Price elasticity and experiments, §Review gate; analytics-and-discovery.md §Benchmarks; monetization-product-plan.md §Mode and baseline | 177 |
-| Starter pack, offers, shop | monetization-and-policy.md §Offer and shop playbook, §Anti-patterns and the reason each is banned, §Review gate; monetization-product-plan.md §Offer timing map, §Offer gate configuration | 195 |
-| Set or change prices | monetization-and-policy.md §Price ladder and product mix by genre, §Price elasticity and experiments, §What the numbers say, §Review gate; economy-and-progression.md §Pricing soft currency against Robux, §Paid multipliers and the curve, §Hard currency or direct Robux prices?; monetization-product-plan.md §Ladder check | 212 |
-| Purchase code | data-and-purchases.md §Developer products, §Game passes, §Subscriptions, §ProfileStore essentials, §DataService with schema migration, §Review gate; monetization-and-policy.md §Gift passes, §Refunds | 256 |
-| Inflation, upgrade costs, rebirth | economy-and-progression.md §Level-up, §Time to afford, §Progression curves, §Rebirth and prestige math, §Measuring a live economy, §Live rebalancing without angering players, §Design the economy before you build it, §Review gate; economy-balance-sheet.md §Sheet 0 | 208 |
-
-## What to read
-
-| When | Open |
-|---|---|
-| Product set, price ladders by genre, offer timing, shop, elasticity tests, refunds, policy, DevEx | `${CLAUDE_PLUGIN_ROOT}/references/monetization-and-policy.md` |
-| Currencies, cost curves, rebirth, luck and pity math, sinks, inflation, trading, simulation | `${CLAUDE_PLUGIN_ROOT}/references/economy-and-progression.md` |
-| ProcessReceipt, passes, gifting: purchase code that never double-charges or loses a purchase | `${CLAUDE_PLUGIN_ROOT}/references/data-and-purchases.md` |
-| Shop screen recipe and reward feedback | `${CLAUDE_PLUGIN_ROOT}/references/ui-screen-recipes.md` and `${CLAUDE_PLUGIN_ROOT}/references/ui-motion-and-feedback.md` |
-| Plan to fill in | `${CLAUDE_PLUGIN_ROOT}/templates/monetization-product-plan.md` and `${CLAUDE_PLUGIN_ROOT}/templates/economy-balance-sheet.md` |
-| What fits this genre and what to delete from the default set | `${CLAUDE_PLUGIN_ROOT}/references/genre-playbooks.md` then one file in `${CLAUDE_PLUGIN_ROOT}/references/genres/` |
-
-## Reading the references
-
-- Open only the rows you need. Files over 300 lines have a contents line: read the section, not the file. Anything not listed here: `${CLAUDE_PLUGIN_ROOT}/references/INDEX.md`.
-- Tags: `[official]` Roblox docs; `[VS]` version-sensitive, re-check at https://create.roblox.com/docs (or the `Roblox/creator-docs` mirror) before relying on it; `[community]` and `[lihfolk]` are other developers' practice, to test rather than trust; `[house]` is a house estimate. `Conflict:` notes record real disagreements; the house rules win, then official docs, then numbers measured on the user's own game.
-- Luau in the references is unexecuted: adapt it, keep `--!strict`, test it.
-- Unsure how deep to go for this person: `${CLAUDE_PLUGIN_ROOT}/references/learning-paths.md` §1–2. A term they may not know: `${CLAUDE_PLUGIN_ROOT}/references/glossary.md`.
+Not in the table: `${CLAUDE_PLUGIN_ROOT}/references/INDEX.md` routes everything else. In any guide, `grep -n '^## '` lists the sections.
 
 ## Rules for this topic
 
-- Fix retention before pricing: spend follows session length. If D1 is below the game's dashboard benchmark (or the benchmark table in `${CLAUDE_PLUGIN_ROOT}/references/analytics-and-discovery.md`), say so and fix that first.
-- Start from the default set (timed 2× boosts, starter pack, convenience passes, gift versions, Luck only where the game has luck) and delete what does not fit.
-- Every ladder has a rung under 100 R$ and at least one repeatable product. Prices are read at runtime with `GetProductInfoAsync`, never hard-coded.
-- Offer gate: no popup before 10 minutes of lifetime play and a first win; at least 8 minutes apart; at most 3 a session; at most 1 starter-pack prompt a day; two dismissals mean 24 hours of silence; at most 25% of the screen, with an X, never stacked.
-- Popups fire on wins and other positive moments only. An offer that answers friction sits inline where the friction is. Shop tiles and buttons are unlimited from the first minute.
-- Paid random items need full numeric odds summing to 100% and the `PolicyService` gate. Never grant from a client signal; save the grant before returning `PurchaseGranted`; deduplicate by `PurchaseId`.
-- Never reduce or revalue something bought with Robux. Personal paid boosts count play time and pause offline; server-wide boosts run in real time and show their end; buying the same boost again extends it, never multiplies.
+- Spend follows session length: below the D1 benchmark, fix retention first and say so, but still repair broken or dishonest selling now.
+- Offer gate: 10 minutes of lifetime play and a first win, 8 minutes apart, 3 a session, 1 starter-pack prompt a day, silence for 24 hours after two dismissals. Popups follow wins. An offer that answers friction sits inline where the friction is.
+- Paid random items, and anything whose odds Robux can change, need numeric odds that sum to 100% and the Policy gate. Players who are restricted are not offered the pass either.
+- Personal boosts count play time, pause offline and extend. Server-wide boosts run in real time and show their end.
+
+## Trust and tags
+
+`[VS]` is version-sensitive: re-check it at https://create.roblox.com/docs before relying on it. `[official]` is Roblox documentation, `[community]`, `[lihfolk]` and `[rei]` are other developers' practice to test, `[house]` is our estimate. Trust order: house rules, official docs, numbers from the user's own game, then the guides. Luau inside guides is unexecuted; the kit is tested. `knowledge-base.md` is an unverified archive: never answer from it.
 
 ## House rules (the owner's; they override generic advice)
 
@@ -69,11 +51,11 @@ Pick the row that matches the task and read only those sections, in that order, 
 2. **Everything in the world is solid.** Players and NPCs cannot walk through world objects. Held tools, pets that follow a player and short-lived effect meshes do not collide.
 3. **Monetisation is pushed heavily but never invasively.** Offers are small, dismissible, well-timed and rate-limited. No fake discounts, restarting countdowns or false scarcity, and no power sold in competitive modes.
 
-In a game that already breaks these, list each violation as a finding with a plan ranked by how visible it is; do not refuse to help or demand a rebuild. A first learning game does not need monetisation. Full text and resolutions: `${CLAUDE_PLUGIN_ROOT}/SKILL.md`, section "House rules".
+A game that already breaks these gets each violation listed as a finding with a plan (what to replace, in which order, with what collision), not a refusal or a forced rebuild. A stand-in Part you add is labelled as one, with the mesh it needs. When you make something solid that respawns or moves, it waits until no player stands in its space. A first learning game needs no monetisation. Full text: `${CLAUDE_PLUGIN_ROOT}/SKILL.md`, section "House rules".
 
 ## When it is really a different problem
 
-- If purchases are not granting or items duplicate: use the `security-data` skill.
-- If players leave before they could ever buy: use the `retention` skill.
+- If purchases do not grant or items duplicate: use the `security-data` skill.
+- If players leave before they could buy: use the `retention` skill.
 - If the shop looks cheap or breaks on phones: use the `ui` skill.
 - If it needs the whole picture (new game, genre choice, full plan): use the `roblox-game-design` skill.

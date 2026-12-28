@@ -1,6 +1,6 @@
 # Roblox Game Design Skill
 
-Free guides that help Claude Code and Codex design, build and fix Roblox games. Say what you want to make or what is going wrong. The agent opens the guide for that job, looks at your game and starts on the work.
+Free guides and ready-made Luau code that help Claude Code and Codex design, build and fix Roblox games. Say what you want to make or what is going wrong. The agent opens the guide for that job, looks at your game and starts on the work.
 
 [Install](#install) · [What you can ask](#what-you-can-ask) · [A real example](#a-real-example) · [Read the guides online](https://jestermaxdelta.github.io/roblox-building-skill/)
 
@@ -16,7 +16,7 @@ Use your own words. Each line below has its own skill.
 | You say | What it does |
 | --- | --- |
 | "What should I build next?" | [Picks a genre](SKILL.md) from what is popular and what is crowded |
-| "Review my game" | [`level-up`](skills/level-up/SKILL.md): scores ten areas and ranks the fixes |
+| "Review my game" | [`level-up`](skills/level-up/SKILL.md): finds what holds it back, with evidence, and fixes the top items |
 | "Nobody comes back after day one" | [`retention`](skills/retention/SKILL.md): the first minute, quests and events |
 | "What should I sell?" | [`monetization`](skills/monetization/SKILL.md): products, prices, the shop and purchase code |
 | "My shop breaks on phones" | [`ui`](skills/ui/SKILL.md): a redesign, small phones first |
@@ -29,6 +29,8 @@ Use your own words. Each line below has its own skill.
 | "It lags on phones" | [`performance`](skills/performance/SKILL.md): measures, fixes the biggest cost, measures again |
 | "Players duped items" | [`security-data`](skills/security-data/SKILL.md): remotes, saves and purchases |
 | "Nobody plays it" | [`growth`](skills/growth/SKILL.md): thumbnail, title, ads and launch |
+
+For saves, purchases, boosts, offers, tutorials and menus, it copies ready modules from the [starter kit](kit/README.md) into your game.
 
 Roblox is changing several things from January to May 2027 that can break a live game. [See the dates](references/roblox-changes-2027.md), or ask: "Check my scripts against the Roblox changes coming in 2027. Report only, do not edit."
 
@@ -115,13 +117,13 @@ The agent can then change any place you can open in Studio, so start with a copy
 
 > Players leave before they finish my Roblox game's tutorial. What do I fix first?
 
-We asked Claude Code this on 28 December 2026, with no game files to look at. It opened `retention`, read the [tutorial guide](references/tutorial-and-onboarding.md) and said to log every tutorial step before changing anything. The guide's next steps, word for word:
+We asked Claude Code this on 28 December 2026, with no game files to look at. It opened `retention`, read the [tutorial guide](references/tutorial-and-onboarding.md) and answered with targets: "First action by 15 seconds, first reward by 30, first upgrade by 2 minutes." It also said to log each tutorial step. Once you have those numbers, the guide says, word for word:
 
 > 4\. **Pick one step:** the earliest that loses twice its neighbours. […]
 >
 > 6\. **Choose the cheapest fix that could work,** in this order: delete the step; move it later; make the target visible (icon over it, move it into the line of sight); rewrite the words; add a timed hint; rebuild the step. […]
 
-The guide also has a timed plan to compare your game with:
+The targets come from this plan for the first ten minutes:
 
 <p align="center">
   <a href="assets/reference/22-first-ten-minutes-timeline.png"><img src="assets/readme/first-ten-minutes.png" width="838" alt="Timeline of a new player's first ten minutes in eight steps, from arriving to a first longer goal. Each step says what the game does, when it fails and which event to log. The first reward comes within 30 seconds."></a>
@@ -129,10 +131,10 @@ The guide also has a timed plan to compare your game with:
 
 ## Before you rely on it
 
-- **It edits your game.** When it can reach your scripts or Studio, it makes the top changes itself. It is told to ask before publishing, changing saved data, setting prices, spending money or deleting your work. Add "report only" if you want a list first.
-- **If the wrong skill opens, name the right one:** `/roblox-dev:ui` in Claude Code, `$roblox-dev:ui` in Codex.
+- **It edits your game.** When it can reach your scripts or Studio, it changes them without asking, save code included. It is told to ask before publishing, touching live saves, setting prices, spending money or deleting your work. Add "report only" if you want a list first.
+- **If the wrong skill opens, name the right one:** `/roblox-dev:ui` in Claude Code, `$roblox-dev:ui` in Codex. In [our test](CHANGELOG.md#28-december-2026) with Claude, the right one opened for 34 of 36 questions.
 - **It follows three house rules.** Every model is made in Blender. Everything visible is solid. There is plenty to buy, but no popup before ten minutes of play and a first win.
-- **Check before you ship.** Most Luau examples were checked by reading, not by running. Try them in a private copy with test accounts. Prices, limits and player numbers carry a date and get old.
+- **Check before you ship.** The starter kit passes its tests on a mock server but has not run in a live game, and most code in the guides was only read, not run. Try it in a private copy with test accounts. Prices, limits and player numbers get old, so check their dates.
 
 ## Read it yourself
 

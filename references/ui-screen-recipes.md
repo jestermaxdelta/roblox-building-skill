@@ -4,7 +4,7 @@ Build-level recipes for the screens almost every Roblox game ships: what each co
 
 Tags: `[official]` Roblox docs, `[community]` DevForum, GitHub and third-party craft writing, `[lihfolk]` adapted from LihFolk Vault V2 (CC BY 4.0, rewritten; where it clashes with the house rules, the house rules win), `[rei]` Rei Ultra UI community package, supplied by the owner 2026-11-27, no licence; ideas restated, not copied, `[jocoding]` JoCoding-Inc `roblox-ui-layout` skill (MIT; measurements restated with credit), `[VS]` version-sensitive, `[house]` house rule or estimate.
 
-**Fast routes** (the full table with sheets and library rows: `ui-design-figma.md` §Fast routes). From this file: redesign one screen → §1, §3 and that screen's section (§5–§12); new HUD → §1, §2, §4; phone layout fix → §1, §4; critique → the Level-up table; named look → §3. Role and size names (`Primary`, Caption 14) are defined in `ui-design-figma.md` §3–4.
+Which sections to read for a task, with line numbers: `skills/ui/SKILL.md`. Role and size names (`Primary`, Caption 14) are defined in `ui-design-figma.md` §3–4.
 
 ## Start here by level
 

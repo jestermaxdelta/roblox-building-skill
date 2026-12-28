@@ -14,17 +14,7 @@ Tags: `[official]` Roblox docs (mirror commit 7cbffff, 2026-11-10) or Roblox sta
 | Intermediate | Shot list before any keying (§3); shot sizes from the §4 table; the §14 timeline runner (splines travelled by distance, one speed profile per shot); local actor clones with marker cues; subtitles at child reading speed; reduced-motion variant; preload and stream the stage before the trigger | Blender Cam-bone cameras, EventSequencer, dolly zoom |
 | Expert | Data-driven timelines that seek, so late and synced viewers join mid-scene; party-synced reveals with a server clock; audio as master clock for voiced scenes; Cam-bone cameras for takedowns and first-person scenes; repeatable capture paths for trailers; funnel events for every exit reason | Nothing: watch skip rate and exit reasons |
 
-## Fast routes
-
-Five common jobs: read only these sections, then look at the listed images. "Library" is `visual-library/cutscenes-and-cameras.md`; sheet N is `assets/reference/N-*.png`.
-
-| Task | Read exactly | Look at |
-|---|---|---|
-| First cutscene for a beginner | §1, §2, §8, §14 "First cutscene"; for a first-join intro also `tutorial-and-onboarding.md` §2 (about 160 lines) | Sheet 14; library rows 61, 63 and 65 |
-| Boss or reveal intro | §1–§8; `cutscenes-and-cinematics-runner.md` "The module", "How it moves the camera" and "Exits" (about 325 lines) | Sheets 13 and 14; library rows 67–71 and 27 |
-| Fix a robotic camera | §4, §5, §17, §19; runner file from "The module" to the end of `covered`, and "How it moves the camera" (about 165 lines) | Sheet 14; library rows 28 and 33–35 |
-| Dialogue scene with subtitles | §4, §6, §7, §8, §9, §11; `accessibility-and-player-qol.md` §6 (about 120 lines); add the runner module when the camera cuts between speakers (about 275) | Sheet 13; library rows 37–41 |
-| Trailer capture | §3, §4, §5, §16; `icons-thumbnails-and-store-page.md` §9; `growth-and-marketing.md` §4 (about 150 lines); add the runner module for repeatable takes (about 300) | Sheet 13; library rows 2–5, 9–11, 43–47 (videos, not watched) and 49–51 |
+Which sections to read for a task, with line numbers: `skills/cinematics/SKILL.md`.
 
 ## Contents
 
@@ -103,7 +93,7 @@ Rules for the list: every shot has one purpose; size changes by at least two ste
 - **Extreme close-ups of faces expose the model.** Low-polygon heads and missing lip-sync look worst at the tightest size (Schnitzer). Use them for props, hands and eyes on creature rigs built for it.
 - **The line (180-degree rule).** Draw a line through two subjects, or along a subject's direction of travel. Keep every camera on one side of it and screen direction stays consistent: the boss always faces left, the player always right. Cross it only with a visible camera move or a neutral shot on the line (StudioBinder).
 - **Lead room and headroom.** Leave more space in front of where a subject looks or moves than behind it; keep eyes near the upper third; do not centre everything.
-- **Aspect ratios.** Vertical FOV is held constant (`Camera.FieldOfViewMode` defaults to `Vertical` `[official]`), so width changes by device: from `2 × atan(tan(FOV / 2) × aspect)`, FOV 70 gives a horizontal view of about 86° on a 4:3 tablet, 102° on 16:9 and 113° on a 19.5:9 phone (computed). Compose inside the centre 4:3 area and treat the sides as bonus. Check every shot on the Studio device emulator at a small phone and a tablet.
+- **Aspect ratios.** Vertical FOV is held constant (`Camera.FieldOfViewMode` defaults to `Vertical` `[official]`), so width changes by device: from `2 × atan(tan(FOV / 2) × aspect)`, FOV 70 gives a horizontal view of about 86° on a 4:3 tablet, 102° on 16:9 and 113° on a 19.5:9 phone (computed). Compose inside the centre 4:3 area and treat the sides as bonus. Check every shot in Studio's Device Simulator at a small phone and a tablet.
 - **Motivated movement.** The camera moves because something moved, was revealed or changed (a push-in as the roar builds, a tilt up to show height). A move with no reason is the "flying 3D camera" look Schnitzer warns about. A still frame is a valid shot.
 - **Entering from play.** The player can be anywhere when the scene starts. Hide the pop by making the first shot very different from the gameplay camera (opposite angle, close-up or high wide), by cutting in on a detail whose position you control, or by leading in from neutral scenery and letting the subject enter (Schnitzer).
 
@@ -338,7 +328,7 @@ end
 if not pcall(start) then finish() end
 ```
 
-Test each, and after each check you can walk, the camera follows you and the HUD is back: watch to the end; press Skip as soon as it shows; reset mid-scene (Esc, Reset); rename `IntroCamera` (the scene must simply not play); a phone in the device emulator (Skip clear of the notch); Reduce Motion on (the camera holds the end framing). It plays on every join, which suits testing; for first join only, the server saves a "seen" flag in the profile it already keeps (§8) and the script skips when it is set. Change the numbers at the top and where the marks sit; nothing else needs editing. Left for later: hold-to-skip on keyboard and gamepad (§8), letterbox, subtitles.
+Test each, and after each check you can walk, the camera follows you and the HUD is back: watch to the end; press Skip as soon as it shows; reset mid-scene (Esc, Reset); rename `IntroCamera` (the scene must simply not play); a phone in the Device Simulator (Skip clear of the notch); Reduce Motion on (the camera holds the end framing). It plays on every join, which suits testing; for first join only, the server saves a "seen" flag in the profile it already keeps (§8) and the script skips when it is set. Change the numbers at the top and where the marks sit; nothing else needs editing. Left for later: hold-to-skip on keyboard and gamepad (§8), letterbox, subtitles.
 
 ### Timeline runner
 

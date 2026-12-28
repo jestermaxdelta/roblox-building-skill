@@ -18,15 +18,7 @@ Terms: a *remote* is a RemoteEvent, UnreliableRemoteEvent or RemoteFunction. A *
 
 Related: gameplay-systems-cookbook.md lists the exploit surface of each gameplay system (wallet, shop, trading, combat, codes); physics-and-vehicles.md covers movement and vehicle validation; data-and-purchases.md covers dupes and receipts.
 
-## Fast routes
-
-For a common task, read only these sections, in this order; the last one is the gate to pass. §N is the section numbered N in that file; quoted names are exact headings (trailing `[tags]` omitted).
-
-| Task | Read |
-|---|---|
-| Is it secure? (remotes) | "Remote review procedure", "Level-up audit: how to check an existing game", "Validation layers (cheapest first; reject silently)", "Remote guard and rate limiter (server-only module)", "Threat model: what an exploiting client can always do", "Threat modelling: procedure and walkthroughs by system", "Review gate" (about 310 lines) |
-| Speed, fly, teleport exploits | "Movement and combat checks", "Detection, honeypots and consequences", "Threat model: what an exploiting client can always do", "Exploit landscape, late 2026", "Server authority mode"; `physics-and-vehicles.md` §11; `community-moderation-safety.md` §7, §9; this file "Review gate" (about 167 lines) |
-| Backdoor or hijacked account | "Backdoors, plugins and team hygiene", "Level-up audit: how to check an existing game", "Ownership, access control and third-party code", "HttpService and secrets"; `community-moderation-safety.md` §15; this file "Review gate" (about 178 lines) |
+Which sections to read for a task, with line numbers: `skills/security-data/SKILL.md`.
 
 ## The three remote types
 
@@ -135,108 +127,33 @@ Rate limiting: token bucket with capacity for bursts (a button humans press 5 ti
 
 ## Remote guard and rate limiter (server-only module)
 
-```lua
---!strict
--- ServerScriptService/Server/Net/RemoteGuard.luau  (never replicate this)
-local Players = game:GetService("Players")
-
-type Bucket = { tokens: number, updatedAt: number }
-local RateLimiter = {}
-RateLimiter.__index = RateLimiter
-export type RateLimiter = typeof(setmetatable({} :: { capacity: number, refillPerSecond: number, buckets: { [Player]: Bucket } }, RateLimiter))
-
-function RateLimiter.new(capacity: number, refillPerSecond: number): RateLimiter
-	local self = setmetatable({ capacity = capacity, refillPerSecond = refillPerSecond, buckets = {} }, RateLimiter)
-	Players.PlayerRemoving:Connect(function(player) self.buckets[player] = nil end) -- one limiter per remote, created once at boot
-	return self
-end
-
-function RateLimiter.allow(self: RateLimiter, player: Player, cost: number?): boolean
-	local now = os.clock()
-	local bucket = self.buckets[player]
-	if bucket == nil then bucket = { tokens = self.capacity, updatedAt = now }; self.buckets[player] = bucket end
-	bucket.tokens = math.min(self.capacity, bucket.tokens + (now - bucket.updatedAt) * self.refillPerSecond)
-	bucket.updatedAt = now
-	local price = cost or 1
-	if bucket.tokens < price then return false end
-	bucket.tokens -= price
-	return true
-end
-
-local Check = {}
-function Check.finiteNumber(value: unknown, min: number, max: number): boolean
-	if type(value) ~= "number" then return false end
-	if value ~= value or value == math.huge or value == -math.huge then return false end -- NaN fails every comparison
-	return value >= min and value <= max
-end
-function Check.integer(value: unknown, min: number, max: number): boolean
-	return Check.finiteNumber(value, min, max) and (value :: number) % 1 == 0
-end
-function Check.string(value: unknown, maxLength: number): boolean
-	return type(value) == "string" and #value <= maxLength and utf8.len(value) ~= nil
-end
-function Check.oneOf(value: unknown, allowed: { [string]: any }): boolean
-	return type(value) == "string" and allowed[value] ~= nil
-end
-function Check.vector3(value: unknown, maxMagnitude: number): boolean
-	if typeof(value) ~= "Vector3" then return false end
-	local v = value :: Vector3
-	return Check.finiteNumber(v.X, -maxMagnitude, maxMagnitude) and Check.finiteNumber(v.Y, -maxMagnitude, maxMagnitude) and Check.finiteNumber(v.Z, -maxMagnitude, maxMagnitude)
-end
-function Check.instanceIn(value: unknown, className: string, ancestor: Instance): boolean
-	return typeof(value) == "Instance" and (value :: Instance):IsA(className) and (value :: Instance):IsDescendantOf(ancestor)
-end
-
-export type GuardOptions = { name: string, limiter: RateLimiter, argCount: number, validate: (player: Player, ...unknown) -> boolean }
-
-local VIOLATION_LOG_THRESHOLD = 20
-local violations: { [Player]: number } = {}
-Players.PlayerRemoving:Connect(function(player) violations[player] = nil end)
-
-local function recordViolation(player: Player, remoteName: string, reason: string)
-	local count = (violations[player] or 0) + 1
-	violations[player] = count
-	if count == VIOLATION_LOG_THRESHOLD then
-		warn(`[RemoteGuard] {player.UserId} reached {count} violations (latest: {remoteName}/{reason})`) -- feed detection; do not kick on this alone
-	end
-end
-
-local RemoteGuard = { RateLimiter = RateLimiter, Check = Check }
-
-function RemoteGuard.connect(remote: RemoteEvent | UnreliableRemoteEvent, options: GuardOptions, handler: (player: Player, ...any) -> ()): RBXScriptConnection
-	return remote.OnServerEvent:Connect(function(player: Player, ...: unknown)
-		if player.Parent ~= Players then return end -- queued event from a player who already left: would re-create their bucket for good
-		if not options.limiter:allow(player) then recordViolation(player, options.name, "rate"); return end
-		if select("#", ...) ~= options.argCount then recordViolation(player, options.name, "argCount"); return end
-		local ok, valid = pcall(options.validate, player, ...)
-		if not ok or valid ~= true then recordViolation(player, options.name, "invalid"); return end
-		handler(player, ...) -- nothing above yields; a handler that yields takes a busy lock first (usage below)
-	end)
-end
-
-return RemoteGuard
-```
+Copy `kit/server/RemoteGuard.luau` into ServerScriptService (never replicate it). `RemoteGuard.connect` runs layers 1, 3, 4 and 5 and a per-player busy lock before the handler; the handler does 2 and 6 from server data. `RemoteGuard.Check` has `number`, `integer`, `string`, `key`, `instance` and `near`; NaN and infinity fail all number checks. Refusals are counted and logged, never a kick.
 
 Usage for a soft-currency purchase (price and ownership come from server data only):
 
 ```lua
--- fragment (unexecuted sketch)
-local busy: { [Player]: true } = {}
-RemoteGuard.connect(ReplicatedStorage.Remotes.PurchaseItem, {
-	name = "PurchaseItem",
-	limiter = RemoteGuard.RateLimiter.new(5, 1), -- burst 5, then 1 per second
-	argCount = 1,
-	validate = function(_player, itemId) return RemoteGuard.Check.oneOf(itemId, Items) end,
+-- fragment
+RemoteGuard.connect(Remotes.PurchaseItem, {
+	burst = 5,
+	perSecond = 1,
+	args = 1,
+	validate = function(_, itemId)
+		return RemoteGuard.Check.key(itemId, Items)
+	end,
 }, function(player, itemId: string)
-	if busy[player] then return end
-	busy[player] = true
-	local ok, err = pcall(ShopService.Buy, ShopService, player, itemId)
-	busy[player] = nil -- reached on every path because of the pcall
-	if not ok then warn(`[Shop] {player.UserId} {itemId}: {err}`) end
+	DataService.update(player, function(data)
+		local price = Items[itemId].price
+		if data.Owned[itemId] or data.Coins < price then
+			return false
+		end
+		data.Coins -= price
+		data.Owned[itemId] = true
+		return true
+	end)
 end)
 ```
 
-Clear `busy` on `PlayerRemoving` too. A `RemoteFunction` gets the same steps inside `OnServerInvoke` and returns `{ ok = false }` on rejection.
+A `RemoteFunction` gets the same steps inside `OnServerInvoke` and returns `{ ok = false }` on rejection.
 
 ## Remote review procedure
 

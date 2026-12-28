@@ -236,111 +236,25 @@ What the server machine guarantees `[lihfolk]`:
 | Joined a friend | `Player.FollowUserId ~= 0` | No hard gate; steps run beside co-play and social steps complete themselves |
 | Lapsed | Profile last-seen over about 14 days; `AnalyticsService:GetPlayerSegmentsAsync` gives coarse new/active/lapsed/reactivated buckets, `HasData` false when unavailable `[official]` `[VS]` | A recap panel: one line per system added since, the current goal, optional replay. Never the tutorial again. House rule: payer buckets never change difficulty, odds or prices |
 
+Copy `kit/server/Onboarding.luau`. It keeps the saved step id and progress, publishes the goal as one `Goal` attribute (drawn by `Kit.goalBar`), logs each step once to the onboarding funnel, resumes on rejoin, pays each step once, and lets saves older than the tutorial skip it.
+
 ```lua
---!strict
--- Unexecuted sketch. Server module: steps as data, progress saved by step id, each step logged once, skip pays the rest.
-local AnalyticsService = game:GetService("AnalyticsService")
-local HttpService = game:GetService("HttpService")
-
-export type Step = {
-	id: string, -- permanent; never reused for a different step
-	objective: string, -- 8 words or fewer; {TOKENS} resolve per device on the client
-	signal: string, -- sent by the server system that knows it happened
-	goal: number,
-	hintAfter: number?, -- seconds without progress before the pointer appears
-	reveal: { string }?, -- HUD keys shown when this step starts
-	topUpTo: number?, -- balance guaranteed before this step, so its purchase is affordable
-}
-export type Saved = { stepId: string?, progress: number?, done: boolean? }
-type State = { index: number, progress: number }
-
-local FIELD1 = Enum.AnalyticsCustomFieldKeys.CustomField01.Name
-local STEPS: { Step } = {
-	{ id = "collect", objective = "Collect 5 boxes", signal = "Collected", goal = 5 },
-	{ id = "sell", objective = "Sell at the green pad", signal = "Sold", goal = 1, hintAfter = 8 },
-	{ id = "upgrade", objective = "{TAP} UPGRADE", signal = "Upgraded", goal = 1, reveal = { "UpgradeButton" }, topUpTo = 40 },
-}
-local RENAMED: { [string]: string } = {} -- removed step id -> nearest current step id
-local states: { [Player]: State } = {}
-local Tutorial = {}
-
-local function publish(player: Player, state: State)
-	local step = STEPS[state.index]
-	player:SetAttribute("Tutorial", HttpService:JSONEncode({
-		id = if step then step.id else "done",
-		objective = if step then step.objective else "",
-		progress = state.progress,
-		goal = if step then step.goal else 0,
-		hintAfter = if step then step.hintAfter else nil,
-		reveal = if step then step.reveal else nil,
-	}))
-end
-
--- Call only after the profile loaded. On a failed load do not call: a paused tutorial beats a reset one.
-function Tutorial.attach(player: Player, saved: Saved?)
-	local state: State = { index = 1, progress = 0 }
-	if saved and saved.done then
-		state.index = #STEPS + 1
-	elseif saved and saved.stepId then
-		local id = RENAMED[saved.stepId] or saved.stepId
-		state.index = #STEPS + 1 -- unknown id (removed step missing from RENAMED): finished, never a restart
-		for index, step in STEPS do
-			if step.id == id then
-				state.index, state.progress = index, saved.progress or 0
-				break
-			end
-		end
-	end
-	states[player] = state
-	if state.index == 1 then
-		AnalyticsService:LogOnboardingFunnelStepEvent(player, 1, "Spawned") -- repeats count once
-	end
-	publish(player, state)
-end
-
--- Gameplay systems call this; the client never does. Returns the step just completed so the caller pays it and saves.
-function Tutorial.signal(player: Player, signal: string, amount: number): Step?
-	local state = states[player]
-	local step = if state then STEPS[state.index] else nil
-	if state == nil or step == nil or step.signal ~= signal then
-		return nil
-	end
-	state.progress = math.min(step.goal, state.progress + amount)
-	local finished = state.progress >= step.goal
-	if finished then
-		state.index += 1
-		state.progress = 0
-		AnalyticsService:LogOnboardingFunnelStepEvent(player, state.index, step.id)
-	end
-	publish(player, state)
-	return if finished then step else nil
-end
-
--- Returns the steps not yet paid; the caller grants their rewards once, reveals the HUD and saves.
-function Tutorial.skip(player: Player): { Step }
-	local state = states[player]
-	local unpaid: { Step } = {}
-	if state == nil or state.index > #STEPS then
-		return unpaid
-	end
-	AnalyticsService:LogCustomEvent(player, "TutorialSkip", 1, { [FIELD1] = STEPS[state.index].id })
-	table.move(STEPS, state.index, #STEPS, 1, unpaid)
-	state.index, state.progress = #STEPS + 1, 0
-	publish(player, state)
-	return unpaid
-end
-
-function Tutorial.snapshot(player: Player): Saved
-	local state = states[player]
-	local step = if state then STEPS[state.index] else nil
-	return { stepId = if step then step.id else nil, progress = if state then state.progress else 0, done = state ~= nil and step == nil }
-end
-
-function Tutorial.detach(player: Player)
-	states[player] = nil
-end
-return Tutorial
+-- fragment: steps are data; the server system that knows it happened sends the signal
+Onboarding.start({
+	data = DataService,
+	steps = {
+		{ id = "collect", text = "Collect 5 boxes", signal = "Collected", count = 5 }, -- ids are permanent
+		{ id = "sell", text = "Sell at the green pad", signal = "Sold", count = 1, reward = "+40 coins", grant = payFirstSale },
+		{ id = "upgrade", text = "Upgrade your belt", signal = "Upgraded", count = 1 },
+	},
+	isVeteran = function(data) return data.Cash > 0 end,
+	onDone = function(player, data) Onboarding.setGoal(player, nextGoal(data)) end, -- the bar never goes empty
+})
+Onboarding.signal(player, "Collected", 1)
+Onboarding.skip(player) -- pays the rest once, logs `TutorialSkip`
 ```
+
+What stays yours: hints (show the pointer after the step's silent time, §4), revealing HUD parts, and a top-up so the step's purchase is affordable.
 
 ## 9. Funnel: instrument, then read
 

@@ -83,7 +83,7 @@ Shipping changes to a live game
 
 - [ ] The core loop is playable end to end with placeholder-free visuals from the Blender blockout kit or inside a throwaway place (HR: no primitive greybox ships).
 - [ ] Five strangers playtested; the Kill/Keep decision is recorded with the evidence.
-- [ ] Architecture skeleton exists: single server and client entries, DataService with ProfileStore, RemoteGuard, ReceiptService, analytics stubs.
+- [ ] Architecture skeleton exists: single server and client entries, the kit's DataService with ProfileStore, RemoteGuard and ReceiptService (`kit/README.md`), analytics stubs.
 - [ ] Performance smoke test on one low-end Android phone.
 
 ## Gate 2: engineering review (run before every release)
