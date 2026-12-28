@@ -11,6 +11,7 @@ export type Step = {
 	count: number, -- how many times
 	reward: string?, -- shown beside the goal, for example "+50 coins"
 	grant: ((player: Player, data: any) -> ())?, -- paid once when the step completes; must not yield
+	already: ((data: any) -> boolean)?, -- true when they did it before the step came up, for example bought the hammer early
 }
 export type Goal = { text: string, progress: number, count: number, reward: string? }
 
@@ -66,16 +67,20 @@ function Onboarding.signal(player: Player, signal: string, amount: number?)
 		publish(player, state)
 		return
 	end
-	local nextStep = steps[index + 1]
-	state.Progress = 0
-	state.Step = if nextStep then nextStep.id else "done"
-	state.Done = nextStep == nil
-	if step.grant then
-		step.grant(player, data)
-	end
-	task.spawn(function() -- step 1 is the join, so finishing the first step is funnel step 2
-		pcall(AnalyticsService.LogOnboardingFunnelStepEvent, AnalyticsService, player, index + 1, step.id)
-	end)
+	repeat -- one completed step, plus any after it that the player already did
+		local current, position = step, index
+		index += 1
+		step = steps[index]
+		state.Progress = 0
+		state.Step = if step then step.id else "done"
+		state.Done = step == nil
+		if current.grant then
+			current.grant(player, data)
+		end
+		task.spawn(function() -- step 1 is the join, so finishing the first step is funnel step 2
+			pcall(AnalyticsService.LogOnboardingFunnelStepEvent, AnalyticsService, player, position + 1, current.id)
+		end)
+	until step == nil or step.already == nil or not step.already(data)
 	publish(player, state)
 	if state.Done and finished then
 		task.spawn(finished, player, data)

@@ -43,6 +43,9 @@ Onboarding.start({
 			grant = function(_, data)
 				data.Coins += 50
 			end,
+			already = function(data)
+				return data.HasHammer == true
+			end,
 		},
 	},
 	isVeteran = function(data)
@@ -290,6 +293,11 @@ check(
 	"a rich imported save skips the tutorial, a new player does not",
 	Onboarding.isDone(b) and table.find(done, 3) == nil
 )
+local early = M.join(87)
+M.run(1)
+DataService.get(early).HasHammer = true
+Onboarding.signal(early, "Smashed", 3)
+check("a step they already did is passed and paid", Onboarding.isDone(early) and DataService.get(early).Coins == 50)
 local s = M.join(88)
 M.run(1)
 Onboarding.skip(s)

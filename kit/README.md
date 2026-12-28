@@ -41,7 +41,7 @@ No Rojo: create ModuleScripts with the same names through the Studio MCP and pas
 | Passes | `start{ passes = { Name = id }, data = DataService, onChanged? = function(player, name, owned) }` · `has(player, name)` · `prompt(player, name)` → false when id is 0 or already owned · gifted: `data.Entitlements[name] = true` · attribute `Pass_<name>` |
 | Boosts | `start(DataService)` · `add(player, data, id, seconds)` · `canAdd(player, id, seconds)`: check before prompting anything that contains the boost, packs included · `multiplier(player, id, factor)` → factor or 1 · `remaining(player, id)` · attribute `Boost_<id>` = server time it ends |
 | OfferGate | `start{ data = DataService, send = function(player, offerId), eligible? = function(player, offerId, data), rules? }` · `win(player)` · `request(player, offerId)` · `dismissed(player, offerId)` · `setBusy(player, reason, boolean)`; asked while busy, the offer shows when the panel closes |
-| Onboarding | `start{ data = DataService, steps = { { id, text, signal, count, reward?, grant?* } }, isVeteran? = function(data), onDone? = function(player, data) }` · `signal(player, name, amount?)` · `skip(player)` · `isDone(player)` · `setGoal(player, { text, progress, count, reward? })` |
+| Onboarding | `start{ data = DataService, steps = { { id, text, signal, count, reward?, grant?*, already? = function(data) } }, isVeteran? = function(data), onDone? = function(player, data) }` · `signal(player, name, amount?)` · `skip(player)` · `isDone(player)` · `setGoal(player, { text, progress, count, reward? })` |
 | Policy | `start()` · `canUsePaidRandom(player)` · attribute `PaidRandom`: nil while asking, then true or false |
 | RemoteGuard | `connect(remoteEvent, { burst, perSecond, args, validate?* }, function(player, ...))` · `Check.number(v, min, max)`, `.integer(v, min, max)`, `.string(v, maxLength)`, `.key(v, table)`, `.instance(v, className, ancestor)`, `.near(player, position, studs)` |
 | LiveConfig | `start{ key = default }` · `get(key)`: read it where it is used |
@@ -85,7 +85,9 @@ Onboarding.start({
 	data = DataService,
 	steps = {
 		{ id = "first_hit", text = "Smash a slime", signal = "Smashed", count = 1, reward = "+5 coins" },
-		{ id = "first_upgrade", text = "Buy the Stone Hammer", signal = "Upgraded", count = 1, reward = "3x power" },
+		{ id = "first_upgrade", text = "Buy the Stone Hammer", signal = "Upgraded", count = 1, reward = "3x power", already = function(data)
+			return data.Owned.stone == true
+		end },
 	},
 	isVeteran = function(data) -- saves from before the tutorial
 		return data.Coins > 0
@@ -152,13 +154,24 @@ DataService.start({
 })
 ```
 
-**Moving a live game to DataService.** The old store is never written, so its data stays as a backup. Tell the owner two things: restart all servers right after publishing (an old server still saves to the old store), and progress made after the switch is not in the old store if they roll back. In Studio, saves are mocked and the import is skipped, so test a rejoin and an old save in a private published copy. If the old game let clients set their own coins, set `MaxLegitCoins` to what the best honest player could have earned (best income per hour × most hours played), not to a round big number, log each save it caps, and tell the owner the rule.
+**Moving a live game to DataService.** The old store is never written, so its data stays as a backup. Tell the owner two things: restart all servers right after publishing (an old server still saves to the old store), and progress made after the switch is not in the old store if they roll back. In Studio, saves are mocked and the import is skipped, so test a rejoin and an old save in a private published copy. If the old game let clients set their own coins, set `MaxLegitCoins` to what the best honest player could have earned (best income per hour × most hours played), not to a round big number, log each save it caps, and tell the owner the rule. `convert` keeps everything a player may have paid for: duplicates become their price in coins, and items that may have come through a hole you are closing stay and are reported to the owner.
 
 **Where a value lives.** `DataService.get(player)` for one read, `DataService.update` for every check-and-change, attributes for what the client shows. Remotes for anything the player asks for. Never hold `data` across a yield.
 
 **What every paid grant needs.** It gives something to every buyer: when they already own the item inside, give its worth in coins instead. Anything sold earlier that never granted gets a make-good list (user ids the owner pastes from the sales page) and a one-time grant in `onLoaded`.
 
 **Test your wiring.** Put rules (prices, rolls, rewards, what a kill pays) in plain modules that take `data` and config and touch no services; `luau` or `lune` runs those directly. For the rest `tests/mock.luau` stands in for the server: `M.join(userId)`, `M.run(seconds)` of virtual time, `M.leave(player)`; `../scripts/check_kit.py` shows how the modules are loaded onto it.
+
+**Check types without Studio** (no need to search the disk for a definitions file):
+
+```sh
+TMP_DIR=$(mktemp -d)
+curl -fsSL https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/1.70.1/scripts/globalTypes.d.luau -o "$TMP_DIR/globalTypes.d.luau"
+rojo sourcemap default.project.json -o "$TMP_DIR/sourcemap.json"
+luau-lsp analyze --definitions="$TMP_DIR/globalTypes.d.luau" --sourcemap="$TMP_DIR/sourcemap.json" --ignore="**/ProfileStore.luau" src
+```
+
+With Rokit, `lune` and `luau-lsp` run only inside a folder whose `rokit.toml` lists them. A test that loops forever needs a time limit and an explicit exit.
 
 ## Wire the client
 
