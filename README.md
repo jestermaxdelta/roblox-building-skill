@@ -1,153 +1,146 @@
-<p align="center"><img src="assets/hero.jpg" alt="Roblox Game Design Skill for Claude Code: plan, build, monetize, optimize and launch Roblox games. Shown with four of its bundled reference sheets." width="100%"></p>
+# Roblox Game Design Skill
 
-# Roblox Game Design Skill for Claude Code and Codex
+Free guides that help Claude Code and Codex design, build and fix Roblox games. Say what you want to make or what is going wrong. The agent opens the guide for that job, looks at your game and starts on the work.
 
-A free [Claude Code](https://claude.com/claude-code) plugin that helps you make a better Roblox game: what to build, how to design it, how to write it in Luau, what to sell, and how to get it seen. It works through Roblox Studio (with the Studio MCP server), Blender and Figma, for a first game or a live one. It also installs in [Codex](#other-agents).
+[Install](#install) · [What you can ask](#what-you-can-ask) · [A real example](#a-real-example) · [Read the guides online](https://jestermaxdelta.github.io/roblox-building-skill/)
 
-Most Roblox skills teach an agent the API. This one also teaches it **game design**: [24 genre playbooks](#genre-playbooks), [28 teardowns of hit games](references/case-studies-teardowns.md), dated market data, and [pictures of what good looks like](references/visual-library/reference-sheets.md).
+<p align="center">
+  <a href="assets/reference/09-template-vs-designed.png"><img src="assets/readme/daily-rewards.png" width="838" alt="The same daily rewards menu drawn twice. Left: grey default boxes. Right: a designed panel with a green header, today's reward highlighted and one large claim button."></a><br>
+  <sub>Part of a drawing the skill looks at before it designs a menu. <a href="assets/reference/09-template-vs-designed.png">The full sheet</a> lists what changed at each number.</sub>
+</p>
 
-**Market data last measured: 28 December 2026.** [Read the scan](references/market-scan-2026-12.md) · [Download the top 100 as CSV](assets/data/roblox-top-100-2026-12-28.csv)
+## What you can ask
+
+Use your own words. Each line below has its own skill.
+
+| You say | What it does |
+| --- | --- |
+| "What should I build next?" | [Picks a genre](SKILL.md) from what is popular and what is crowded |
+| "Review my game" | [`level-up`](skills/level-up/SKILL.md): scores ten areas and ranks the fixes |
+| "Nobody comes back after day one" | [`retention`](skills/retention/SKILL.md): the first minute, quests and events |
+| "What should I sell?" | [`monetization`](skills/monetization/SKILL.md): products, prices, the shop and purchase code |
+| "My shop breaks on phones" | [`ui`](skills/ui/SKILL.md): a redesign, small phones first |
+| "Combat feels flat" | [`vfx-and-audio`](skills/vfx-and-audio/SKILL.md): effects, hit timing, camera shake and sound |
+| "Make a boss intro" | [`cinematics`](skills/cinematics/SKILL.md): a short scene players can skip |
+| "My map feels empty" | [`world-and-lighting`](skills/world-and-lighting/SKILL.md): art direction, layout, landmarks and light |
+| "Export this Blender model" | [`models-and-animation`](skills/models-and-animation/SKILL.md): collision, rigs and animation |
+| "Add pets and trading" | [`systems`](skills/systems/SKILL.md): Luau code, checked and saved by the server |
+| "It works in Studio but not live" | [`debug`](skills/debug/SKILL.md): finds the cause, fixes it, leaves a test |
+| "It lags on phones" | [`performance`](skills/performance/SKILL.md): measures, fixes the biggest cost, measures again |
+| "Players duped items" | [`security-data`](skills/security-data/SKILL.md): remotes, saves and purchases |
+| "Nobody plays it" | [`growth`](skills/growth/SKILL.md): thumbnail, title, ads and launch |
+
+Roblox is changing several things from January to May 2027 that can break a live game. [See the dates](references/roblox-changes-2027.md), or ask: "Check my scripts against the Roblox changes coming in 2027. Report only, do not edit."
 
 ## Install
 
-In Claude Code, run these one at a time:
+### Claude Code
+
+You need [Claude Code](https://claude.com/claude-code) and [Git](https://git-scm.com/downloads). Open Claude Code in your game's folder and type these there, one at a time.
+
+**1. Add this repository.** It answers `Successfully added marketplace: roblox-game-design`.
 
 ```text
 /plugin marketplace add jestermaxdelta/roblox-building-skill
+```
+
+**2. Install the plugin.**
+
+```text
 /plugin install roblox-dev@roblox-game-design
+```
+
+**3. Load it.**
+
+```text
 /reload-plugins
 ```
 
-To check that it worked, type `/roblox-dev:level-up`. It should appear in the list.
+**4. Check it.** Type `/roblox-dev:` and the skills appear, `/roblox-dev:retention` among them. Now ask your question.
 
 <details>
-<summary>Other ways to install</summary>
+<summary>Two other ways (use only one)</summary>
 
-One command, in Claude Code 2.1.275 or later:
+One command, in Claude Code 2.1.275 or newer:
 
 ```text
 /plugin install roblox-dev --marketplace jestermaxdelta/roblox-building-skill
 ```
 
-As a single standalone skill (then restart Claude Code):
+A plain copy in your skills folder. Restart Claude Code afterwards:
 
 ```bash
 git clone https://github.com/jestermaxdelta/roblox-building-skill.git ~/.claude/skills/roblox-game-design
 ```
 
-Use one method, not several. To update the plugin: `/plugin marketplace update roblox-game-design`, then `/reload-plugins`.
-
 </details>
 
-### Other agents
+### Codex
 
-For Codex, run this in your game's folder:
+You need [Codex](https://developers.openai.com/codex/cli), [Git](https://git-scm.com/downloads) and [Node.js](https://nodejs.org/) 22.20 or newer.
+
+**1. Open a terminal in your game's folder** and run this. If npm asks to install `skills`, press `y`.
 
 ```bash
-npx skills add jestermaxdelta/roblox-building-skill -a codex
+npx skills add jestermaxdelta/roblox-building-skill -a codex -y
 ```
 
-Codex CLI 0.180.0 then lists all 14 skills. Leave out `--full-depth`, which creates duplicates. The same installer supports Cursor and others, but we have only tested Codex.
+It ends with `Installed 1 skill`. The other 13 are inside that one.
 
-## Try it
+**2. Start Codex in the same folder.**
 
-Open your game's folder in Claude Code and describe the problem in your own words. The matching skill loads by itself.
+**3. Check it.** Type `$` and look for the names that start with `roblox-dev:`. Now ask your question.
 
-> Players leave before finishing the tutorial. Review the first minute without editing anything, and suggest one change I can measure.
+### Connect Roblox Studio
 
-| Say something like | Skill |
-|---|---|
-| "Review my game and make it better" | [`level-up`](skills/level-up/SKILL.md) |
-| "Nobody comes back after the first day" | [`retention`](skills/retention/SKILL.md) |
-| "What should I sell, and for how much?" | [`monetization`](skills/monetization/SKILL.md) |
-| "My shop looks generic and breaks on phones" | [`ui`](skills/ui/SKILL.md) |
-| "Combat feels flat" | [`vfx-and-audio`](skills/vfx-and-audio/SKILL.md) |
-| "Make a boss intro" | [`cinematics`](skills/cinematics/SKILL.md) |
-| "My map feels empty" | [`world-and-lighting`](skills/world-and-lighting/SKILL.md) |
-| "Export this Blender model with collision" | [`models-and-animation`](skills/models-and-animation/SKILL.md) |
-| "Add pets, trading or a round system" | [`systems`](skills/systems/SKILL.md) |
-| "It works in Studio but not live" | [`debug`](skills/debug/SKILL.md) |
-| "It lags on phones" | [`performance`](skills/performance/SKILL.md) |
-| "Players duped items" | [`security-data`](skills/security-data/SKILL.md) |
-| "Nobody plays it. Make a thumbnail" | [`growth`](skills/growth/SKILL.md) |
-| "I want to make a game. What should I build?" | [the main skill](SKILL.md) |
+Skip this if your scripts are files in the folder, for example with Rojo. Otherwise the agent needs this to see your game:
+
+1. In Studio, open **Assistant**, then **… → Manage MCP Servers**.
+2. Turn on **Enable Studio as MCP server**.
+3. Under **Quick connect**, turn on Claude Code or Codex CLI, then restart it. Studio shows a green light when it is connected.
+
+The agent can then change any place you can open in Studio, so start with a copy of a live game. [Roblox's instructions](https://create.roblox.com/docs/studio/mcp)
 
 <details>
-<summary>What an answer looks like</summary>
+<summary>Update or remove it</summary>
 
-An illustration of the format. The game and its numbers are made up.
-
-> **Finding 1 of 3: the first reward comes too late.** `TutorialService` waits for three text boxes before it enables the pickaxe (lines 41–78). Your numbers: 38% leave before `FirstOre`.
->
-> **Cause.** Reading comes before doing. The guide's target is a first reward inside 30 seconds; yours is at about 70.
->
-> **Change.** Spawn the player facing a glowing rock with the pickaxe in hand. Move text boxes 2 and 3 to the moment each system is first used.
->
-> **How you will know.** Compare `Spawned → FirstOre` for a week behind a Config flag. If it does not rise by 10 points, revert it.
->
-> **Not checked.** I read the scripts but did not playtest on a phone.
+| | Claude Code | Codex |
+| --- | --- | --- |
+| Update | `/plugin marketplace update roblox-game-design`, then `/reload-plugins` | `npx skills update -p` |
+| Remove | `/plugin uninstall roblox-dev@roblox-game-design` | `npx skills remove roblox-game-design` |
 
 </details>
 
-## What is trending on Roblox (December 2026)
+## A real example
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/kept-2026-12-28-dark.svg">
-  <img src="assets/charts/kept-2026-12-28-light.svg" alt="Bar chart of players on 28 December 2026 compared with 26 November. Established games stood at a median 1.6 times their November level, November's format games at 0.37 times." width="100%">
-</picture>
+> Players leave before they finish my Roblox game's tutorial. What do I fix first?
 
-- **A turn-based RPG is number one.** Anime Pixel Legends had 1.07M players online, seven weeks after it was created.
-- **Do it by hand, then carry it home** is rising: Chop a Tree and Grow an Egg holds 199K, and 36 of 40 similar search results have under 1K.
-- **Throwing things for distance is fading.** Throw Food For Animals fell from 168K to 9.5K in a month.
-- **No game built around Christmas passed 10K.** Winter belonged to updates of games people already played.
+We asked Claude Code this on 28 December 2026, with no game files to look at. It opened `retention`, read the [tutorial guide](references/tutorial-and-onboarding.md) and said to log every tutorial step before changing anything. The guide's next steps, word for word:
 
-[The full scan](references/market-scan-2026-12.md) has the format table, what the new hits charge, 14 thumbnail rules, a gap ranking and eight original game ideas. Take your own snapshot, or see what each game kept since ours:
+> 4\. **Pick one step:** the earliest that loses twice its neighbours. […]
+>
+> 6\. **Choose the cheapest fix that could work,** in this order: delete the step; move it later; make the target visible (icon over it, move it into the line of sight); rewrite the words; add a timed hint; rebuild the step. […]
 
-```bash
-python scripts/market/snapshot.py --compare assets/data/roblox-top-100-2026-12-28.csv
-```
+The guide also has a timed plan to compare your game with:
 
-## Roblox changes that can break your game in early 2027
-
-Client-side character deletion stops on 12 January, `ProductId` turns into 0 for passes on 21 January, players can join behind an ad from 15 February, and every R15 avatar gets new joints on 18 February. [Dates, six searches and the fix for each](references/roblox-changes-2027.md), or ask:
-
-> Check my scripts against the Roblox changes coming in 2027. Report only, do not edit.
-
-## Genre playbooks
-
-Each has a core loop with timings, the first five minutes, economy shape, systems in build order, what to sell, common failures and a checklist for a live game.
-
-| | | |
-|---|---|---|
-| [Tycoon and management](references/genres/tycoon-and-cozy-management.md) | [Simulator and incremental](references/genres/simulator-incremental.md) | [Pet collecting](references/genres/pet-collection-hatching.md) |
-| [Hero collector RPG](references/genres/hero-collector-rpg.md) (new) | [RPG and dungeons](references/genres/rpg-dungeon.md) | [Fighting and battlegrounds](references/genres/fighting-battlegrounds.md) |
-| [Horror and co-op escape](references/genres/horror-coop-escape.md) | [One versus all](references/genres/one-vs-all.md) (new) | [Social deduction](references/genres/social-deduction.md) |
-| [Survival and crafting](references/genres/survival-crafting.md) | [Tower defense](references/genres/tower-defense.md) | [Shooter and PvP](references/genres/shooter-pvp.md) |
-| [Roleplay and life sim](references/genres/social-roleplay.md) | [Fashion and dress-up](references/genres/fashion-dress-up.md) | [Party and minigames](references/genres/party-minigames.md) |
-| [Obby and tower](references/genres/obby-tower.md) | [Racing and driving](references/genres/racing-driving.md) | [Sports](references/genres/sports.md) |
-| [Fishing](references/genres/fishing.md) | [RNG and rolling](references/genres/rng-rolling.md) | [Steal and defend](references/genres/steal-and-defend.md) |
-| [+1 and evolution](references/genres/plus-one-evolution.md) | [Throw for distance](references/genres/throw-for-distance.md) | [Physics sandbox](references/genres/physics-sandbox.md) |
-
-Not sure which one? [How to pick a genre](references/genre-playbooks.md#how-to-pick-a-genre).
-
-## Pictures, not only text
-
-24 original sheets the skill opens before it designs anything, plus notes on about 720 outside references. [See them all](references/visual-library/reference-sheets.md).
-
-| | |
-|---|---|
-| [![A default daily-rewards panel beside a designed one, with each property difference listed](assets/reference/09-template-vs-designed.png)](assets/reference/09-template-vs-designed.png) | [![Anatomy of a first-person Roblox thumbnail, tested at 150 pixels and in greyscale](assets/reference/24-first-person-tile.png)](assets/reference/24-first-person-tile.png) |
+<p align="center">
+  <a href="assets/reference/22-first-ten-minutes-timeline.png"><img src="assets/readme/first-ten-minutes.png" width="838" alt="Timeline of a new player's first ten minutes in eight steps, from arriving to a first longer goal. Each step says what the game does, when it fails and which event to log. The first reward comes within 30 seconds."></a>
+</p>
 
 ## Before you rely on it
 
-- Prices, limits and policies on Roblox change. Facts are dated, and the skill is told to re-check them in the [Creator Hub](https://create.roblox.com/docs).
-- Most Luau examples were reviewed by reading, not by running. Test in a private copy, and test purchases and saved data with test accounts.
-- The skill follows three house rules: models are made in Blender, everything visible is solid, and there is plenty to buy but nothing that blocks play. If your game breaks one, it is listed as a finding, never a refusal.
+- **It edits your game.** When it can reach your scripts or Studio, it makes the top changes itself. It is told to ask before publishing, changing saved data, setting prices, spending money or deleting your work. Add "report only" if you want a list first.
+- **If the wrong skill opens, name the right one:** `/roblox-dev:ui` in Claude Code, `$roblox-dev:ui` in Codex.
+- **It follows three house rules.** Every model is made in Blender. Everything visible is solid. There is plenty to buy, but no popup before ten minutes of play and a first win.
+- **Check before you ship.** Most Luau examples were checked by reading, not by running. Try them in a private copy with test accounts. Prices, limits and player numbers carry a date and get old.
 
-## More
+## Read it yourself
 
-[Website](https://jestermaxdelta.github.io/roblox-building-skill/) · [Full guide](GUIDE.md) · [Every guide by job](references/INDEX.md) · [What changed](CHANGELOG.md) · [Report a wrong or outdated fact](https://github.com/jestermaxdelta/roblox-building-skill/issues/new/choose) · [Contributing](CONTRIBUTING.md) · [Credits and sources](CREDITS.md)
+- [Playbooks for 24 genres](https://jestermaxdelta.github.io/roblox-building-skill/genres/) and [how to pick one](references/genre-playbooks.md#how-to-pick-a-genre)
+- [What was popular on 28 December 2026](references/market-scan-2026-12.md), with the [top 100 as CSV](assets/data/roblox-top-100-2026-12-28.csv)
+- [28 known games taken apart](references/case-studies-teardowns.md)
+- [All 24 drawings](references/visual-library/reference-sheets.md) and the [document templates](templates)
 
-If it helped your game, a star helps other Roblox developers find it.
+[Full guide](GUIDE.md) · [Every guide by job](references/INDEX.md) · [Changes](CHANGELOG.md) · [Report a wrong fact](https://github.com/jestermaxdelta/roblox-building-skill/issues/new/choose) · [Contributing](CONTRIBUTING.md) · [Credits](CREDITS.md)
 
-Independent project, not affiliated with or endorsed by Roblox Corporation, Anthropic, the Blender Foundation or Figma.
+Independent project, not affiliated with Roblox Corporation, Anthropic, OpenAI, the Blender Foundation or Figma.
