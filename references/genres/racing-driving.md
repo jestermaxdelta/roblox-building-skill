@@ -14,8 +14,8 @@ Terms: *network ownership* = which machine simulates an unanchored assembly; *ra
 
 ## Snapshot
 
-- Market position: **steady middle tier, micro-waves on top** (vault, 7 Nov). Driving Empire 33K CCU on 7 Nov and 20K on 26 Nov 2026 at 10:00 UTC (in line with other evergreens that day). The Aug–Sep 2026 scooter and bike micro-wave is over: Kukirin Life about 29K → 2.1K (peak 161K in early Nov), Drive A Kukirin 109K peak → 644 (Rolimons; parallel market pull).
-- Rising since 7 Nov (26 Nov reads): **crash and soft-body physics** (BloxNG [CRASH PHYSICS] 21.2K, created 13 Oct, metal crumples where it is hit, peak 61K, 90.2% approval; Crash Engine 5.6K, created 17 Nov) and **co-op or off-road driving** (Backseat Offroad 7.3K, where one player drives and the other reads the road; Low Range: Offroad 4x4 5.8K; Illegal Bikes 6.0K, created 10 Nov). Damage you can see is the new reason to drive; see `physics-sandbox.md` for the simulation side.
+- Market position (28 Dec 2026, 07:28 UTC): **steady middle tier; the growth is in journeys and jobs**. Driving Empire 20K → 25K since 26 Nov. The co-op road trip is the new reason to get in a vehicle: Road to Area 51 54K (15 Nov; up to 4 per truck), The Last Train 30K, Cross Country 16K, Dead Road: RV Escape 13K; build plan in `survival-crafting.md`. New job drivers: Truck Driver 11.6K (10 Dec), Drive An Uber 11.2K (16 Dec). The autumn scooter wave is over (Kukirin Life 29K → 0.6K).
+- Cooling: soft-body crash sandboxes (BloxNG 21K → 6.9K; Crash Engine 5.6K → 7.4K) and off-road co-op (Backseat Offroad 6.6K; Low Range 5.8K → 2.7K; Illegal Bikes 6.0K → 1.0K). Damage you can see works best as a gag with an end point, as in Crash Down a Hill 27.5K; see `physics-sandbox.md`.
 - LihFolk's teardown of the genre leader `[lihfolk]` `[VS]`: 31.8M favourites (players bookmark car games and return), all-time peak 89.6K on 15 Aug 2026, average session about 16.4 min, 22-player servers, dashboard genre Simulation › Vehicle Sim. Its CCU reading (16.7K on 29 Oct) differs from the vault's because CCU swings 2–3× by hour.
 - Third-party trackers list driving among categories with search demand and thin competition `[community]`.
 - Two families `[lihfolk]`: *racing* (laps, times, positions) and *open-world driving* (cruise, collect, jobs, meets). The open-world model retains better on Roblox: driving is fun alone, cars are a collection, the map is a social space. Pure racing needs full lobbies and scares off newcomers; the common winner is an open world with races as optional activities.
@@ -161,6 +161,7 @@ Closest sections of `references/gameplay-systems-cookbook.md`: §20 Checkpoints 
 
 Accessed 2026-11-10.
 
+- 28 Dec 2026 refresh (accessed 2026-12-28): Roblox explore, games, votes and search endpoints at 07:28–07:45 UTC on a Monday of the holiday week; tracker peaks are RoWatcher's (highest reading since it began following each game). Method, dataset and full source list: `references/market-scan-2026-12.md`.
 - Owner's vault distillation: `references/market-scan-2026-11.md`, `references/market-research-v2-raw.md` (read; 2026-11-07 snapshot).
 - LihFolk Vault V2 (CC BY 4.0, https://github.com/lihfolk-cy/v2-vault): `10 Game Design and Genres/Genre Playbook - Racing and Driving.md`, `43 Genre Systems End to End/Racing Laps and Checkpoints End to End.md`, `60 High-Craft Game Teardowns/Teardown - Driving Empire.md` (read)
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/resources/templates.md (read; Racing template)

@@ -14,8 +14,8 @@ Terms: *TTK* = time to kill; *STK* = shots to kill; *hitscan* = an instant ray r
 
 ## Snapshot
 
-- Market position: **one durable leader, thin middle**. RIVALS 217K CCU on 7 Nov (vault) and 121K on 26 Nov 2026 at 10:00 UTC, still #7 on Top Playing Now: 1v1–5v5 duels, first to 5 rounds, ranked and contracts, money from cosmetics and keys. Duels were a main cluster on the owner's first feed (MVSD 10K → 6.4K). The middle on 26 Nov: Hypershot 14.3K, One Tap 10.5K, Deagle Arena 9.7K.
-- New since 7 Nov (26 Nov reads): **destructible large-team war** (Voxel Wars 19.9K, created 28 Oct: 15v15 on 30-player servers, walls and bases break block by block, tanks, helicopters, killstreaks, map vote after each round; peak 38.8K; 80.6% approval) and a stealth assassination sim (Silent Killer Simulator 5.4K, created 5 Nov). Block-style PvP with Java-edition combat sits in `fighting-battlegrounds.md`. The vault lists RIVALS among durable games: skill play, real depth, weekly updates.
+- Market position (28 Dec 2026, 07:28 UTC): **one durable leader, a middle that is filling**. RIVALS 121K → 153K since 26 Nov and #1 on Top Earning: 1v1–5v5 duels, first to 5 rounds, ranked and contracts, money from cosmetics and keys. The middle: Voxel Wars 19.9K → 36K, One Tap 10.5K → 19.4K, Hypershot 15.6K, MVSD 6.4K → 10.9K, Deagle Arena 8.4K. Shooter was one of the three fastest-growing genres by playtime in Roblox's 2026 Replay `[official]`.
+- New formats: **the gate-runner army** from mobile adverts, now playable: Last Warzone 30K (created 14 Dec; peak 52K; 94% likes; #1 on Up-and-Coming; no other "gate runner" above 10K): walk through ×2 gates, grow a squad, break obstacles, upgrade. **Destructible large-team war** held: Voxel Wars (created 28 Oct; 15v15; a 699 R$ battle pass; 83% likes). Block-style PvP sits in `fighting-battlegrounds.md`. RIVALS shows what lasts: skill play, real depth, weekly updates (vault).
 - Roblox's own genre table calls action "less popular on Roblox than elsewhere" (example: Arsenal) `[official]`; the audience exists but concentrates in a few polished games.
 - One tracker reports D1 22–30% for shooters with traffic `[community]` (no sample or method stated; a weak row in the one benchmark table, `analytics-and-discovery.md` §Benchmarks: never set a target from it).
 - Audience: older, competitive, PC-heavy but increasingly mobile and console; sessions are chains of short matches.
@@ -169,6 +169,7 @@ Closest sections of `references/gameplay-systems-cookbook.md`: §12 Combat, §10
 
 Accessed 2026-11-10.
 
+- 28 Dec 2026 refresh (accessed 2026-12-28): Roblox explore, games, votes and search endpoints at 07:28–07:45 UTC on a Monday of the holiday week; tracker peaks are RoWatcher's (highest reading since it began following each game). Method, dataset and full source list: `references/market-scan-2026-12.md`.
 - Owner's vault distillation: `references/market-scan-2026-11.md`, `references/market-research-v2-raw.md` (read; 2026-11-07 snapshot).
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/projects/server-authority/index.md and `techniques.md` (read)
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/resources/templates.md (read; Laser Tag and FPS System templates)

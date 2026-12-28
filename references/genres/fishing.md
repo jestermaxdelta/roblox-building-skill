@@ -14,11 +14,11 @@ Terms: *bestiary* (index) = the collection log of species caught; *mutation* or 
 
 ## Snapshot
 
-- Market position: **durable, up 55% year on year** (vault, 7 Nov), and the genre that held best into 26 Nov 2026 (10:00 UTC): Fish It 63K → 68K (2.7M peak), Fisch 79K → 56K (510K tracked on a 17 Oct 2026 event; all-time 1.27M on 18 Oct 2025, Rolimons), Net a Fish 14K → 12K, Deep Fishing 4.3K → 5.3K, against a median 0.63× for evergreens that day. A bare "+1 Fishing" had 4 players.
-- Rising inside the genre since 7 Nov: **cast-for-distance fishing**, the throw-for-distance format applied to a rod (cast further, rarer catch, catches earn per second at your base): Fish For Sea Animals 29K (created 31 Oct), Fish for Secret Animals 16.5K (renamed from "Catch Rare Fish" to match the format's title pattern), Cast For Fish! 14K (20 zones, 182 fish, 12 sizes up to a 1-in-125,000 INFINITE) (26 Nov). Their loop and build plan: `throw-for-distance.md`. Regional fishing also charted: River Hunter 13.4K (created 5 Nov), built around a Thai Loy Krathong festival event.
+- Market position (28 Dec 2026, 07:28 UTC): **durable, and the biggest winner of the winter updates**. Since 26 Nov: Fisch 56K → 207K on its Merrylight update (a new winter place to fish, not a reskin; tracker peak 1.27M in December), Fish It 68K → 93K. The small followers emptied: Net a Fish 12K → 0.4K, Deep Fishing 5.3K → 1.8K, River Hunter 13.4K → 4.3K.
+- Rising: **fishing as village life**. Native Southerner, a Thai fishing and farming game, holds 47K (created 8 Nov; peak 104K; 96% likes) on seeds at 9, 19 and 39 R$. **Ice fishing** finally has a game: Deep Ice Fishing 7.6K (created 12 Dec, 96% likes). Over: cast-for-distance fishing (Fish For Sea Animals 29K → 0.1K, Cast For Fish! 14K → 0.6K; Fish for Secret Animals 16.5K → 8.3K); see `throw-for-distance.md`.
 - Two proven shapes `[lihfolk]`: the deeper original (Fisch: hundreds of species, a reel-bar skill minigame, weather, time and seasons; about 91% positive; 20-player servers) and the simplified follower (Fish It: click to charge, click fast to reel, auto-equipped rod, quest arrows, islands close together; about 83% positive; average session about 30 min linked to AFK auto-fish, unverified).
 - The follower grew when the leader stumbled `[lihfolk]`: an expansion that required level 200, added a new currency, weakened old rods and raised the level cap told players their progress was worth less; in-game polls later decided its fate.
-- Open gap (vault): fishing × anomaly or deep-sea horror; still nothing above 2K on 26 Nov (It Hears The Water fell from 1.5K to 36). The vault's shelved co-op anomaly-fishing concept scored 30/35 with a 6–8 week MVP and the longest expected life on its list.
+- Open gap (vault): fishing × anomaly or deep-sea horror; still nothing above 2K on 28 Dec (It Hears The Water has 23 players). The vault's shelved co-op anomaly-fishing concept scored 30/35 with a 6–8 week MVP and the longest expected life on its list.
 - Audience: broad and calm; parallel play where nobody can harm anyone. Dashboard genre: Simulation `[VS]`.
 
 ## Core loop with timings
@@ -154,6 +154,7 @@ Closest sections of `references/gameplay-systems-cookbook.md`: §4 Pets, eggs an
 
 Accessed 2026-11-10.
 
+- 28 Dec 2026 refresh (accessed 2026-12-28): Roblox explore, games, votes and search endpoints at 07:28–07:45 UTC on a Monday of the holiday week; tracker peaks are RoWatcher's (highest reading since it began following each game). Method, dataset and full source list: `references/market-scan-2026-12.md`.
 - Owner's vault distillation: `references/market-scan-2026-11.md`, `references/market-research-v2-raw.md` §Genre deep dives, §Gap analysis (read; 2026-11-07 snapshot).
 - LihFolk Vault V2 (CC BY 4.0, https://github.com/lihfolk-cy/v2-vault): `32 Case Studies of Top Roblox Games/Case Study - Fisch.md`, `59 Viral and Trend Game Teardowns/Teardown - Fish It.md` (read)
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/monetization/paid-random-items.md (read)

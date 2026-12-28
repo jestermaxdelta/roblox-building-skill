@@ -14,11 +14,12 @@ Terms: *tension director* = server logic that decides when threats appear based 
 
 ## Snapshot
 
-- Market position: **strong after Halloween** on 7 Nov (vault), then a post-season fall by 26 Nov 2026 (10:00 UTC): Dandy's World 128K → 57K (after its 1.0 relaunch on 20 Nov took it to a 789K tracker peak; `case-studies-teardowns.md` §2.21), DONT SPLASH 81K → 12K (launched 16 Oct 2026, poolrooms, tense 10-player servers; peak 167K about 5 Nov, 85% approval, 7.5 min average playtime: the liminal sub-wave was a spike), Evade 64K → 35K, Violence District 57K → 35K, Forsaken 42K → 28K (launched Dec 2024, steady roster updates and lore), Sell Fries! [Anomaly] 40K → 6.3K.
-- Rising since 7 Nov (26 Nov reads): **monster-tag and ape horror** with a movement gimmick or a play-the-monster mode: Lethal Ape Experience 18K (a record 31.8K about 22 Nov), Fatal Baboons 10K ("be the monster" update), untitled monkey game 9.5K (created 17 Nov: a legless ape that pushes off floors and walls with its arms to flee). **Cozy-by-day, hunted-by-night** hybrids: Stay the Night 11.9K (furnish a house, survivors pay rent, a beast hunts the street at night). A Malay-language party horror, NIGHT WITH OPAH, reached 82.7K (2.57M favourites) and sat at 24K with 7.6 min sessions: regional audiences can carry a hit.
+- Market position (28 Dec 2026, 07:28 UTC): **rising again**. Since 26 Nov: Dandy's World 57K → 90K, Violence District 35K → 64K, Evade 35K → 59K, Forsaken 28K → 45K, untitled monkey game 9.5K → 24K. "Horror" was the seventh most searched word in Roblox's 2026 Replay, up 24% on the year `[official]`. The liminal spike is over: DONT SPLASH 81K (7 Nov) → 7.1K.
+- Rising: **"it sounds like your friend" horror**, short story chapters for a small group where one voice or face is wrong. Horror Stories 52K (tracker peak 94K), DON'T TRUST YOUR FRIENDS 35K (created 30 Oct), GOOF 28K (28 Nov; peak 73K), THATS NOT AUNTIE 27K (15 Dec; 1–6 players, several endings), Siren: INVASION 23K (4 Dec; 80 per server). They sell cheap repeat revives (16–20 R$) and a jumpscare for everyone else (30–60 R$). Killer-versus-survivors rounds now have their own file: `one-vs-all.md`.
+- Holding: ape and monster-tag horror (Lethal Ape Experience 18K; Fatal Baboons 10K → 7.2K), cozy-by-day and hunted-by-night (Stay the Night 9.5K), and regional party horror (NIGHT WITH OPAH, in Malay, 17.5K). Horror also moved onto the road and onto one block: `survival-crafting.md`.
 - Seasonality: horror runs about 4× normal on 28–31 Oct; Roblox's The Hollow event (22 Oct–2 Nov 2026) peaked at 507.6K and lifted partner games (Dandy's World +711% on its update).
-- Volatility: Animal Hospital (Anomaly) won Best New Game and still fell about 90% (564K → 21.5K). "Anomaly × job sim" is now crowded (vault), and its 7 Nov leader Sell Fries! kept 16% of its CCU by 26 Nov.
-- Open gap (vault): fishing or deep-sea horror; still nothing above 2K on 26 Nov (It Hears The Water fell from 1.5K to 36).
+- Volatility: Animal Hospital (Anomaly) won Best New Game, fell about 98% from its 564K peak and holds 11.7K. "Anomaly × job sim" is crowded; Sell Fries! went 40K → 3.9K in seven weeks.
+- Open gap (vault): fishing or deep-sea horror; still nothing above 2K on 28 Dec.
 - Audience: older than the platform average and friend-group driven; durable hits share co-op or skill play, real depth and weekly updates.
 - Maturity decides reach `[official]` `[VS]`: mild fear fits a Mild label, moderate fear needs Moderate. Minimal and Mild games are eligible for Roblox Kids (5–8) and Select (9–15); Moderate is eligible for Select and 16+ but not Kids, so a Moderate label costs the 5–8 audience only. Content May Vary is 16+ and Restricted 18+ age-verified: heavy realistic blood lands there. (Corrected 2026-11-11: an earlier vault note said Moderate also removed Select reach; the content-maturity doc says otherwise.)
 
@@ -166,6 +167,7 @@ Closest sections of `references/gameplay-systems-cookbook.md`: §13 NPC and enem
 
 Accessed 2026-11-10.
 
+- 28 Dec 2026 refresh (accessed 2026-12-28): Roblox explore, games, votes and search endpoints at 07:28–07:45 UTC on a Monday of the holiday week; tracker peaks are RoWatcher's (highest reading since it began following each game). Method, dataset and full source list: `references/market-scan-2026-12.md`.
 - Owner's vault distillation: `references/market-scan-2026-11.md`, `references/market-research-v2-raw.md` §Genre deep dives, §Trend lifecycle (read; 2026-11-07 snapshot).
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/promotion/content-ratings.md (read 2026-11-26; replaced content-maturity.md on 11 Nov 2026)
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/game-design/contextual-purchases.md (read; DOORS lobby and pre-run shop)

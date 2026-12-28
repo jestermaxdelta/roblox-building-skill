@@ -14,9 +14,9 @@ Terms: *hidden information* = state some clients must not be able to read; *team
 
 ## Snapshot
 
-- Market position: **evergreen**. Murder Mystery 2 242K CCU on 7 Nov (vault; #5 on the platform), one of the 2014–2020 evergreens; it went from 192K to 473K in October 2026 with an all-time 2,240,579 on 25 Oct during Roblox's Halloween platform event (Rolimons), and stood at 66K on 26 Nov 2026 at 10:00 UTC, the steepest post-Halloween fall among the evergreens. Evergreens swing 2–5× on events; platform events can swing them 10×.
+- Market position (28 Dec 2026, 07:28 UTC): **evergreen, and the holiday's biggest riser**. Murder Mystery 2 went from 66K on 26 Nov to 535K (8×; tracker peak 935K), its second seasonal surge after 2.24M on 25 Oct (Rolimons). Flee the Facility 17.7K, DUELS Murderers VS Sheriffs 5.2K → 28K, MVSD 10.9K. New: 100% MURDERER 15K (created 13 Nov; 97% likes; free tokens found during the round raise your chance of being the murderer) and DON'T TRUST YOUR FRIENDS 35K, where the hidden role is a creature copying a friend (`horror-coop-escape.md`).
 - Money (vault): knife trading, where old seasonal items gain value, plus a battle pass and crates.
-- Show-tied round games fade with the show: Ink Game fell from 151K tracked (Oct 2025) to 14K (vault) and 3.9K (26 Nov). Duel formats hold a small tier: MVSD 6.4K, Murderers VS Sheriffs DUELS 5.2K (26 Nov). No new deduction game broke out between 7 and 26 Nov.
+- Show-tied round games fade with the show: Ink Game fell from 151K tracked (Oct 2025) to 3.9K on 26 Nov and 9.9K over the holidays. One visible killer against everyone is its own lane: `one-vs-all.md`.
 - Two families `[lihfolk]`: *action deduction* (murder mystery; 2–4 min rounds; killer eliminates everyone or is shot by a gun holder; works without chat) and *discussion deduction* (impostor style; 5–15 min; meetings and votes; needs chat or voice). Most of the audience is on phones and many have limited chat, so action deduction fits better.
 - Chat is off by default for Roblox Kids and for self-declared Select accounts `[official]` `[VS]`: a discussion game for under-16s needs non-chat tools (accuse buttons, vote UI, quick phrases).
 - Dashboard genre: Survival › 1 vs All `[VS]`. Violence level sets the maturity label; keep eliminations bloodless for Mild.
@@ -156,6 +156,7 @@ Closest sections of `references/gameplay-systems-cookbook.md`: §10 Rounds, matc
 
 Accessed 2026-11-10.
 
+- 28 Dec 2026 refresh (accessed 2026-12-28): Roblox explore, games, votes and search endpoints at 07:28–07:45 UTC on a Monday of the holiday week; tracker peaks are RoWatcher's (highest reading since it began following each game). Method, dataset and full source list: `references/market-scan-2026-12.md`.
 - Owner's vault distillation: `references/market-scan-2026-11.md`, `references/market-research-v2-raw.md` §Shared DNA, §Trend lifecycle (read; 2026-11-07 snapshot).
 - LihFolk Vault V2 (CC BY 4.0, https://github.com/lihfolk-cy/v2-vault): `10 Game Design and Genres/Genre Playbook - Social Deduction and Murder Mystery.md`, `32 Case Studies of Top Roblox Games/Case Study - Murder Mystery 2.md` (read)
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/publishing/kids-and-select.md (read; chat defaults)

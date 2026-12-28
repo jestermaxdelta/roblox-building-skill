@@ -14,9 +14,9 @@ Terms: *M1* = the basic attack chain; *hitstun* = time a victim cannot act after
 
 ## Snapshot
 
-- Market position: **durable upper-middle tier**. Jujutsu Shenanigans 89K CCU on 7 Nov (vault) and 48K on 26 Nov 2026 at 10:00 UTC, The Strongest Battlegrounds 73K → 32K; adjacent anime action Attack on Titan Revolution 50K → 35K. All three kept 45–71% of their 7 Nov level, in line with other evergreens that day.
-- Rising since 7 Nov (26 Nov reads): **physics-based fighters** (Half Punch 12.6K, created 26 Oct, "inspired by Half Sword", record 33K on 25 Nov; Realistic Ragdoll MMA 11.0K, peak 33.9K but 75.5% approval and 5.8 min average playtime; Mechs vs Kaiju's Ragdoll 10.8K) and **block-style PvP** (Unstable SMP FFA 16.7K, created 21 Oct, peak 40.2K, built on a Minecraft video series' characters, so an IP risk; Kit PVP FFA 9.7K). Fading: arena brawlers without depth: Cat Battles peaked at 100K on 24 Oct and stood at 1.3K (73% approval, 7.8 min sessions) (Rolimons). Battlegrounds was one of the main clusters on the owner's first feed. Durable games share skill play, real depth and weekly updates (vault lifecycle model).
-- Anime remains the strongest licence-free aesthetic for the format; anime incrementals and tower defence are the rising anime wave (vault). Blue Lock Rivals is Roblox's own rewarded-video example for the sports-anime hybrid `[official]`.
+- Market position (28 Dec 2026, 07:28 UTC): **durable upper-middle tier, lifted by the holidays**. Since 26 Nov: The Strongest Battlegrounds 32K → 84K, Jujutsu Shenanigans 48K → 64K, Attack on Titan Revolution 35K → 25K. Blade Ball holds 14K and is #14 on Top Earning; untitled boxing game 10.6K; Blue Lock: Rivals 10.5K.
+- Rising: **physics fighters**, where the hit reaction is the show. Half Ragdoll 35K (created 13 Dec; peak 57K; 76% likes; "inspired by Half Sword"), Half Punch 12.6K → 17K (created 26 Oct; peak 130K; 92%), Ragdoll Prison 20K (created 2 Dec, solo, 64% likes). Fading: block-style PvP (Unstable SMP FFA 16.7K → 4.8K) and arena brawlers without depth (Cat Battles 100K in October, 1.3K by 26 Nov). Durable games share skill play, real depth and weekly updates (vault lifecycle model).
+- Anime remains the strongest look for the format, and the biggest anime hits of December moved to RPGs (`rpg-dungeon.md`, `hero-collector-rpg.md`). Use an original cast: named characters belong to someone. Blue Lock Rivals is Roblox's own rewarded-video example for the sports-anime hybrid `[official]`.
 - Money (vault pattern): PvP and skill games sell cosmetics, not power. Third-party earnings lists put gacha-driven anime games among top earners and note rising scrutiny of gacha for a young audience `[community]`.
 - Audience: older, competitive, clip-driven (combos and ultimates are the marketing). Sessions are open-ended: drop in, fight, leave.
 - Rating: violence level sets the maturity label; unrealistic, bloodless hits keep the game at Mild `[official]` `[VS]`.
@@ -167,6 +167,7 @@ Closest sections of `references/gameplay-systems-cookbook.md`: §12 Combat, §14
 
 Accessed 2026-11-10.
 
+- 28 Dec 2026 refresh (accessed 2026-12-28): Roblox explore, games, votes and search endpoints at 07:28–07:45 UTC on a Monday of the holiday week; tracker peaks are RoWatcher's (highest reading since it began following each game). Method, dataset and full source list: `references/market-scan-2026-12.md`.
 - Owner's vault distillation: `references/market-scan-2026-11.md`, `references/market-research-v2-raw.md` (read; 2026-11-07 snapshot).
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/projects/server-authority/index.md and `techniques.md` (read)
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/promotion/rewarded-video-playbooks/shooter.md and `sports.md` (read)

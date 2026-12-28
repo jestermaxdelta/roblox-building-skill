@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>24 First-person thumbnail</title><link rel="stylesheet" href="sheet.css">
+<style>
+.tile{position:relative;border-radius:10px;overflow:hidden;line-height:0}
+.lab{font-size:11px;color:var(--ink2);margin-top:5px;line-height:1.36}.lab b{color:var(--ink)}
+.sm{display:flex;gap:14px;align-items:flex-start}
+</style></head><body>
+<div class="sheet">
+  <div class="row">
+    <div class="card" style="width:470px;flex:none"><h3>The tile: your hands, one target, one instant</h3><div class="tile" id="big" style="width:444px;height:250px"></div></div>
+    <div class="card grow"><h3>Why each part is there</h3><div class="legend one" style="gap:8px">
+      <div class="li"><span class="pin">1</span><div><b>Hands enter from a lower corner.</b> The viewer reads them as their own.</div></div>
+      <div class="li"><span class="pin">2</span><div><b>One target, the brightest thing in frame.</b> It fills 30–45% of the width.</div></div>
+      <div class="li"><span class="pin">3</span><div><b>The instant before or during the change.</b> Cracking, falling, tearing. Not the result screen.</div></div>
+      <div class="li"><span class="pin">4</span><div><b>Place in two shapes.</b> Dark, low contrast, no crowd.</div></div>
+      <div class="li"><span class="pin">5</span><div><b>One label at most,</b> in the game's own unit and only if it is real. Keep the bottom edge clear.</div></div></div></div>
+  </div>
+  <div class="card mt"><h3>Test it at the size players meet it</h3><div class="sm">
+    <div><div class="tile" id="s1" style="width:150px;height:84px"></div><div class="lab"><b>150 px.</b> Verb still clear?</div></div>
+    <div><div class="tile" id="s2" style="width:150px;height:84px"></div><div class="lab"><b>Greyscale.</b> Target still brightest?</div></div>
+    <div><div class="tile" id="s3" style="width:150px;height:84px"></div><div class="lab"><span class="chip bad">weak</span> No hands: a picture of a rock.</div></div>
+    <div class="grow"><div class="note"><b style="color:var(--ink)">When to use it.</b> The main verb is done by hand and up close: chop, split, scrape, carry, pull. In a look at 168 thumbnails of the 60 biggest games on 28 December 2026, 8 of the 25 games created since October used a first-person view in at least one slot; none of the 35 older games did. Use it for one slot of five, beside a face, a climb and a rare item.</div></div></div></div>
+  <div class="g3 mt">
+    <div class="card"><h3><span class="chip good">do</span></h3><div class="note">Render the real model from the game's first-person camera, at the real field of view or slightly wider. Rim-light the hands so they separate from the ground.</div></div>
+    <div class="card"><h3><span class="chip bad">avoid</span></h3><div class="note">Crosshairs, weapons aimed at a character or at the viewer, and violent contact: Roblox's thumbnail guidance says to avoid them <b>[official]</b>. Drawn buttons that promise an action the game does not have.</div></div>
+    <div class="card"><h3>Then prove it</h3><div class="note">The first minute must hold the same hands, tool and target. Roblox compares thumbnails by qualified plays, so a tile that lies loses. Keep each slot 7+ days before judging.</div></div>
+  </div>
+</div>
+<script src="sheet.js"></script>
+<script>
+const E = Sheet.el;
+// An original scene: gloved hands splitting a geode. 444 x 250 design grid.
+function scene({ hands = true, grey = false, pins = false } = {}) {
+  const c = grey ? Sheet.grey : (x => x), P = (d, f, s = '#120E1C', w = 3) => E('path', { d, fill: c(f), stroke: s === null ? 'none' : c(s), 'stroke-width': w, 'stroke-linejoin': 'round' });
+  let s = E('rect', { width: 444, height: 250, fill: c('#1B1730') }) + P('M0 96 L60 58 L118 84 L186 40 L262 78 L330 48 L392 80 L444 56 L444 250 L0 250 Z', '#262044', null);
+  s += P('M0 178 L444 158 L444 250 L0 250 Z', '#342B52', null);
+  s += E('circle', { cx: 232, cy: 122, r: 104, fill: c('#5A3BB0'), 'fill-opacity': .35 }) + E('circle', { cx: 232, cy: 122, r: 74, fill: c('#8E5CF0'), 'fill-opacity': .38 });
+  // two halves of the rock with the glowing seam
+  s += P('M222 44 L176 50 L142 82 L132 128 L150 172 L192 196 L214 190 L206 150 L218 116 L206 82 Z', '#6E6A80') + P('M244 40 L292 54 L326 90 L330 136 L308 176 L262 198 L240 190 L250 152 L238 118 L252 84 Z', '#7D788F');
+  s += P('M176 50 L142 82 L132 128 L160 118 L186 84 Z', '#8B869D', null) + P('M292 54 L326 90 L330 136 L304 112 L286 78 Z', '#A19CB2', null);
+  s += P('M224 42 L242 40 L252 84 L238 118 L250 152 L240 190 L216 190 L206 150 L218 116 L206 82 Z', '#F4E4FF', null);
+  s += P('M206 82 L218 116 L206 150 L194 132 L188 108 Z', '#B07BFF', '#5B2FB8', 2) + P('M252 84 L238 118 L250 152 L266 134 L270 104 Z', '#C79BFF', '#5B2FB8', 2) + P('M214 60 L228 78 L240 58 L232 44 Z', '#D9B9FF', '#5B2FB8', 2) + P('M212 176 L226 158 L242 178 L230 192 Z', '#D9B9FF', '#5B2FB8', 2);
+  [[176, 22, 9], [286, 24, 7], [120, 60, 6], [350, 66, 8], [100, 118, 5], [368, 122, 6]].forEach(([x, y, r]) => s += P(`M${x} ${y - r} L${x + r * .7} ${y} L${x} ${y + r} L${x - r * .7} ${y} Z`, '#E9D4FF', '#5B2FB8', 1.5));
+  if (hands) {
+    // left hand steadies the chisel, right hand holds the mallet
+    s += P('M224 34 L238 34 L234 4 L227 4 Z', '#C9D2DE') + P('M218 -6 L243 -6 L240 8 L221 8 Z', '#E3A21A');
+    s += P('M-6 250 L-6 196 L96 92 L132 112 L74 250 Z', '#D98B2B') + P('M88 84 L122 58 L152 60 L172 76 L170 96 L140 122 L104 114 Z', '#F2B24A') + P('M150 62 L196 40 L206 52 L170 80 Z', '#F2B24A') + P('M156 82 L200 64 L206 76 L170 98 Z', '#F2B24A');
+    s += P('M450 250 L450 170 L378 104 L342 130 L368 250 Z', '#D98B2B') + P('M330 112 L352 84 L388 84 L398 108 L380 136 L346 140 Z', '#F2B24A');
+    s += P('M356 100 L372 92 L330 18 L314 26 Z', '#A9713C') + P('M286 30 L338 0 L352 24 L300 54 Z', '#5D6B80') + P('M286 30 L300 54 L308 50 L294 26 Z', '#8B9AB0');
+  }
+  s += E('g', {}, [E('rect', { x: 14, y: 14, width: 96, height: 32, rx: 6, fill: c('#120E1C') }), E('text', { x: 62, y: 36, 'text-anchor': 'middle', fill: c('#FFD76A'), 'font-size': 18, 'font-weight': 800 }, '1 in 5,000')]);
+  if (pins) [[52, 200, 1], [302, 150, 2], [228, 216, 3], [404, 40, 4], [122, 30, 5]].forEach(([x, y, n]) => s += E('circle', { cx: x, cy: y, r: 10.5, fill: '#DD4F27', stroke: '#fff', 'stroke-width': 2 }) + E('text', { x, y: y + 4, 'text-anchor': 'middle', fill: '#fff', 'font-size': 11.5, 'font-weight': 700 }, String(n)));
+  return s;
+}
+const put = (id, w, o) => document.getElementById(id).innerHTML = `<svg width="${w}" height="${w * 250 / 444}" viewBox="0 0 444 250" data-lint="off">${scene(o)}</svg>`;
+put('big', 444, { pins: true }); put('s1', 150, {}); put('s2', 150, { grey: true }); put('s3', 150, { hands: false });
+Sheet.frame({ n: '24', cat: 'Store', title: 'The first-person thumbnail', sub: 'A December 2026 pattern for games with a hands-on verb: show the player\'s own hands doing it.',
+  supports: ['market-scan-2026-12.md §Thumbnail and title playbook v3 (rule 14)', 'icons-thumbnails-and-store-page.md §3 Composition recipes, §8'], sources: 'market-scan-2026-12.md; create.roblox.com thumbnail guidance ([official])' });
+</script></body></html>

@@ -14,8 +14,8 @@ Terms: *base lock* = a timed shield during which nothing can be stolen; *carry s
 
 ## Snapshot
 
-- Market position: **peaked, saturated, still the largest genre**. 7 Nov (vault) → 26 Nov 2026 at 10:00 UTC: Steal An Egg 1.14M → 706K (still #1; peak 14.31M on 19 Sep 2026; a 6.9M tracker spike on its Turkey Takeover event from 21 Nov), Break and Steal an Egg 129K → 57K (a clone shipped about 6 weeks into the parent's rise; peak 1.31M on 18 Oct), Steal a Brainrot 103K → 24K (peak 25.4–25.8M in Oct 2025; event-driven, 722K on the same weekend). Of the first 40 "Steal a" results only 7 exceeded 10K on 7 Nov and 3 on 26 Nov.
-- The 7 Nov followers fell hardest (26 Nov, Rolimons peaks): Fake an Egg 164K peak → 4.8K, Steal A Pet And Ride It 126K → 6.1K, Steal Eggs From Tsunami 21K → 2.7K. One follower rose: Steal an Anime Pack 18K (created 14 Aug; a record 57.6K about 22 Nov; 26.7 min sessions, 96.1% approval): it steals packs that open into anime units and adds dungeons, a second activity beside the theft.
+- Market position (28 Dec 2026, 07:28 UTC): **saturated; three games own it**. Steal An Egg 706K → 631K since 26 Nov (no longer #1; all-time 14.31M on 19 Sep 2026, Rolimons), Steal an Anime Pack 18K → 94K (packs that open into units, plus dungeons: a second activity beside the theft; 96% likes), Steal a Brainrot 24K → 88K on event weeks. Of the first 40 "steal a" results 2 are above 10K and 28 are under 1K.
+- The followers are gone: Break and Steal an Egg 129K (7 Nov) → 0.7K, Fake an Egg 164K peak → 2.0K. What survives is the risk without the raid: in Chop a Tree (199K) others can knock the fruit from your arms on the way home, but your base is safe.
 - Lifecycle (vault): mega-hits peak 7–8 weeks after launch, plateau 2–5 months on weekly updates and events, then fall 90–99%. Theme-only brainrot clones settle at 4–15K (median 8.4K across 21 games); a remix with a new mechanic (Escape Tsunami For Brainrots, about 5M peak) beats straight clones.
 - Legal and policy heat: "hundreds" of Steal a Brainrot clones and at least 4 lawsuits; Steal An Egg was briefly pulled in Aug 2026 over an in-game video feed (vault). Near-identical titles, visuals or place files are penalised in discovery.
 - Audience: broad and young; drama between players is the content. Large shared lobbies. Sessions are driven by "just catch the next spawn" timers.
@@ -170,6 +170,7 @@ Closest sections of `references/gameplay-systems-cookbook.md`: §19 Stealing and
 
 Accessed 2026-11-10.
 
+- 28 Dec 2026 refresh (accessed 2026-12-28): Roblox explore, games, votes and search endpoints at 07:28–07:45 UTC on a Monday of the holiday week; tracker peaks are RoWatcher's (highest reading since it began following each game). Method, dataset and full source list: `references/market-scan-2026-12.md`.
 - Owner's vault distillation: `references/market-scan-2026-11.md`, `references/market-research-v2-raw.md` §Genre deep dives, §Shared DNA, §Trend lifecycle (read; 2026-11-07 snapshot).
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/projects/server-authority/index.md (read)
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/resources/boneheads/index.md (read; official co-op reference game with stealing built on server authority)

@@ -14,8 +14,8 @@ Terms: *leak* = an enemy reaching the base; *DPS* = damage per second; *banner* 
 
 ## Snapshot
 
-- Market position: **led by anime TD**. 7 Nov (vault) → 26 Nov 2026 at 10:00 UTC: Anime Adventures 99K → 68K, Cameraman Tower Defense 46K → 19K (peak 133K in mid-Nov). The surge of the period: Anime Crusaders X 104.7K, #8 on the platform, an all-time 115K on 25 Nov after a relaunch event with a new name (16–20 Nov; 98.1% approval, 46.4-min sessions; teardown in `case-studies-teardowns.md` §2.22). Toilet Tower Defense 27K and Tower Defense Simulator 9.8K hold; Anime Vanguards, renamed "Vanguards: Embers of Justice", 8.5K. Anime incrementals and tower defence form an active wave. Theme hybrids are small so far: Garden TD 6.8K (5.4K on 26 Nov), Brainrot TD 932.
-- Gap (vault): steal × tower defence ("raid other players' bases for towers, then defend with them") scored 27/35 with an 8–12 week MVP; a partial gap.
+- Market position (28 Dec 2026, 07:28 UTC): **durable, with one real new idea**. Anime Adventures 68K → 63K since 26 Nov, Toilet Tower Defense 27K → 52K (#18 on Top Earning), Tower Defense Simulator 9.8K → 16.6K, Meme Defense 15.9K, Anime Pixel Defense 10.9K. Anime Crusaders X fell from 105K to 20K once its relaunch event ended (98% likes; teardown in `case-studies-teardowns.md` §2.22). **Reverse Tower Defense** 24K (created 1 Dec; peak 54K; 93% likes): the towers are the enemy and you send the units; no other reverse TD has 1K.
+- Gaps: role reversal has one leader and no followers. Steal × tower defence ("raid other players' bases for towers, then defend with them") scored 27/35 in November, but the steal half is saturated now.
 - Money: one anime TD was reported as the platform's top earner within 10 days of release `[community]`. The summon-and-trait layer is the revenue engine and the compliance risk.
 - Audience: older and grind-tolerant; co-op groups; long sessions made of several matches. Macro tools for leading TD games are widespread on GitHub, a sign of how much repetition players will automate.
 - Official UI reference: Tower Defense Simulator separates Daily Tower Skins from Daily Crates in its shop `[official]`.
@@ -171,6 +171,7 @@ Closest sections of `references/gameplay-systems-cookbook.md`: §13 NPC and enem
 
 Accessed 2026-11-10.
 
+- 28 Dec 2026 refresh (accessed 2026-12-28): Roblox explore, games, votes and search endpoints at 07:28–07:45 UTC on a Monday of the holiday week; tracker peaks are RoWatcher's (highest reading since it began following each game). Method, dataset and full source list: `references/market-scan-2026-12.md`.
 - Owner's vault distillation: `references/market-scan-2026-11.md`, `references/market-research-v2-raw.md` §Gap analysis (read; 2026-11-07 snapshot).
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/monetization/paid-random-items.md (read)
 - https://devforum.roblox.com/t/an-in-depth-guide-to-a-tower-defense-game-part-1/3019857 (opened 2026-11-11: thread and topic confirmed, details not re-read)

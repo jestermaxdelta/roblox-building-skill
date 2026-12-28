@@ -24,9 +24,9 @@ Points tagged `[rei]` come from the Rei Ultra UI community package the owner sup
 
 ## The owner's research vault
 
-Market data (trending genres, discovery, thumbnails) comes from the owner's Roblox research vault, snapshot 2026-11-07. It is distilled in `references/market-scan-2026-11.md`.
+Market data starts from the owner's own Roblox research (snapshot 2026-11-07), archived in `references/market-scan-2026-11.md`. The current scan is `references/market-scan-2026-12.md`.
 
-The refresh of 2026-11-26 adds live pulls from Roblox's public charts, games, thumbnails, game-pass and developer-product endpoints, CCU history from Rolimons, coverage from RoMonitor Stats, GGRecon and Bloxodes, YouTube search results, and Roblox's Q3 2026 shareholder letter (SEC exhibit 99.1). Each guide's `## Sources` section dates every pull. Game icons, thumbnails and screenshots stay their owners' and are linked, never copied.
+The refreshes of 2026-11-26 and 2026-12-28 pull from Roblox's public charts, games, votes, search, thumbnails, game-pass and developer-product endpoints. Tracker history and third-party reporting come from [RoWatcher](https://rowatcher.com), [RoStats](https://rostats.io), [Bloxodes](https://bloxodes.com), [GEEIQ](https://geeiq.com), Rolimons and RoMonitor Stats, GGRecon, YouTube search results, and Roblox's newsroom and shareholder letters. Each guide's `## Sources` section dates every pull. Game icons, thumbnails and screenshots stay their owners' and are linked or described, never copied. The dataset in `assets/data/` holds public facts about games (names, counts, dates), not their artwork.
 
 ## Community knowledge
 

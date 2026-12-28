@@ -14,7 +14,7 @@ Terms: *checkpoint* = the pad a player respawns at; *coyote time* = a short wind
 
 ## Snapshot
 
-- Market position: **evergreen leader, wave over**. Tower of Hell 36K CCU on 7 Nov (vault) and 16K on 26 Nov 2026 at 10:00 UTC (all-time 171K on 4 Sep 2020, Rolimons). +1 Speed Keyboard Escape 33K → 13K, from a 4.04M peak (V-7; Rolimons has 7.26M on 18 Jul 2026), down 61% Aug → Sep 2026; obby share of top-10 CCU went from 4.2% to 0% in October. No straight obby broke out between 7 and 26 Nov; the obby-shaped games that charted add a physical gimmick (Troll Grab Tower 9.6K: grab, throw and fling friends on a tower, with free escapes; Drive a Bed Downhill 3.3K) or a chase (Barry's Prison Run 10.7K at 60.9% approval). Remixes did better than straight obbies: Escape Tsunami For Brainrots about 5M peak, Swing Obby for Brainrots 87K peak.
+- Market position (28 Dec 2026, 07:28 UTC): **evergreen but flat** in a month when established games stood at a median 1.6× their 26 Nov level: Tower of Hell 16K → 15.5K, +1 Speed Keyboard Escape 13K → 9.3K (7.26M peak in July, Rolimons), Barry's Prison Run 10.7K → 14.7K at 61% likes. The obbies that charted carry **one physical joke**: obby but you shrink every stage 17K, Board Of Hell 11K, HANG OR FALL 10K, and a cluster of troll towers where players hug, grab or shove each other (TROLL Hug Tower 9.1K, Extreme Gear Troll Tower 9.1K, Troll Grab Tower 6.9K). Remixes still beat straight obbies.
 - Third-party trackers describe the genre as in gradual decline since mid-2024 `[community]`. It remains the cheapest genre to ship, so the tail is very long.
 - Audience: the youngest and broadest; also a skilled niche (tower and difficulty-chart communities).
 - Session shape: short attempts, natural stop points at each failure. Obbies should not be judged against simulator day-1 clocks, and Roblox publishes no genre-specific retention benchmark `[community]`. One tracker reports D1 25–35% for obbies with traffic (no sample or method stated; a weak row in the one benchmark table, `analytics-and-discovery.md` §Benchmarks); one developer of a themed obby reported D1 6.36% and D7 0.79% `[community]`. Use your own Creator Analytics benchmark.
@@ -166,6 +166,7 @@ Closest sections of `references/gameplay-systems-cookbook.md`: §20 Checkpoints 
 
 Accessed 2026-11-10.
 
+- 28 Dec 2026 refresh (accessed 2026-12-28): Roblox explore, games, votes and search endpoints at 07:28–07:45 UTC on a Monday of the holiday week; tracker peaks are RoWatcher's (highest reading since it began following each game). Method, dataset and full source list: `references/market-scan-2026-12.md`.
 - Owner's vault distillation: `references/market-scan-2026-11.md`, `references/market-research-v2-raw.md` §Trend lifecycle (read; 2026-11-07 snapshot).
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/promotion/rewarded-video-playbooks/obby.md (read)
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/resources/templates.md (read; Platformer template)

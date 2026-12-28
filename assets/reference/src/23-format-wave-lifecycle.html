@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>23 Format wave lifecycle</title><link rel="stylesheet" href="sheet.css">
+<style>
+.step{background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.step .w{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.step h2{margin:1px 0 3px}.step p{font-size:11px;color:var(--ink2);line-height:1.38}
+</style></head><body>
+<div class="sheet">
+  <div class="card"><h3>Seven real waves, launch to 28 December 2026</h3><div id="gantt"></div></div>
+  <div class="card mt"><h3>Players kept from 26 November to 28 December (1× = no change, log scale)</h3><div id="kept"></div></div>
+  <div class="g4 mt">
+    <div class="step"><div class="w">Before you build</div><h2>Check the parent</h2><p>Still rising by daily average, and 2–8 weeks old. After its peak, take the audience, not the format.</p></div>
+    <div class="step"><div class="w">Launch</div><h2>One new verb</h2><p>Say it in one word. If the pitch needs the parent's name, it is a reskin.</p></div>
+    <div class="step"><div class="w">Before week 3</div><h2>Second verb</h2><p>Ship the next action or the prestige layer while the first one still climbs.</p></div>
+    <div class="step"><div class="w">Written in advance</div><h2>The floor</h2><p>Decide what the game is at 5% of its peak, and whether that pays for weekly updates.</p></div>
+  </div>
+</div>
+<script src="sheet.js"></script>
+<script>
+const E = Sheet.el, T = Sheet.txt, day = s => (Date.parse(s) - Date.parse('2026-09-14')) / 864e5;
+// name, created, peak date (tracker, approximate), peak, 28 Dec
+const waves = [
+  ['Throw Food For Animals', '2026-09-18', '2026-11-22', '2.45M', '9.5K'],
+  ['100 Miles Down the River', '2026-10-12', '2026-11-22', '91K', '5.0K'],
+  ['DONT SPLASH', '2026-10-17', '2026-11-05', '167K', '7.1K'],
+  ['Hyper Realistic Ragdoll', '2026-10-29', '2026-11-19', '201K', '77K'],
+  ['Shoot Arrows For Animals', '2026-11-05', '2026-11-25', '69K', '0.4K'],
+  ['Throw a Seed', '2026-11-07', '2026-11-22', '173K', '0.5K'],
+  ['Snipe For Animals', '2026-11-14', '2026-12-05', '1.14M', '101K'],
+];
+const W = 718, L = 160, R = 74, end = day('2026-12-28'), X = d => L + d / end * (W - L - R), rh = 25; let g = '';
+[['2026-10-01', '1 Oct'], ['2026-11-01', '1 Nov'], ['2026-12-01', '1 Dec']].forEach(([d, t]) => g += E('line', { x1: X(day(d)), x2: X(day(d)), y1: 16, y2: 18 + waves.length * rh, stroke: '#ECE8DD' }) + T(X(day(d)), 11, t, { 'text-anchor': 'middle', fill: '#788294' }));
+g += T(X(end) + 10, 11, 'now', { fill: '#788294' });
+waves.forEach((w, i) => { const y = 32 + i * rh, a = X(day(w[1])), p = X(day(w[2])), z = X(end);
+  g += T(0, y + 4, w[0], { fill: '#1A1F2B', 'font-weight': 650, 'font-size': 11 });
+  g += E('rect', { x: a, y: y - 5, width: p - a - 1, height: 10, rx: 3, fill: '#2D6CDF' }) + E('rect', { x: p + 1, y: y - 5, width: z - p - 1, height: 10, rx: 3, fill: '#F0C3B4' });
+  g += E('circle', { cx: p, cy: y, r: 5.5, fill: '#DD4F27', stroke: '#fff', 'stroke-width': 2 }) + T(p + 10, y + 4, 'peak ' + w[3], { fill: '#1A1F2B', 'font-weight': 650 });
+  g += T(z + 10, y + 4, w[4], { fill: '#1A1F2B', 'font-weight': 700, 'font-size': 11 }); });
+const ly = 38 + waves.length * rh;
+g += E('rect', { x: L, y: ly, width: 16, height: 8, rx: 2, fill: '#2D6CDF' }) + T(L + 21, ly + 8, 'launch to peak: 15–65 days') + E('rect', { x: L + 190, y: ly, width: 16, height: 8, rx: 2, fill: '#F0C3B4' }) + T(L + 211, ly + 8, 'after the peak') + T(L + 318, ly + 8, 'Peak dates are approximate tracker readings.', { fill: '#788294' });
+document.getElementById('gantt').innerHTML = `<svg width="${W}" height="${ly + 14}" viewBox="0 0 ${W} ${ly + 14}">${g}</svg>`;
+// kept ratio
+const kept = [
+  ['Established games, median of 30', 1.6, 1], ['Murder Mystery 2', 8.1, 0], ['Fisch', 3.7, 0], ['Brookhaven', 1.5, 0], ['Attack on Titan Revolution', 0.72, 0],
+  ['Format games, median of 47', 0.37, 2], ['Build a Bakery', 4.0, 3], ['Hyper Realistic Ragdoll', 1.4, 3], ['Warnetopia', 0.28, 3], ['Throw Food For Animals', 0.057, 3], ['Throw a Seed', 0.014, 3],
+];
+const KL = 190, KR = 40, lo = Math.log10(0.01), hi = Math.log10(10), K = v => KL + (Math.log10(v) - lo) / (hi - lo) * (W - KL - KR), kh = 20; let k = '';
+[[0.01, '0.01×'], [0.1, '0.1×'], [1, '1×'], [10, '10×']].forEach(([v, t]) => k += E('line', { x1: K(v), x2: K(v), y1: 16, y2: 20 + kept.length * kh, stroke: v === 1 ? '#788294' : '#ECE8DD' }) + T(K(v), 11, t, { 'text-anchor': 'middle', fill: '#788294' }));
+kept.forEach(([n, v, c], i) => { const y = 30 + i * kh, x0 = K(1), x1 = K(v), bold = c === 1 || c === 2, col = v >= 1 ? '#1B8553' : '#DD4F27';
+  k += T(0, y + 4, n, { fill: bold ? '#1A1F2B' : '#465062', 'font-weight': bold ? 750 : 500, 'font-size': 11 });
+  k += E('rect', { x: Math.min(x0, x1), y: y - (bold ? 6 : 4), width: Math.abs(x1 - x0), height: bold ? 12 : 8, rx: 2, fill: col, 'fill-opacity': bold ? 1 : .55 });
+  k += T(v >= 1 ? x1 + 6 : x1 - 6, y + 4, v + '×', { stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke', 'text-anchor': v >= 1 ? 'start' : 'end', fill: '#1A1F2B', 'font-weight': bold ? 750 : 600 }); });
+document.getElementById('kept').innerHTML = `<svg width="${W}" height="${26 + kept.length * kh}" viewBox="0 0 ${W} ${26 + kept.length * kh}">${k}</svg>`;
+Sheet.frame({ n: '23', cat: 'Market', title: 'The life of a format wave', sub: 'How fast Roblox formats rose and fell in autumn 2026, and the four decisions that follow from it.',
+  supports: ['market-scan-2026-12.md §The shape of the market, §Formats on 28 December 2026', 'case-studies-teardowns.md §4 Failure studies, §5 Trend-chasing vs evergreen'], sources: 'Roblox public endpoints, 26 Nov and 28 Dec 2026; peaks from Rolimons and RoWatcher' });
+</script></body></html>

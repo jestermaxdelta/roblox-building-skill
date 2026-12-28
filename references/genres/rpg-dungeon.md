@@ -14,8 +14,8 @@ Terms: *mob* = a non-player enemy; *elite* = a stronger variant with extra drops
 
 ## Snapshot
 
-- Market position: **evergreen at the top, expensive to enter**. Blox Fruits 325K CCU on 7 Nov (vault) and 210K on 26 Nov 2026 at 10:00 UTC (one of the 2014–2020 evergreens; the "Fourth Sea in December" date is fan speculation: no developer date was found), Attack on Titan Revolution 50K → 35K, King Legacy 40K → 32K. Roguelike Dead Rails about 29K → 10.5K ("roguelike variety, now niche"; its all-time peak was 1.48M on 19 Apr 2025, Rolimons, not the 79K the vault quoted). Long-session anime grinds hold best: My Anime Mine 11.7K with 41-min average playtime and 98.9% approval (Rolimons).
-- Evergreens swing 2–5× on events and updates (vault lifecycle model). Anime incrementals and tower defence are the rising anime formats; anime RPGs are the incumbents.
+- Market position (28 Dec 2026, 07:28 UTC): **the top of the platform**. Anime Pixel Legends 1.07M (created 5 Nov; a squad-collecting, turn-based RPG with its own file, `hero-collector-rpg.md`) and Blox Fruits 210K → 770K since 26 Nov (December tracker peak 1.5M). CALAMITY, an open-world voxel action RPG based on a famous anime, 77K (created 19 Oct; peak 118K; 90% likes). Dead Rails 10.5K → 22.7K, Shinobi Origins 11.6K, Grand Piece Online 10K. Down in a rising month: Attack on Titan Revolution 35K → 25K, King Legacy 32K → 8.3K, My Anime Mine 11.7K → 5.7K. RPG was one of the three fastest-growing genres by playtime in Roblox's 2026 Replay `[official]`.
+- Evergreens swing 2–5× on events and updates (vault lifecycle model). Several leaders borrow anime characters or whole settings: that is an IP risk, not a feature to copy.
 - Third-party trackers list "open world action" among categories with search demand and thin competition `[community]`; treat as a lead, not data.
 - Audience: older than the platform average (16+ invest more time and money and form communities); long sessions; guilds and trading communities.
 - Cost: the most content-hungry genre. Every zone, enemy, weapon and armour set is a Blender asset, so scope is the first design decision.
@@ -31,7 +31,7 @@ Terms: *mob* = a non-player enemy; *elite* = a stronger variant with extra drops
 | Weeks | Raid, world boss, season | New biome, class, modifier | Weekly or fortnightly drop |
 
 - Roblox's three-layer test `[official]`: exploring (interaction) → fighting (repeated cycle) → upgrades and collections (progression engine). Each layer must feed the next.
-- Real-time action fits Roblox sessions better than turn-based.
+- Real-time action and turn-based squads both work. Real-time needs hit feel and low latency; a squad RPG needs a large cast and a power sheet, and suits phones (`hero-collector-rpg.md`; Anime Pixel Legends, 1.07M on 28 Dec 2026, settled the old claim that turn-based does not fit Roblox).
 - Time-to-kill bands at the zone's expected power `[lihfolk]`: a regular enemy takes 2–5 hits (about 3 for a zone-1 regular under a starter weapon); an elite 10–20 s; a mini-boss 20–40 s; a region or world boss 1–3 min. One shipped project used about 25× regular health for mini-bosses and about 150× for world bosses, and aimed for 8–12 min per zone.
 
 ## First 5 minutes
@@ -162,6 +162,7 @@ Closest sections of `references/gameplay-systems-cookbook.md`: §12 Combat, §13
 
 Accessed 2026-11-10.
 
+- 28 Dec 2026 refresh (accessed 2026-12-28): Roblox explore, games, votes and search endpoints at 07:28–07:45 UTC on a Monday of the holiday week; tracker peaks are RoWatcher's (highest reading since it began following each game). Method, dataset and full source list: `references/market-scan-2026-12.md`.
 - Owner's vault distillation: `references/market-scan-2026-11.md`, `references/market-research-v2-raw.md` (read; 2026-11-07 snapshot).
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/promotion/rewarded-video-playbooks/rpg.md (read)
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/monetization/paid-random-items.md (read)

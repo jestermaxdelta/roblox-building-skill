@@ -14,8 +14,8 @@ Terms: *luck* = a modifier that raises the chance of rarer outcomes; *pity* = a 
 
 ## Snapshot
 
-- Market position: **winner-take-most**. Sol's RNG 41K CCU on 7 Nov (vault) and 39.6K on 26 Nov 2026 at 10:00 UTC, holding about 40K for 2+ years by adding depth and one of the few games level with its 7 Nov figure that day; Anime Dice 30K (up 19 of 19 weekdays in September) → 7.1K after a 103K peak on 25 Oct; then a fast drop under 3K (PlaneRNG 3K, Case Simulator RNG 1.8K, Barber RNG 453; of the first 40 "rng" results on 26 Nov, 32 were under 1K).
-- RNG as a layer won November: in throw-for-distance games the throw's distance is the luck multiplier and the reveal shows "1 in X" (Throw Food For Animals 164K on 26 Nov after a 2.45M event peak; `throw-for-distance.md`). Card-pack opening is a small new pocket (a toy-brand card opening game at 8.1K, created 7 Nov; licensing not verified; look-alike pack openers under 50). RNG was 18% of the owner's second feed. The vault's reading: RNG works best as a layer inside another loop (a fishing game's "1 in 10M", an incremental's runes).
+- Market position (28 Dec 2026, 07:28 UTC): **winner-take-most, and the winner does not move**. Sol's RNG 39.6K → 38.6K since 26 Nov, holding about 40K for two years by adding depth. Everything else emptied: Anime Dice 30K (7 Nov) → 0.9K, Case Simulator RNG 0.4K, PlaneRNG 0.1K.
+- RNG keeps winning **as a layer**: summoning heroes in Anime Pixel Legends (1.07M; `hero-collector-rpg.md`), mutations and pet odds in Chop a Tree (199K), pack opening in Steal an Anime Pack (94K). Several December thumbnails lead with a single long number such as "1 in 834,821,999"; show it only if it is the real, in-game rate. RNG works best inside another loop.
 - The leader `[lihfolk]` `[VS]`: created Dec 2023, 20-player servers, about 91% positive, 400+ auras; it outlasted the early-2024 wave by turning the button into a world (biomes on server time, crafting from duplicates, potions, numbered seasons).
 - Why it works `[lihfolk]`: anticipation on every press, big denominators that are stories by themselves, a collection, status worn on the avatar, clips of rare pulls, and one-button input ideal for phones.
 - The same mechanics are borrowed from gambling. On a platform full of children that creates duties: honest odds, no paid gambling loops, policy compliance `[lihfolk]`.
@@ -186,6 +186,7 @@ return { probabilities = probabilities, roll = roll }
 
 Accessed 2026-11-10.
 
+- 28 Dec 2026 refresh (accessed 2026-12-28): Roblox explore, games, votes and search endpoints at 07:28–07:45 UTC on a Monday of the holiday week; tracker peaks are RoWatcher's (highest reading since it began following each game). Method, dataset and full source list: `references/market-scan-2026-12.md`.
 - Owner's vault distillation: `references/market-scan-2026-11.md`, `references/market-research-v2-raw.md` §Genre deep dives (read; 2026-11-07 snapshot).
 - LihFolk Vault V2 (CC BY 4.0, https://github.com/lihfolk-cy/v2-vault): `10 Game Design and Genres/Genre Playbook - RNG and Collection Games.md`, `59 Viral and Trend Game Teardowns/Teardown - Sol's RNG.md` (read)
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/monetization/paid-random-items.md (read; percentage format, rounding, one-instance rule, luck disclosure)

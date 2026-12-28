@@ -1,6 +1,6 @@
 # Case studies and teardowns (what the hits did, what killed the rest, how to take any game apart)
 
-Twenty-three teardowns of successful Roblox games (five added for the 7–26 Nov 2026 breakouts), the patterns they share counted across the set, the well-known collapses, and a stopwatch method for tearing down any game: a competitor, or your own. Open it at concept time to borrow mechanisms instead of themes, and on a live game to find the gap between your first ten minutes, store and cadence and the games your players compare you with. Every number carries a source and date; other creators' revenue, retention and click-through are not published by Roblox and are never guessed here.
+Twenty-eight teardowns of successful Roblox games (five added for the December 2026 breakouts), the patterns they share counted across the set, the well-known collapses, and a stopwatch method for tearing down any game: a competitor, or your own. Open it at concept time to borrow mechanisms instead of themes, and on a live game to find the gap between your first ten minutes, store and cadence and the games your players compare you with. Every number carries a source and date; other creators' revenue, retention and click-through are not published by Roblox and are never guessed here.
 
 ## Start here by level
 
@@ -12,14 +12,14 @@ Twenty-three teardowns of successful Roblox games (five added for the 7–26 Nov
 
 ## Contents
 
-0. How to read the numbers · 1. Teardown method and template · 2. Twenty-three teardowns · 3. Cross-game patterns, ranked · 4. Failure studies · 5. Trend-chasing vs evergreen · 6. Level-up: use a teardown to fix your own game · Review gate · Sources
+0. How to read the numbers · 1. Teardown method and template · 2. Twenty-eight teardowns · 3. Cross-game patterns, ranked · 4. Failure studies · 5. Trend-chasing vs evergreen · 6. Level-up: use a teardown to fix your own game · Review gate · Sources
 
 ## 0. How to read the numbers
 
-- **CCU** = concurrent users (players online at one moment). All "now" figures are single snapshots `[VS]`: **LF-27** and **LF-29** = LihFolk's reads of Roblox's public game, votes and game-pass endpoints on 2026-10-27 (US afternoon) and 2026-10-29 08:06 UTC (off-peak; Halloween platform event running) `[lihfolk]`; **V-7** = the owner's vault snapshot, 2026-11-07 09:40–11:00 UTC (see `market-scan-2026-11.md`); **G-26** = this file's refresh, Roblox's explore, games, game-pass and developer-product endpoints read 2026-11-26 10:01–10:17 UTC (a Thursday, US Thanksgiving morning), with Rolimons tracker peaks read at 10:03 UTC. CCU swings 2–3× by hour and by weekday, so two snapshots of one game differ without anything having changed: games created before 2026 stood at a median 0.63× of their V-7 level in G-26, so read any 2026 game against that, not against 1.0.
+- **CCU** = concurrent users (players online at one moment). All "now" figures are single snapshots `[VS]`: **LF-27** and **LF-29** = LihFolk's reads of Roblox's public game, votes and game-pass endpoints on 2026-10-27 (US afternoon) and 2026-10-29 08:06 UTC (off-peak; Halloween platform event running) `[lihfolk]`; **V-7** = the owner's vault snapshot, 2026-11-07 09:40–11:00 UTC (see `market-scan-2026-11.md`); **G-26** = this file's refresh, Roblox's explore, games, game-pass and developer-product endpoints read 2026-11-26 10:01–10:17 UTC (a Thursday, US Thanksgiving morning), with Rolimons tracker peaks read at 10:03 UTC. **G-28** = the December refresh from the same endpoints, 2026-12-28 07:28–07:45 UTC (a Monday of the holiday week), with RoWatcher tracker peaks (`market-scan-2026-12.md`). CCU swings 2–3× by hour and by weekday, so two snapshots of one game differ without anything having changed: games created before 2026 stood at a median 0.63× of their V-7 level in G-26, so read any 2026 game against that, not against 1.0.
 - **Peaks** come from third-party trackers (Rolimons, RoMonitor, RoStats, RoWatcher, RoTrends) or press. A tracker's "all-time peak" covers only the period it has been recording `[lihfolk]`. Rolimons gives relative dates for recent peaks ("4 days ago"); those are converted to "about <date>". Where sources disagree, both are given.
 - **Prices** are public game-pass lists on the stated date `[VS]`. Developer products (repeatable purchases) are not on the store page; for the G-26 entries they were read from an unauthenticated web endpoint (`apis.roblox.com/developer-products/v2/universes/<id>/developerproducts`) that the Creator Docs do not describe (the documented Open Cloud list needs the owner's key), so it may change without notice. Older entries' product prices are guide-reported and marked.
-- **Limits of the evidence.** The LihFolk notes were written from store pages, APIs, press and guides; nobody played the games for them. Loop timings below are therefore press- or guide-reported unless marked otherwise; the same holds for the G-26 teardowns (§2.19–2.23), which come from endpoints, trackers and guides. Many G-26 tracker peaks fall on 21–22 Nov 2026, a weekend when several leaders ran Thanksgiving or Saturday events; no press report confirms them, so treat them as tracker-only. Before acting on a teardown, replay the first ten minutes yourself with §1.3: stores, tutorials and prices change every update.
+- **Limits of the evidence.** The LihFolk notes were written from store pages, APIs, press and guides; nobody played the games for them. Loop timings below are therefore press- or guide-reported unless marked otherwise; the same holds for the G-26 and G-28 teardowns (§2.19–2.28), which come from endpoints, store pages, thumbnails and trackers. Many G-26 tracker peaks fall on 21–22 Nov 2026, a weekend when several leaders ran Thanksgiving or Saturday events; no press report confirms them, so treat them as tracker-only. Before acting on a teardown, replay the first ten minutes yourself with §1.3: stores, tutorials and prices change every update.
 - **Conflict (peaks):** +1 Speed Keyboard Escape 4.04M (V-7, 19 Sep 2026) vs 7.26M (Rolimons, 18 Jul 2026); Animal Hospital about 564K (V-7) vs 736,948 (Rolimons via GosuGamers) vs 1.3M (RoWatcher, 10 Jul 2026). Rolimons dates three earlier conflicts (read 26 Nov 2026): Fisch 1,273,618 on 18 Oct 2025 (V-7 had 510K); Dress to Impress 1,743,147 on 14 Dec 2024 (press only reported 651K+ in Aug 2024); 99 Nights 14,153,173 on 4 Oct 2025. None of these changes a design decision.
 
 ## 1. Teardown method
@@ -344,6 +344,56 @@ Fields: **Is** (what and how big) · **Loop** (with timings) · **First minute**
 - **Risks:** a paid revive inside a run needs a free path and a cap; long runs on phones need reconnects; the premise is easy to copy, and this family already copies openly (100 Days at Sea, 14.6K in G-26, says in its description that it was inspired by 99 Nights in the Forest).
 - **Lessons:** (1) a distance counter is both the goal and the score, and marked miles turn the funnel into badges; (2) a one-line dare in the description ("No one has ever made it") is the hook; (3) a shared vehicle makes strangers a team without a party system; (4) cheap consumables (5–25 R$) and classes fit a run game better than passes; (5) comic products aimed at the monster sell fun without selling power over players.
 
+### 2.24 Anime Pixel Legends (a squad RPG takes first place)
+
+- **Is:** summon pixel heroes, build a squad and fight through story, raids and endless waves, "auto or manual". Created 5 Nov 2026 by FairsGames; 24-player servers; RPG › Turn-based RPG; 437M visits; 93% likes; 1.07M (G-28), tracker peak 1.52M.
+- **Loop (store page):** fight → summon currency → 90+ heroes from Rare to Divine → awaken, gear, crests → harder stage → World Boss, guild boss, boss rush. Pets, trading and an auction house sit around it.
+- **The curve:** an average of 18K in the week of 30 Nov, 669K the week after, above 1M in the week of 14 Dec (RoWatcher). What caused the jump is not known from outside.
+- **Money (measured):** 8 passes (Skip Summon Animation 99, 2× Speed 149, Bigger Bag 149, VIP 199, 2× Drops 399) and 90 products: gems 79–999, a starter bundle at 99, extra slots 99–499, skins 399–599, bundles to 1,999, Revive 49. 16th on Top Earning while first on Top Playing.
+- **Keeps (hypothesis):** progress continues without skill or attention; a shared boss and guild shop give weak squads a reason to log in.
+- **Spread:** thumbnails show one hero before and after ("LVL 1 → 99"), which is the whole promise.
+- **Risks:** anime-inspired heroes are an IP exposure; gems that buy summons are paid random items; 90 heroes need a schedule.
+- **Lessons:** (1) "that genre does not work on Roblox" is a guess until someone ships it for a phone; (2) flat art probably made a cast of 90 affordable (hypothesis; the team's costs are not public); (3) its passes sell speed and room, not raw power; (4) it ranked first for players online and sixteenth on Top Earning. The charts give neither payer conversion nor revenue per payer, so do not read either from them. Build plan: `genres/hero-collector-rpg.md`.
+
+### 2.25 Chop a Tree and Grow an Egg (a physical job with a risky walk home)
+
+- **Is:** chop fruit trees, run the fruit to your base, feed it to an egg, hatch pets that earn. Created 4 Nov 2026; 8-player servers; Simulation › Tycoon; 98% likes; 199K (G-28), tracker peak 612K.
+- **Loop (store page):** chop in 17 zones → carry → others can bonk you and set bear traps → feed the egg → it evolves → hatch → income → train Strength → next zone. 14 mutations; a Christmas map with its own fruit and shop.
+- **First minute (from the store page and images; not played):** an axe, a tree and a visible fruit. The verb needs no words.
+- **Money (measured):** 10 passes (mounts 199–999, Double Income 399, Bigger Pen 299, Double Inventory 349) and at least 100 products: trails from 19, a x2 offline claim at 32, cash by the hour 45–2,999, a 15-minute Steal Shield at 19, and a gift version of almost everything.
+- **Keeps (hypothesis):** each walk home is a small story with a risk in it; the egg changes shape as you feed it.
+- **Spread:** first-person hands and an axe biting into the trunk; "START → NOW".
+- **Risks:** selling a shield against other players' interference is close to paid protection; keep a free way to be safe.
+- **Lessons:** (1) theft works better when only what you carry is at risk; (2) one strong animation can carry the store page; (3) mounts are speed you can see; (4) 36 of 40 "chop a tree" results are under 1K, so this lane is still open for a different material.
+
+### 2.26 Thrift Off! (dress-up becomes a draft)
+
+- **Is:** grab clothes from a shared thrift shop, build the best board, win rounds, keep a collection. Created 29 Nov 2026; 12-player servers; 95% likes; 87K (G-28), tracker peak 125K, 577 visits per player online: a very young hit.
+- **Loop (store page):** theme → thrift → board → judged → cash → bigger wardrobe → next round.
+- **Money (measured):** 6 passes: Double Theme Vote 79, Big Board 99, Dye Kit 149, Lucky Thrifter 199, 2× Cash 399, VIP 399. 21 products: Starter Pack 59, +1 Minute 59, Pick the Next Theme 59, Restock My Rails 99, themed clothing drops at 129.
+- **Spread:** a gloved hand pulling one glowing dress off a rail: the verb, the rarity and the fashion theme in one frame.
+- **Risks:** +1 Minute and Lucky Thrifter may help you win a judged round. Fairness recommendation `[house]`: keep paid help out of judged rounds.
+- **Lessons:** (1) add scarcity to a creative game and it becomes a contest before anyone votes; (2) let players keep what they made; (3) a new style drop every few days is cheap content; (4) the leader of an old genre can be passed by changing one rule, not the theme.
+
+### 2.27 THE BLEAK (a monster that picks people up)
+
+- **Is:** 2–10 players in a facility; survivors shut the gates, one player is the monster. Created 6 Dec 2026; Survival › 1 vs All; 93% likes; 18 languages; 38K (G-28), tracker peak 81K.
+- **Loop (store page):** lobby → one Bleak → gates and containment → caught, thrown or safe → next monster.
+- **Money (measured):** Be Next Monster 19, Revive 19, Suit Color 29, coins 25–999, Coin Magnet 79, 2× Monster Chance 199, a taser holster 249, 2× Coins 349, monster skins 199–399.
+- **Spread:** thumbnails are staged like the game's own screen, in first person with the key prompt drawn in: "CLICK TO GRAB", "CLICK TO THROW". You know what your hands will do.
+- **Risks:** the store page says it is inspired by a known internet horror character: check that licence before building on one. Paid monster turns and a paid taser look like paid role chance and paid power, going by their names; their effect in play was not tested.
+- **Lessons:** (1) one physical gag is enough for a launch; (2) translate at launch: 18 languages in the first month; (3) a prompt inside the picture is a tutorial; (4) sell looks for the monster, because everyone looks at it. Build plan and the fair version: `genres/one-vs-all.md`.
+
+### 2.28 Roburbia (role-play that remembers)
+
+- **Is:** suburban family life with babies that grow into toddlers, a preschool, birthdays and homes. Created 14 Jun 2026; 8-player servers; Roleplay & avatar sim › Life; 92% likes; 113K (G-28), tracker peak 155K.
+- **The curve:** a monthly average of 7.7K became 67K (RoStats) in the month of the updates that let a child grow up. The game was six months old by then; the timing fits the updates but does not prove they caused it.
+- **Loop (store page):** care → first birthday → walking, talking toddler with a personality → preschool, lunchboxes, parties → a better home → share the home and earn coins.
+- **Money (measured):** 9 passes 99–299 (Starter Kit 99, Build Slots 149, Architect 199, Happy Baby 249, Club Roburbia 299) and cash packs 49–1,999.
+- **Keeps:** something in the world is older than it was yesterday, and it is yours.
+- **Risks:** a long content bill per life stage; a hangout framing would make it 16+ (`genres/social-roleplay.md`).
+- **Lessons:** (1) in a genre of stages without memory, progress is the new verb; (2) small servers make a neighbourhood; (3) update titles that name a life event ("Toddler Update") explain themselves; (4) a game can break out in month six (hypothesis: because the update changed what it is about).
+
 ## 3. Cross-game patterns, ranked
 
 Count = teardowns above (of 23) where the cited evidence shows the pattern. Absence means "not evidenced", not "absent". Codes: GaG, SaB, SAE, PS99, BF, BH, AM, DO, DTI, BSS, TD, BB, FI, DR, 99N, CM (§2.16), ToH, +1, TFA (§2.19), HRR, DW, ACX, 100M.
@@ -376,6 +426,7 @@ Reading: patterns 1–4 are close to table stakes; 5 is the honest shape of succ
 | Theme-only clone waves | 21 brainrot spin-offs at a median 8.4K CCU; of 40 "Steal a" results 7 above 10K; standalone RNG games fall under 3K fast; dozens of "+1 … Escape" variants (V-7) | Clone fatigue | Parent's 30-day peak under about 10% of all-time; your pitch needs the parent's name | A new verb, own art and place file; see §5 |
 | Plants vs Brainrots | 8.65M peak on 11 Oct 2025 (Rolimons) to 2.5K (LF-29) | Loop loyalty, not title loyalty | Each event peak lower than the last | A mechanic per major update; plan the floor |
 | November 2026 format churn | Same-hour snapshots: 38 mid-tier games named in V-7 stood at a median 0.27× of their 7 Nov CCU on 26 Nov, against 0.63× for pre-2026 games; 18 of the 38 kept under a quarter: +1 Spider Arm 30.4K → 2.2K, Bug Evolution 29.4K → 2.0K, Bike For Egg 37K → 6.3K, Kukirin Life 29K → 2.1K, My Small Business 20.3K → 992 (G-26 and the parallel market pull, 10:05 UTC) | Format fatigue; 95–98% approval did not protect them | A newer format for the same audience climbing the chart (throw-for-distance, ragdoll) | Plan the next verb before launch; a meta loop that outlives the format (§5) |
+| December 2026 format churn | 47 format games named on 26 Nov stood at a median 0.37× on 28 Dec, while 30 established games stood at 1.6×; 19 of the 47 kept under a quarter: Throw Food For Animals 168K → 9.5K, Throw a Seed 35.5K → 0.5K, Shoot Arrows For Animals 29.4K → 0.4K, Ant Evolution 12.9K → 1.3K, Anime Crusaders X 105K → 20K after its event (G-26, G-28) | Format fatigue in a month when the platform grew | The same players trying a newer verb (snipe, chop) | Ship the second verb before week 3; judge a relaunch by its fourth week, not its first |
 | DONT SPLASH; Cat Battles | DONT SPLASH: 167K peak about 5 Nov to 12.2K, 85.2% approval, 7.5 min average playtime; Cat Battles: 100K on 24 Oct to 1.3K, 73.2%, 7.8 min (Rolimons; G-26) | Single gimmick with short sessions | Average playtime under 10 min in the first week | A second activity and a progression layer before pushing events or ads |
 | Kick a Lucky Block; Animal Hospital | 1.7M (23 May 2026) to 13K in about five months (V-7); Animal Hospital peaked at 0.56–1.3M (sources conflict), won Best New Game and three more awards on 12 Sep 2026 (Roblox newsroom) and sits at 18–21.5K (V-7; RoWatcher) | Single gimmick | Session length shrinking; the second week of play repeats the first | A meta loop before launch; a second verb by week 4 |
 | The Forge | About 1.05M (Dec 2025) to 3.2K (Oct 2026) (Adellion via LihFolk); one blog says updates stopped and communication went quiet (Roonby, 2026-07; single weak source) | Update drought | No update stamp for weeks; silent community channels | A cadence you can keep; say when the next update is |
@@ -406,6 +457,8 @@ The vault's lifecycle model (inference, V-7): a mega-hit peaks 7–8 weeks after
 
 What 7–26 Nov 2026 added (measured, G-26 against V-7 and Rolimons): **format waves now turn in 3–6 weeks.** The +1, egg-journey and cozy-management leaders of 7 Nov kept a median 0.27× of their CCU in 19 days against 0.63× for pre-2026 games (§4), while the next formats (throw-for-distance §2.19, ragdoll sandboxes §2.20) rose for the same audience. A follower that changed the object inside the parent's rise still worked: Throw a Seed, created seven weeks after Throw Food For Animals, peaked at 173K in 15 days. A third path appeared for live games with depth: a dated **relaunch** (Dandy's World 1.0: 128K to about 790K; Anime Crusaders X: an all-time record 18 months in) gives a spike of days, so it must ship systems, not only content.
 
+What December 2026 added (measured, G-28): **the holiday lifts what already has history.** Old games with something to work toward took the gains (Murder Mystery 2 8×, Bee Swarm Simulator 4.5×, Fisch 3.7×), while format games shrank through the busiest weeks of the year. New number ones still appear, but from depth (Anime Pixel Legends, §2.24) or from a new physical verb (§2.25). November's two relaunch records were spikes: Anime Crusaders X was back at 20K a month later; Dandy's World held 90K.
+
 **Conflict:** the vault puts the clone window at 2–8 weeks into the parent's rise; LihFolk derives 2–6 weeks. Both are inferences from the same public curves and nobody has measured it. Use "inside the first two months of a visible rise, earlier is better", and do not treat either number as a deadline you can plan to the day.
 
 | Question | Trend remix | Durable or evergreen |
@@ -423,13 +476,13 @@ Honest risks of a fast clone:
 - **You are probably late.** By the time a trend is obvious on the charts, the leader has months of content. Followers that were not first or second peaked one to two orders of magnitude lower `[lihfolk]`.
 - **The platform filters copies.** Games whose metadata and place files closely resemble existing games are no longer prioritised for recommendations `[official]`; Roblox's own advice is to add your own spin.
 - **Copying expression is the legal risk.** Mechanics are generally free to use; UI layout, art and names are what the Steal a Brainrot owners sued over (at least four suits since Nov 2025, Bloomberg via The Star). Not legal advice.
-- **New games reach older players first.** The 100-play gate (250 until 19 Nov 2026) before Kids and Select audiences `[VS]` (`market-scan-2026-11.md`) puts weeks between a launch and the core 9–15 trend audience.
+- **New games reach older players first.** The 100-play gate (250 until 19 Nov 2026) before Kids and Select audiences `[VS]` (`market-scan-2026-12.md`) puts weeks between a launch and the core 9–15 trend audience.
 - **House rules make a 7-day clone impossible.** **Conflict:** LihFolk's trend-game skill plans a 7-day build from reusable templates and its own asset pack. Under house rule 1 every visible asset is authored in Blender with real collision, so that plan does not apply here. `[house]` The compliant version is a **format kit** built before any trend: your own server-authoritative codebase (plots, income per second, rarity tables, rebirth, timers, receipts) and your own Blender kit (plot, pads, pedestals, UI frames, VFX). A remix is then a new verb, a new theme mesh set and tuning, not a new game.
 - **Spikes with short sessions fade fastest.** Approval of 90%+ with 25–30 min sessions predicted longevity better than spike size (Adellion via LihFolk, `[community]`). **Conflict (26 Nov 2026):** across 43 games created Aug–Oct 2026 with a 30-day peak above 30K, approval did not predict who kept players (most were above 90%; My Small Business at 95.5% and 20.5 min sessions fell 98% from peak), and longer average playtime helped only weakly (Rolimons; this file's count). Under 10 minutes is still a warning (DONT SPLASH, Cat Battles, §4); 90%+ and 20+ minutes is necessary, not sufficient, when the whole format is fading.
 
 Decision rules:
 
-1. Chase a trend only if all four hold: the parent is still rising and under about 8 weeks old; you can state one new verb in a sentence and show it in the thumbnail; your format kit makes a playable build possible in about 2 weeks `[house]`; you have a plan for the first 250 engaged 16+ plays.
+1. Chase a trend only if all four hold: the parent is still rising and under about 8 weeks old; you can state one new verb in a sentence and show it in the thumbnail; your format kit makes a playable build possible in about 2 weeks `[house]`; you have a plan for the first 100 engaged 16+ plays.
 2. If the parent has peaked, do not reskin. Either remix the loop with a new verb for the same audience (Escape Tsunami about 5M; Steal An Egg 14.3M a year after the original) or go durable. In Nov 2026 "peaked" arrived within 3–6 weeks of a format's first hit, so check the parent's 7-day trend, not its age.
 3. Choose durable when the team can keep a cadence for six months and the idea has co-op roles, skill, or a collection deep enough to survive a month without content.
 4. Whichever you choose, write the floor plan now: what the game is at 5% of its peak, and whether that still pays for weekly updates.
@@ -496,6 +549,8 @@ Accessed 2026-11-10. News and tracker sites could not be fetched then; those ent
 - https://roonby.com/2026/07/10/9-roblox-games-that-are-big-and-flop-downfalls-of-the-most-popular-games/ (search summary; The Forge, single weak source)
 - https://gamertweak.com/what-happened-toilet-tower-defense and https://www.game.guide/why-was-toilet-tower-defense-deleted-on-roblox (search summaries; reported takedown, unconfirmed)
 - https://app.mergerlinks.com/transactions/2025-02-04-brookhaven (search summary; acquisition)
+28 Dec 2026 refresh (G-28; accessed 2026-12-28): Roblox explore, games, votes, game-pass, developer-product and thumbnail endpoints; RoWatcher API and weekly reports; RoStats December chart. Links and method: `references/market-scan-2026-12.md` §Sources. The five December games were not played for these teardowns.
+
 26 Nov 2026 refresh (G-26; accessed 2026-11-26; raw pulls kept in the research scratch folder `data/genres/`):
 
 - Roblox endpoints (measured, 10:01–10:17 UTC): `apis.roblox.com/explore-api/v1/get-sorts` (Top Playing Now, Top Trending, Up-and-Coming), `games.roblox.com/v1/games?universeIds=` (playing, visits, favourites, created, server size, dashboard genre), `apis.roblox.com/game-passes/v1/universes/<id>/game-passes?passView=Full` (the older `games.roblox.com/v1/games/<id>/game-passes` returned errors that day), `apis.roblox.com/developer-products/v2/universes/<id>/developerproducts` (undocumented; the documented Open Cloud list is https://create.roblox.com/docs/cloud/reference/features/developer-products, read), `apis.roblox.com/search-api/omni-search` (first-40 counts), thumbnails API (icons and first thumbnails viewed, not copied)

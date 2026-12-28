@@ -14,7 +14,7 @@ Terms: *possession model* = while a player has the ball it is positioned at thei
 
 ## Snapshot
 
-- Market position: **solid middle tier; physics sports rising** (vault, 7 Nov), confirmed by 26 Nov 2026 (10:00 UTC): Volleyball Legends 38K → 24K, Illegal Soccer 36K → 19K, Practical Basketball 17K after a 147K peak in early Nov (it rose 523% on an update). New physics and arcade sports created in Oct–Nov: Ragdoll Soccer 18.5K (created 13 Oct; 4v4 quickplay and 8v8 pro servers with referees, offsides and VAR; peak 87.6K; but 73.7% approval and 9.1 min sessions), Volley Bomb 9.2K (created 1 Nov; the ball explodes when it lands in your square; peak 45K), Slap Volleyball 7.8K, Volleyball: Spike Evolved 4.9K, CRAZY 8 Ball 4.0K (pool with abilities), Turbo Soccer 5.2K (car soccer, peak 32.8K). Volleyball variants are the densest pocket. A physics-sports × incremental pairing was judged weak (already covered by a lucky-block kicker).
+- Market position (28 Dec 2026, 07:28 UTC): **rising into a World Cup year**. Since 26 Nov: Volleyball Legends 24K → 74K, Practical Basketball 17K → 44K (#15 on Top Earning), Illegal Soccer 19K → 20.5K, Ragdoll Soccer 18.5K → 19.8K, Slap Volleyball! 7.8K → 11.8K, Blue Lock: Rivals 10.5K. New: solo mastery on water, Velo 17.8K (cycling a floating course; 12 Dec; 96% likes) and Surf Giant Wave 11.5K (20 Dec; 97%). Faded: Volley Bomb 9.2K → 0.9K. Roblox names soccer as a 2027 theme around the Women's World Cup in Brazil `[official]`; "soccer" already has 3 results above 10K and 16 at 1–10K, "volleyball" only 2 and 3.
 - Roblox publishes a rewarded-video playbook for the genre and cites NFL Universe Football and Blue Lock Rivals `[official]`.
 - Styles `[lihfolk]`: realistic (teamwork, positioning; older fans and leagues), arcade (simplified rules, exaggerated physics; broad and young) and ability sports (powers and character kits; the anime and battlegrounds audience). Arcade and ability styles fit phones and the platform's audience better.
 - Audience: competitive but social; community-run leagues on private servers are a major growth source `[lihfolk]`.
@@ -174,6 +174,7 @@ return positionAt
 
 Accessed 2026-11-10.
 
+- 28 Dec 2026 refresh (accessed 2026-12-28): Roblox explore, games, votes and search endpoints at 07:28–07:45 UTC on a Monday of the holiday week; tracker peaks are RoWatcher's (highest reading since it began following each game). Method, dataset and full source list: `references/market-scan-2026-12.md`.
 - Owner's vault distillation: `references/market-scan-2026-11.md`, `references/market-research-v2-raw.md` (read; 2026-11-07 snapshot).
 - LihFolk Vault V2 (CC BY 4.0, https://github.com/lihfolk-cy/v2-vault): `10 Game Design and Genres/Genre Playbook - Sports.md` (read)
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/promotion/rewarded-video-playbooks/sports.md (read)

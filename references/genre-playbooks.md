@@ -1,6 +1,6 @@
 # Genre playbooks: index and cross-genre rules
 
-Routes a concept or a live game to its deep playbook in `references/genres/`, and holds the rules that apply to every genre and to hybrids. Open it first when choosing or naming a genre, then open the one or two genre files it points to. Market positions are the owner's vault snapshot of 2026-11-07 `[VS]` (see `market-scan-2026-11.md`), refreshed on 2026-11-26 from Roblox's chart and games endpoints at 10:00 UTC on a Thursday (pre-2026 games then stood at a median 0.63× of their 7 Nov level, so read every 26 Nov figure against that); rewarded-video benchmarks are Roblox's genre playbooks `[official]` `[VS]`; points tagged `[lihfolk]` are adapted from LihFolk Vault V2 (October 2026).
+Routes a concept or a live game to its deep playbook in `references/genres/`, and holds the rules that apply to every genre and to hybrids. Open it first when choosing or naming a genre, then open the one or two genre files it points to. Market positions are from 28 December 2026, 07:28 UTC `[VS]` (`market-scan-2026-12.md`), a holiday week in which established games stood at a median 1.6× their 26 November level; rewarded-video benchmarks are Roblox's genre playbooks `[official]` `[VS]`; points tagged `[lihfolk]` are adapted from LihFolk Vault V2 (October 2026).
 
 ## Start here by level
 
@@ -14,42 +14,44 @@ Terms: *host loop* = the loop that fills most minutes of play; *layer* = a syste
 
 ## How to pick a genre
 
-1. **Start from the spine, then the verb.** Every 2025–26 mega-hit runs a stat or income per second → multipliers from a collection → rebirth, plus one new action or a visible journey (steal, grow, kick, throw, climb, bike, dig, roll, draw routes). Put originality in the verb, not the theme.
-2. **Read the status column below.** Rising or durable with an open pairing beats saturated. A clone wins only if it ships 2–8 weeks into the parent's rise; format clones get about two weeks of attention; remixes with a new action far outperform reskins. In November 2026 whole formats turned in 3–6 weeks: the +1, egg-journey and cozy-management leaders of 7 Nov kept a median 0.27× of their CCU by 26 Nov while throw-for-distance and ragdoll games rose for the same audience (`case-studies-teardowns.md` §4, §5).
+1. **Start from the spine, then the verb.** Every 2025–26 mega-hit runs a stat or income per second → multipliers from a collection → rebirth, plus one new action or a visible journey (steal, grow, kick, throw, climb, dig, roll, draw routes; in December chop, snipe, thrift, squeeze). Put originality in the verb, not the theme.
+2. **Read the status column below.** Rising or durable with an open pairing beats saturated. A clone wins only if it ships 2–8 weeks into the parent's rise; format clones get about two weeks of attention; remixes with a new action far outperform reskins. Formats turn in 3–6 weeks: the 47 format games named in the late-November scan kept a median 0.37× of their CCU by 28 December while established games gained (`case-studies-teardowns.md` §4, §5).
 3. **Match the team to the content bill.** Every visible asset is a Blender model. Obby, +1, simulator and tycoon need tens of assets; RPG, roleplay and shooter need hundreds. Count the asset list before committing.
 4. **Match the audience and reach.** Younger players prefer exploration, experimentation and socialising over competition; older players (16+) invest more time and money and form communities `[official]`. Social beats solo. A Moderate label loses Roblox Kids (5–8) and keeps Select (9–15) and 16+; Content May Vary, social hangouts and free-form user creation are 16+; Restricted is 18+ `[official]` `[VS]`.
 5. **Check lifecycle against patience.** Mega-hits peak in 7–8 weeks and fall 90–99% within 6–12 months; single-gimmick format hits lose 90%+ in 1–4 months; durable games (co-op or skill play, real depth, weekly updates) hold for years.
 6. **Run the three-layer loop test** `[official]`: minute-to-minute interaction → most repeated action cycle → progression engine. Each layer must feed the next. Prototype loop, UI, rules and edge cases before art.
 7. **For a live game, classify by what players do most**, not by the title. If two files fit, the host loop (the one that fills most minutes) leads and the other is a layer; see hybrids below.
 
-Dashboard genre settings `[official]` `[VS]`: set genre and optional subgenre in Creator Dashboard; changeable once every three months; Roblox may correct an inaccurate genre (appeal possible). The selected genre feeds genre charts but is not a Recommended For You ranking input. For current trends and what to build, consult the owner's vault (`Roblox Research/2026-11 Market Scan/_MOC.md`).
+Dashboard genre settings `[official]` `[VS]`: set genre and optional subgenre in Creator Dashboard; changeable once every three months; Roblox may correct an inaccurate genre (appeal possible). The selected genre feeds genre charts but is not a Recommended For You ranking input. For current trends and what to build, open `market-scan-2026-12.md`.
 
 ## Routing table
 
-| Genre | File | Loop in one line | Status (7 Nov → 26 Nov 2026) | Dashboard genre › subgenre |
+| Genre | File | Loop in one line | Status (28 Dec 2026) | Dashboard genre › subgenre |
 |---|---|---|---|---|
-| Throw-for-distance collection | `genres/throw-for-distance.md` | Train power → throw down a runway → distance is luck → collect → plot income | New and rising: Throw Food For Animals 164K (2.45M event peak, 21–22 Nov), followers 10–35K; crowded tail | Simulation › Tycoon or Incremental Simulator |
-| Tycoon and cozy management | `genres/tycoon-and-cozy-management.md` | Do the job by hand on your plot → hire → expand → idle income → rebirth | Was rising (10–20K leaders); the 7 Nov leaders fell 40–95% (My Small Business 20K → 1K) while new hands-on shops took the slots (Warnetopia 12K, Barber Empire 11K); menu sims under 1K | Simulation › Tycoon |
-| Simulator, incremental, clicker | `genres/simulator-incremental.md` | Act → number up → upgrade → zone → rebirth | Crowded long tail; "clean the ___" clearing games rising (Clean The Ballpit 17K); Tap Simulator REBORN up to 45K | Simulation › Incremental Simulator / Idle |
-| RNG and aura rolling | `genres/rng-rolling.md` | Roll → reveal → keep best → convert duplicates → shift luck → raise cap | Winner-take-most: Sol's RNG holds 40K; Anime Dice 30K → 7K | Simulation › Incremental Simulator / Idle |
-| Fishing and catch collection | `genres/fishing.md` | Cast → reel minigame → catch with rarity → index → better rod → new water | Durable (Fish It 68K, Fisch 56K); cast-for-distance followers rising (Fish For Sea Animals 29K) | Simulation |
-| Pet collection and hatching | `genres/pet-collection-hatching.md` | Earn → hatch (odds shown) → equip → merge → index → trade | Dominant (Adopt Me 125K, Pet Simulator 99 86–92K); egg journeys fell 65–90% (Bike For Egg 37K → 6K) | Roleplay & avatar sim › Pet Care, or the host loop's genre |
-| +1 per second and Evolution | `genres/plus-one-evolution.md` | Train a stat → run the stage lane for Wins → eggs and pads → World → rebirth | Fading fast: 7 Nov leaders kept 6–24% (+1 Venom 46K → 8.6K, +1 Spider Arm 30K → 2.2K) | Simulation › Incremental Simulator |
-| Steal-and-defend (base raid) | `genres/steal-and-defend.md` | Acquire → earn per second at base → steal rarer → lock and defend → rebirth | Peaked, saturated, still #1 (Steal An Egg 706K; 6.9M event spike 21 Nov) | No steal subgenre exists; pick by core loop (Simulation › Tycoon or Incremental Simulator) |
-| Obby and tower | `genres/obby-tower.md` | Attempt → fail → checkpoint → next stage | Evergreen leader at under half its 7 Nov level (Tower of Hell 16K); +1 obby wave over | Obby & platformer › Classic / Tower Obby |
-| Horror and co-op escape | `genres/horror-coop-escape.md` | Explore → tension → chase → escape → next floor | Post-Halloween fall; liminal spike faded (DONT SPLASH 81K → 12K); Dandy's World 1.0 relaunch hit about 790K; ape and monster-tag games rising | Survival › Escape / 1 vs All (no horror genre exists) |
-| RPG, dungeon, roguelite | `genres/rpg-dungeon.md` | Quest or room → fight → XP and loot → stronger → harder | Evergreen top (Blox Fruits 210K); costly to enter | RPG › Action RPG / Open World & Survival RPG |
-| Fighting, battlegrounds, anime gacha | `genres/fighting-battlegrounds.md` | Spawn → combo and abilities → kill or die → respawn | Durable upper-middle (32–48K); physics fighters and block-style PvP new (Half Punch 13K, Unstable SMP FFA 17K) | Action › Battlegrounds & Fighting |
-| Tower defence | `genres/tower-defense.md` | Loadout → place and upgrade → survive waves → summon and level | Anime-led; Anime Crusaders X relaunch to 105K (record); Anime Adventures 68K | Strategy › Tower Defense |
-| Social roleplay and life-sim | `genres/social-roleplay.md` | Customise self and space → act out roles → show off and collect | Evergreen, dominant (Brookhaven 194K) | Roleplay & avatar sim › Life |
-| Fashion, dress-up, judged creation | `genres/fashion-dress-up.md` | Theme → timed creation → runway → peer vote → podium → payout | Past peak, still large (Dress To Impress 35K) | Roleplay & avatar sim › Dress Up |
-| Social deduction and hidden roles | `genres/social-deduction.md` | Role reveal → short round of hunt and survive → full reveal → rewards | Evergreen (MM2 66K; 2.24M spike on 25 Oct) | Survival › 1 vs All |
-| Survival and crafting | `genres/survival-crafting.md` | Gather → craft → build → survive the night → expand | Durable (99 Nights 151K); co-op journey survival rising (100 Miles Down the River 24K) | Survival, or RPG › Open World & Survival RPG |
-| Shooter and PvP duels | `genres/shooter-pvp.md` | Queue → rounds of engage, shoot, reposition → result → rank | One durable leader (RIVALS 121K); destructible voxel war new (Voxel Wars 20K) | Shooter › Deathmatch Shooter |
-| Racing and driving | `genres/racing-driving.md` | Drive → earn → buy or tune a car → races and meets | Middle (Driving Empire 20K); scooter wave over (Kukirin Life 29K → 2K); crash physics rising (BloxNG 21K) | Sports & racing › Racing; Simulation › Vehicle Sim |
-| Sports and physics sports | `genres/sports.md` | Kick-off → possessions → score → result → rematch | Middle (Volleyball Legends 24K); physics sports confirmed (Ragdoll Soccer 19K, Volley Bomb 9K) | Sports & racing › Sports |
-| Party and minigame collections | `genres/party-minigames.md` | Intermission → rule card → 1–3 min minigame → results → next | Long-standing; show-tied spikes fade; word and drawing party games new (Name Them All 7K, Draw Your Cart! 9K) | Party & casual › Minigame |
-| Physics sandbox and ragdoll | `genres/physics-sandbox.md` | Grab or launch → fling → be flung → invent games | Wave peaked mid-Nov: Hyper Realistic Ragdoll 55K (201K peak) with an unlock ladder on 1-player servers; 17 of 40 "ragdoll" results above 2K | Simulation › Physics Sim |
+| Throw-for-distance collection | `genres/throw-for-distance.md` | Train power → throw down a runway → distance is luck → collect → plot income | First wave over (Throw Food 168K → 9.5K since 26 Nov); second wave past its peak (Snipe For Animals 101K, Throw An Egg Into Space 56K) | Simulation › Tycoon or Incremental Simulator |
+| Tycoon and cozy management | `genres/tycoon-and-cozy-management.md` | Do the job by hand on your plot → hire → expand → idle income → rebirth | Themes rotate every 2–4 weeks; Build a Bakery 40K lasts because it is also a collection; new hands-on jobs 10–25K | Simulation › Tycoon |
+| Simulator, incremental, clicker | `genres/simulator-incremental.md` | Act → number up → upgrade → zone → rebirth | Menus empty, hands win: Chop a Tree 199K, Bee Swarm 203K, close-up ASMR 11–24K; number-first games under 3K | Simulation › Incremental Simulator / Idle |
+| RNG and aura rolling | `genres/rng-rolling.md` | Roll → reveal → keep best → convert duplicates → shift luck → raise cap | Winner-take-most: Sol's RNG 39K; every other standalone roller under 1K. Strong as a layer | Simulation › Incremental Simulator / Idle |
+| Fishing and catch collection | `genres/fishing.md` | Cast → reel minigame → catch with rarity → index → better rod → new water | Durable and rising: Fisch 207K, Fish It 93K, Native Southerner 47K; small followers emptied | Simulation |
+| Pet collection and hatching | `genres/pet-collection-hatching.md` | Earn → hatch (odds shown) → equip → merge → index → trade | Dominant: Adopt Me 386K, Pet Simulator 99 90K; eggs now sit on top of a physical job | Roleplay & avatar sim › Pet Care, or the host loop's genre |
+| +1 per second and Evolution | `genres/plus-one-evolution.md` | Train a stat → run the stage lane for Wins → eggs and pads → World → rebirth | Long tail: one +1 game above 10K. Use as a layer | Simulation › Incremental Simulator |
+| Steal-and-defend (base raid) | `genres/steal-and-defend.md` | Acquire → earn per second at base → steal rarer → lock and defend → rebirth | Saturated; three games own it (Steal An Egg 631K, Steal an Anime Pack 94K, Steal a Brainrot 88K) | No steal subgenre exists; pick by core loop (Simulation › Tycoon or Incremental Simulator) |
+| Obby and tower | `genres/obby-tower.md` | Attempt → fail → checkpoint → next stage | Evergreen but flat (Tower of Hell 15K); obbies with one physical joke 9–17K | Obby & platformer › Classic / Tower Obby |
+| Horror and co-op escape | `genres/horror-coop-escape.md` | Explore → tension → chase → escape → next floor | Rising: friend-mimic stories 23–52K, Dandy's World 90K | Survival › Escape / 1 vs All (no horror genre exists) |
+| One versus all (monster rounds) | `genres/one-vs-all.md` | Queue → one monster hunts, the rest do a job → escape or get caught → next monster | Rising: Violence District 64K, Forsaken 45K, THE BLEAK 38K in three weeks | Survival › 1 vs All |
+| RPG, dungeon, roguelite | `genres/rpg-dungeon.md` | Quest or room → fight → XP and loot → stronger → harder | Top of the platform (Blox Fruits 770K, CALAMITY 77K); costly to enter | RPG › Action RPG / Open World & Survival RPG |
+| Hero collector and squad RPG | `genres/hero-collector-rpg.md` | Summon → build a squad → fight automatically or by turns → awaken → harder stage | **#1 on the platform** (Anime Pixel Legends 1.07M), one leader, few followers | RPG › Turn-based RPG |
+| Fighting, battlegrounds, anime gacha | `genres/fighting-battlegrounds.md` | Spawn → combo and abilities → kill or die → respawn | Durable (TSB 84K, JJS 64K); physics fighters rising (Half Ragdoll 35K) | Action › Battlegrounds & Fighting |
+| Tower defence | `genres/tower-defense.md` | Loadout → place and upgrade → survive waves → summon and level | Durable (Anime Adventures 63K, Toilet TD 52K); Reverse Tower Defense 24K opened a new lane | Strategy › Tower Defense |
+| Social roleplay and life-sim | `genres/social-roleplay.md` | Customise self and space → act out roles → show off and collect | Dominant (Brookhaven 299K); Roburbia 113K shows a family that grows up | Roleplay & avatar sim › Life |
+| Fashion, dress-up, judged creation | `genres/fashion-dress-up.md` | Theme → timed creation → runway → peer vote → podium → payout | New leader: Thrift Off! 87K; Dress To Impress 35K | Roleplay & avatar sim › Dress Up |
+| Social deduction and hidden roles | `genres/social-deduction.md` | Role reveal → short round of hunt and survive → full reveal → rewards | Evergreen, 8× in a month (Murder Mystery 2 535K) | Survival › 1 vs All |
+| Survival and crafting | `genres/survival-crafting.md` | Gather → craft → build → survive the night → expand | Durable (99 Nights 178K); co-op vehicle journeys 13–54K and one-block survival 22K rising | Survival, or RPG › Open World & Survival RPG |
+| Shooter and PvP duels | `genres/shooter-pvp.md` | Queue → rounds of engage, shoot, reposition → result → rank | One leader (RIVALS 153K); Voxel Wars 36K; gate-runner Last Warzone 30K forming | Shooter › Deathmatch Shooter |
+| Racing and driving | `genres/racing-driving.md` | Drive → earn → buy or tune a car → races and meets | Steady (Driving Empire 25K); growth is in road trips and driving jobs | Sports & racing › Racing; Simulation › Vehicle Sim |
+| Sports and physics sports | `genres/sports.md` | Kick-off → possessions → score → result → rematch | Rising into 2027 (Volleyball Legends 74K, Practical Basketball 44K) | Sports & racing › Sports |
+| Party and minigame collections | `genres/party-minigames.md` | Intermission → rule card → 1–3 min minigame → results → next | Rising in wit duels (RoChess 13K, Word Battle 8K); draw-to-play faded | Party & casual › Minigame |
+| Physics sandbox and ragdoll | `genres/physics-sandbox.md` | Grab or launch → fling → be flung → invent games | Leader holds (Hyper Realistic Ragdoll 77K); followers crowd in at 57–79% likes | Simulation › Physics Sim |
 
 Each genre file uses the same headings: Start here by level · Snapshot · Core loop with timings · First 5 minutes · Progression and economy shape · Monetisation set that fits · Retention and social hooks · UI patterns · Systems to build, in order · Technical hot spots · The one-new-verb angle · Common failure modes · Level-up checklist for a live game · Review gate · Sources. They hold genre specifics only: tutorial craft is in `tutorial-and-onboarding.md` (its §10 has a row per genre), screen recipes in `ui-screen-recipes.md`, effect recipes in `vfx-recipes.md`, the look in `art-direction-and-quality-bar.md`, intros in `cutscenes-and-cinematics.md`.
 
@@ -92,16 +94,18 @@ Most 2026 hits are hybrids: an idle core plus one borrowed system. Rules:
 - **The stat must become a place.** Hybrids that only add a number (a "+1" on an egg game) fail; hybrids that add a trip or an action (bike, climb, steal, draw) chart (vault).
 - **Check the pairing is open** by searching the first 40 results for both parents and counting games above 2K CCU.
 
-| Pairing | Host file (in `genres/`) | Layer file | Vault verdict (2026-11-07; 26 Nov notes in brackets) |
+| Pairing | Host file (in `genres/`) | Layer file | Verdict (28 Dec 2026) |
 |---|---|---|---|
-| +1 Stage lane × eggs × snowball theme | plus-one-evolution | pet-collection-hatching | Gap (owner's December game) (still open: snowball titles at 18–197 players) |
-| Hands-on warehouse × drawn routes | tycoon-and-cozy-management | — | Gap, with real competition still rising (26 Nov: LINE UP! 11.7K → 7.0K; warehouse and delivery titles 100–400) |
-| Fishing × anomaly horror | fishing | horror-coop-escape | Gap; longest expected life (still nothing above 2K) |
-| Ragdoll launch × incremental | physics-sandbox | plus-one-evolution | Gap; 1–4 month lifespan (partly filled: Throw a Friend for Monsters 10K, a throw-a-friend collection) |
-| Steal × tower defence | tower-defense | steal-and-defend | Partial gap |
-| +1 stat × eggs with no journey | — | — | Fails |
-| Throw-for-distance × fishing cast | throw-for-distance | fishing | (Taken by 26 Nov: Fish For Sea Animals 29K, Cast For Fish! 14K) |
-| Steal a ___ × new theme; X Incremental × any theme; standalone RNG; anomaly × job sim; "Throw ___ For ___" × a new noun | — | — | Saturated or crowded (26 Nov: 23 of 31 "Throw ___" titles under 1K) |
+| By-hand job × carry it home × eggs | simulator-incremental | pet-collection-hatching | **Open:** Chop a Tree holds 199K and almost nobody has followed |
+| Squad RPG × a place you walk through | hero-collector-rpg | rpg-dungeon | Open; large content bill |
+| Vehicle journey × "that is not your friend" | survival-crafting | horror-coop-escape | Open: both parents rise; The Last Train is the nearest |
+| One versus all × moving furniture, cleaning or cooking | one-vs-all | tycoon-and-cozy-management | Open; comic and bloodless, so it can stay Mild |
+| Building sandbox × client briefs | social-roleplay | tycoon-and-cozy-management | Open: five sandboxes at 12–17K, none with goals |
+| Fishing × anomaly horror | fishing | horror-coop-escape | Open; longest expected life, still nothing above 2K |
+| Hands-on warehouse × drawn routes | tycoon-and-cozy-management | — | Unproven: LINE UP! fell to 3.8K |
+| Ragdoll launch × incremental | physics-sandbox | plus-one-evolution | Unproven; 1–4 month life |
+| Steal × tower defence | tower-defense | steal-and-defend | Weak: steal is saturated |
+| +1 stat × eggs with no journey; Steal a ___ × new theme; X Incremental × any theme; standalone RNG; "___ For Animals" × a new noun | — | — | Fails or saturated |
 
 ## Formats without a dedicated file
 
@@ -127,8 +131,8 @@ Racing, fishing, sports, RNG, fashion, social deduction, party minigames, physic
 | Good CCU, low revenue | Pass-only catalogue; no repeatable products; offers at bad moments | Dev-product ladder; positive-moment triggers | `monetization-and-policy.md` |
 | Server lag grows with players or waves | Humanoid crowds, physical parts, per-frame replication | Data on the server, pooled visuals on clients | Genre file §Technical hot spots |
 | Exploiters ruin leaderboards or fights | Client-trusted amounts, hits or checkpoints | Intent-only remotes; server validation or server authority | `networking-and-security.md` |
-| Impressions fall after a clone wave | Near-duplicate title, art or place file | Distinct metadata, art and verb | `market-scan-2026-11.md` |
-| Under-16 audience missing | Hangout or free-form-creation classification (16+), a label above Moderate, or the 100-play gate (250 until 19 Nov 2026) not yet passed; Kids (5–8) missing alone means a Moderate label | Redesign to a structured activity and the lowest honest label; retake the questionnaire; bring age-checked 16+ players first | `genres/social-roleplay.md`, `genres/horror-coop-escape.md`, `market-scan-2026-11.md` |
+| Impressions fall after a clone wave | Near-duplicate title, art or place file | Distinct metadata, art and verb | `market-scan-2026-12.md` |
+| Under-16 audience missing | Hangout or free-form-creation classification (16+), a label above Moderate, or the 100-play gate (250 until 19 Nov 2026) not yet passed; Kids (5–8) missing alone means a Moderate label | Redesign to a structured activity and the lowest honest label; retake the questionnaire; bring age-checked 16+ players first | `genres/social-roleplay.md`, `genres/horror-coop-escape.md`, `market-scan-2026-12.md` |
 
 ## Review gate
 
@@ -143,6 +147,7 @@ Racing, fishing, sports, RNG, fashion, social deduction, party minigames, physic
 
 Accessed 2026-11-10.
 
+- Statuses, pairings and new genres: `references/market-scan-2026-12.md` (Roblox public endpoints and trackers, accessed 2026-12-28).
 - Owner's vault distillation: `references/market-scan-2026-11.md`, `references/market-research-v2-raw.md` (read; 2026-11-07 snapshot); `references/knowledge-base.md` §2.11 and §3.2 (read; source of the puzzle, card, visual-novel and sports entries kept here).
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/publishing/experience-genres.md (read; genre and subgenre list, three-month rule)
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/game-design/design-for-roblox.md (read)

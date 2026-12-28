@@ -1,10 +1,10 @@
 # Bundled reference sheets
 
-22 original annotated diagrams that ship with the skill (`assets/reference/*.png`), plus 30 official Roblox documentation images listed as external references. Use them when a rule is easier to see than to read, when working offline, or to show the developer what "right" looks like before building.
+24 original annotated diagrams that ship with the skill (`assets/reference/*.png`), plus 30 official Roblox documentation images listed as external references. Use them when a rule is easier to see than to read, when working offline, or to show the developer what "right" looks like before building.
 
 How to use this file:
 - Open a sheet with the Read tool on its path relative to the plugin root, for example `assets/reference/01-phone-hud-anatomy.png`. Every sheet is 1600 px wide (2×), under 250 KB, and names the guide sections it supports in its top-right box.
-- The guide wins. Sheets are drawn from the guides as read on 2026-11-11 (sheets 16–18 re-rendered that day after the review); if a number on a sheet differs from its guide, follow the guide and rebuild the sheet (`node assets/reference/src/render.js`, sources in `assets/reference/src/`).
+- The guide wins. Sheets are drawn from the guides as read on 2026-11-11 (sheets 16–18 re-rendered that day after the review; sheets 23 and 24 drawn on 2026-12-28); if a number on a sheet differs from its guide, follow the guide and rebuild the sheet (`node assets/reference/src/render.js`, sources in `assets/reference/src/`).
 - The art on the sheets is illustrative, drawn in a system font and a neutral palette: copy the measurements and the method, never the look. The skill ships no house style.
 
 ## 1. UI, HUD and screens
@@ -43,6 +43,13 @@ How to use this file:
 | 16 | `assets/reference/16-lighting-key-fill-rim.png` | Key, fill, rim and local key on a look-dev scene mapped to Lighting properties; the white-cube test with computed ratios; a five-keyframe day cycle as swatches | Setting up Lighting; a scene looks flat, muddy or too dark; planning a day cycle | `lighting-and-atmosphere.md` §2, §3, §4 (values untested in engine, as in the guide) |
 | 17 | `assets/reference/17-level-design-spawn-metrics.png` | A first-frame composition with six callouts; door (5 × 7.5–8), stair (rise ≤ 1, tread ≥ 2), cover, counter and window metrics drawn to scale; jump reach at five landing heights for JumpHeight 7.2 | Laying out a spawn or lobby; sizing doors, stairs, gaps and cover | `level-design-worldbuilding.md` §2, §4, §5, §6; `game-craft.md` §2 |
 | 18 | `assets/reference/18-style-bible-one-pager.png` | The blank style-bible template beside two opposite filled examples for one brief (never to be shipped as is), with the genre-default strip: three-decisions line, golden sample, palette, value rule, shape language, proportions, bevel width by viewing band, grid, texturing, lighting preset, banned list | Starting art direction; two assets do not look like one game | `art-direction-and-quality-bar.md` §6; `blender-modeling-craft.md` (shape, edges, colour); `lighting-and-atmosphere.md` §12 |
+
+## 3b. Market and store page
+
+| # | Sheet | Shows | Open it when | Supports |
+|---|---|---|---|---|
+| 23 | `assets/reference/23-format-wave-lifecycle.png` | Seven real autumn 2026 format waves from launch to 28 December with their peak dates, players kept since 26 November for established and format games on a log scale, and the four decisions that follow | Deciding whether to enter a trend, when, and when to stop; explaining why a clone launched late fails | `market-scan-2026-12.md` §The shape of the market, §Formats on 28 December 2026; `case-studies-teardowns.md` §4, §5 |
+| 24 | `assets/reference/24-first-person-tile.png` | Anatomy of a first-person thumbnail with five callouts, the same tile at 150 px, in greyscale and without hands, when to use it and what Roblox asks you to avoid | Planning thumbnails for a game with a hands-on verb; reviewing a tile at small size | `market-scan-2026-12.md` §Thumbnail and title playbook v3 (rule 14); `icons-thumbnails-and-store-page.md` §3, §8 |
 
 ## 4. Official Roblox documentation images (external, not bundled)
 

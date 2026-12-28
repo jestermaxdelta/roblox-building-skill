@@ -14,8 +14,8 @@ Terms: *minigame contract* = the interface every minigame module implements so t
 
 ## Snapshot
 
-- Market position: a long-standing category with spikes tied to outside trends. A show-themed elimination game fell from 151K tracked CCU (Oct 2025) to 14K as the show faded (vault, 2026-11-07) and to 3.9K by 26 Nov 2026.
-- New since 7 Nov (26 Nov 2026, 10:00 UTC): **word and draw-to-play party games**. Name Them All 7.2K (created 4 Nov; name as many answers as you can in 60 s, rarer answers score more; 1v1 duels and party modes; 25-player servers), Draw Your Cart! 9.1K (created 9 Nov; draw a cart with limited ink, then joust it in a physics fight), Hyper Draw! 5.6K, Tumble Dash 3.6K. A drawn shape that other players see may count as free-form user creation (16+) `[official]` `[VS]`: answer the questionnaire for the drawing, not for the fight. Roblox's dashboard lists Party & casual › Minigame as its own subgenre, and its design docs use a hazard-survival round game as a genre example `[official]`.
+- Market position (28 Dec 2026, 07:28 UTC): a long-standing category with spikes tied to outside trends. Ink Game, a show-themed elimination game, fell from 151K tracked (Oct 2025) to 3.9K on 26 Nov and stood at 9.9K over the holidays; Epic Minigames 1.5K.
+- Rising: **one-minute duels of wit**. RoChess! 12.7K (created 31 Oct), Word Battle! 8.0K (1 Dec), Chess Battle 6.4K, Name Them All 7.2K → 5.6K, Phonk Chess 5.4K (58% likes), plus word games in Indonesian, Spanish, Russian and Arabic at 1–5K each. They are cheap to build and one under-served language is a real edge. Fading: draw-to-play (Draw Your Cart! 9.1K → 1.6K; Draw Me! averaged 33.9K on Saturday 12 Dec and 3.2K a week later). A drawn shape that other players see may count as free-form user creation (16+) `[official]` `[VS]`: answer the questionnaire for the drawing. Roblox's dashboard lists Party & casual › Minigame as its own subgenre `[official]`.
 - Why it works `[lihfolk]`: variety (the next round is different), a low skill floor (one rule, one sentence), cheap losses (two minutes, then a fresh start) and social chaos that produces clips.
 - Why it fails `[lihfolk]`: dead time, too few minigames (repeats inside 15 minutes), unclear rules and empty servers (most minigames need four or more players).
 - Audience: the youngest and broadest; friend groups; very phone-heavy. Sessions 15–40 min.
@@ -167,6 +167,7 @@ export type Minigame = {
 
 Accessed 2026-11-10.
 
+- 28 Dec 2026 refresh (accessed 2026-12-28): Roblox explore, games, votes and search endpoints at 07:28–07:45 UTC on a Monday of the holiday week; tracker peaks are RoWatcher's (highest reading since it began following each game). Method, dataset and full source list: `references/market-scan-2026-12.md`.
 - Owner's vault distillation: `references/market-research-v2-raw.md` §Trend lifecycle (read; 2026-11-07 snapshot).
 - LihFolk Vault V2 (CC BY 4.0, https://github.com/lihfolk-cy/v2-vault): `10 Game Design and Genres/Genre Playbook - Party and Minigame Collections.md` (read)
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/publishing/experience-genres.md (read)

@@ -1,16 +1,10 @@
-# Market scan, November 2026 (what to build and how to get seen)
+# Roblox market scan, November 2026 (archive)
 
-Two snapshots. **7 Nov 2026** `[VS]`: the owner's research, i.e. the Nov 2026 bundle (`roblox-market-research-2026-11.zip`, byte-identical to the vault's `_raw/` folder) and the v2 report "Roblox Market Research v2 — Nov 2026 (Detailed)" (Claude Doc, https://claude.ai/artifact/WkBA2wVEVauiMCHgy1CSKA), taken Saturday 7 Nov at 09:40–11:00 UTC; a converted copy of the report is in `references/market-research-v2-raw.md` for grep, and the full note set is in the vault at `C:/Users/Nebula PC/Documents/Delta Vault/Roblox Research/2026-11 Market Scan/` (`_MOC.md`, then `_AGENTS.md`). **26 Nov 2026**: a refresh from Roblox's public chart, games and search APIs pulled Thursday 26 Nov (US Thanksgiving) at 10:02–10:20 UTC and again at 11:00 UTC, plus Rolimons peak counters, Roblox's Q3 2026 shareholder letter, YouTube search and press (Sources); these pulls are summarised here. Both main pulls are pre-US hours, but a Thursday is not a Saturday: in October 2026 a weekday averaged about 0.67× a weekend day (Bloxodes), so a game at 0.67× its 7 Nov number has held and one under about 0.35× has really fallen. CCU swings 2–3× by hour, and event days run 3–45× the off-peak. `fact` = sourced or measured, `inference` = our reading.
+**Superseded by `market-scan-2026-12.md`.** This file keeps the dated evidence of 7 and 26 November 2026 so that trends can be compared: what led, what was rising, the format norms measured then, and what we expected next. Use the December scan for current numbers, the 14 shared patterns, the thumbnail rules, the launch checklist and the review gate.
 
-## Start here by level
+Two snapshots. **7 Nov 2026** `[VS]`: the owner's research, i.e. the v2 report "Roblox Market Research v2 — Nov 2026 (Detailed)" taken Saturday 7 Nov at 09:40–11:00 UTC; a converted copy is in `references/market-research-v2-raw.md` for grep. **26 Nov 2026**: a refresh from Roblox's public chart, games and search APIs pulled Thursday 26 Nov (US Thanksgiving) at 10:02–10:20 UTC and again at 11:00 UTC, plus Rolimons peak counters, Roblox's Q3 2026 shareholder letter, YouTube search and press (Sources). Both main pulls are pre-US hours, but a Thursday is not a Saturday: in October 2026 a weekday averaged about 0.67× a weekend day (Bloxodes), so a game at 0.67× its 7 Nov number has held and one under about 0.35× has really fallen. `fact` = sourced or measured, `inference` = our reading.
 
-| Level | Do this | Ignore for now |
-|---|---|---|
-| Beginner | Read "The shape of the market", "Waves since 7 Nov" and the 14 shared patterns; pick a format that is rising or open, not saturated, or start from the Idea bank; name your one new action. Follow thumbnail rules 1–5 | Gap scores, feed statistics, the 100-play gate detail |
-| Intermediate | Check your design against all 14 patterns and the format norms for your genre (then open the matching file in `genres/`); fill all thumbnail slots (rules 6–13); plan the 16+ first launch and a Saturday or seasonal date | — |
-| Expert | Read the discovery facts as ranking signals to instrument (analytics-and-discovery.md); time a format entry against the parent's wave (2–8 weeks into its rise); judge a game by its 24 h and 7-day peaks at a fixed UTC hour, never by one snapshot | — |
-
-Related: genre-playbooks.md and `genres/` turn these norms into build plans; case-studies-teardowns.md explains why the hits work; analytics-and-discovery.md and growth-and-marketing.md own discovery mechanics and launch marketing; monetization-and-policy.md owns prices; liveops-quests-retention.md owns seasonal events and updates.
+How the November calls turned out by 28 December: throw-for-distance was already at its peak (Throw Food For Animals 168K → 9.5K); "Christmas and snow is open" was true but empty for a reason (no Christmas game passed 10K); ragdoll physics held its leader and lost most followers; co-op journeys, hands-on jobs and physics sports kept rising. Median for the 47 format games named below: 0.37× in 32 days.
 
 ## The shape of the market
 
@@ -66,23 +60,6 @@ YouTube search with the "this week" filter on 26 Nov, views at read time (`fact`
 | Grow a Garden | 3–14K per video; leak videos of a winter pass (rumour) | Fading |
 | Brainrot | Italian brainrot's creators called it over in Dec 2025 (RoWatcher, search); a third-party report rates brainrot meme edits as TikTok's highest-engagement Roblox format, favouring ragdoll and chaotic physics (RoLearn, 24 Oct 2026) | Dead as a game theme, alive as an editing style that favours physics games (`inference`) |
 
-## The 14 shared patterns (use as a design checklist)
-
-1. Stat or income per second → multipliers → rebirth.
-2. One new action on top of the idle core. The 26 Nov breakouts keep the idle core and change only the launching verb: throw, cast, shoot.
-3. A visible journey beats a number on a menu. Its newest form is distance = luck: how far the throw flies sets the zone and the rarity.
-4. The collection is the multiplier: 4–5 items per egg or tier, top item about 0.1% (Throw a Seed: 75+ plants across 10 rarities).
-5. Merge or fuse tiers (3 into 1, 4 into 1) reuse assets for more rarity levels.
-6. Timers everywhere: spawns every 5/15/30 min, restocks, daily shops, weekly boutiques.
-7. Offline progress, capped and stated, gives a reason to return tomorrow.
-8. Weekly updates on a fixed day; most all-time CCU records land on update or event days. Short-wave formats update faster: Clean The Ballpit! shipped a new map every 2–4 days.
-9. Live events are the biggest single lever (admin events, concerts, crossovers). The weekly event peak now runs 3–45× the off-peak: Steal An Egg 6.9M against 706K, Throw Food For Animals 2.45M against 168K, Steal a Brainrot 722K against 24K (26 Nov).
-10. Loss aversion through theft drives sessions and defence spending but brings cheating and bad press; the steal format itself is contracting.
-11. Loop games sell dev products, not passes: Venom 36 products, Gun Forge 123, My Small Business 39 (7 Nov); Steal An Egg, Throw Food For Animals and Shoot Arrows For Animals list 2 passes each and Break and Steal an Egg none (26 Nov). Sandboxes and job sims without a currency loop sell content passes instead (Hyper Realistic Ragdoll 17, Barber Empire 18, BloxNG 13). Repeat spending feeds the spend-days signal.
-12. Playable within a minute, no long tutorial.
-13. Free boosts for social actions: like + favourite + group join bonus, friend boost +10–20%, private servers. (House rule: bonuses only, never a gate, never in the title, thumbnail or description; see liveops-quests-retention.md §social rewards.)
-14. Small servers: 5–7 for steal, throw and egg-journey loops (Throw Food For Animals 5, Steal An Egg 7); 6–8 with a plot each for management; 12–22 for +1 lobbies; 10–20 for co-op horror and journeys; the top ragdoll sandbox is solo (1 per server).
-
 ## Cozy management: format norms (fact, 7 and 26 Nov 2026)
 
 | Game | 7 Nov | 26 Nov (24 h peak) | Session | Key mechanic |
@@ -113,7 +90,7 @@ What separates hits from flops (inference):
 - Management thumbnails are mostly photoreal with no text; the few with a hook use a price flip ("$0.05 → $35,279", "$46.2M SOLD!"). A management game with an incremental-style number ladder stands out.
 - Risk: looking too much like the current leader triggers the near-duplicate penalty; a distinct theme, art and place file clears it.
 
-## +1 / Evolution format norms (for the owner's snowball project and any stat-lane game)
+## +1 / Evolution format norms (any stat-lane game)
 
 - Stage gates grow about ×4 per stage (Dino: 40, 375, 1.5K, 6.2K, 26.2K, 62.5K, 200K); 8–10 gates per World; launch with 3 Worlds and add one a week toward 12.
 - Eggs cost ×40–250 the previous egg (Muscle: 100, 25K, 1M, 150M, 7.5B, 125B Wins); 4–5 pets per egg, top pet 0.1%, additive boosts +0.1 to +5, 3–4 starting slots. Paid eggs are paid random items (odds shown).
@@ -123,54 +100,11 @@ What separates hits from flops (inference):
 - Status on 26 Nov: the middle tier fell 75–95% from 7 Nov (Venom 46K → 8.5K, Spider Arm 30K → 2.1K, Bug Evolution 29K → 2.0K, Power Fruit 14K → 3.4K). Among 40 "+1" search results only +1 Speed Keyboard Escape is above 10K, and none was created after 7 Nov. Ant Evolution (a body you grow in a 3D world, 65.9K peak) is the fresh form.
 - Competition for a snowball-size lane game: still no leader. All 40 "snowball" results are under 100 CCU, but 12 were created since 7 Nov ("+1 Roll a Snowball", "Grow a Snowball", "Roll Snowballs For Animals"), so the name space is filling: the title must be distinct.
 
-## Thumbnail and title playbook v2 (13 rules)
+## Thumbnail feed statistics (7 and 26 Nov 2026)
 
-Roblox ranks thumbnails by qualified plays, not clicks, so the first minute must deliver what the tile shows. Home shows 16:9 tiles and uses slot 1 when personalisation is off (+7.2% plays after the switch); with 2–5 thumbnails active on the Home Page tab, personalisation picks one per user (thumbnails docs, read 26 Nov 2026); personalization rotates 2–5 images hourly per age group (+8.5–12% qualified plays, up to +50–56%). Tiles show at about 150 px; text under about 40 px is unreadable; nothing important on the bottom edge.
-
-| # | Rule | Do | Don't |
-|---|---|---|---|
-| 1 | Show the first minute of gameplay | The progression players actually get | A boss they never meet |
-| 2 | One focal point, at most 5 elements | Giant character with one item | A busy map overview |
-| 3 | Big number in the game's own unit | "1,000,000,000 SIZE" with a heavy outline | Small "earn money" text |
-| 4 | Show the climb in one frame | NOOB → GOD, Day 1 → Day 100, $1/s → $9.8M/s, or one throw arc over rising zone steps to the top prize | Only the end state |
-| 5 | Readable at 150 px | 3–4 words, top or middle | Key text on the bottom edge |
-| 6 | Colour to genre, or break it on purpose | Saturated for sims; a number-style tile for a management game | Bright art for horror |
-| 7 | A face sells the emotion | Shock, crying, screaming (26 Nov 2026: faces on 78% of established games' thumbnails, 49% of new games'; test it, it is not a law) | A blank standing avatar |
-| 8 | Fill all 5 personalization slots with different hooks | Ladder, odds, VS, rare item, gag; keep each 7+ days | 5 recolours, or resets every 2 days |
-| 9 | Title = short name with the verb; status in Promotional Text, refreshed every update | Name `+1 Snowball Size For Eggs`, Promotional Text "Winter Update"; any tag left in the name 6 characters or fewer | Halloween tags in late November; a seasonal tag with no seasonal art; a long leading tag such as `[WEEK 4 🎃 x BUTCHER]` |
-| 10 | Copy the format, not the art | Same formula, your own theme | Cloned art or names; a shared template still carrying another game's labels (26 Nov: five games, one template) |
-| 11 | Show your rarest odds only if they are real | "1 in 50,000,000", same odds shown in-game | Odds that don't exist |
-| 12 | Put the live boost in Promotional Text (or a tag of 6 characters or fewer) | "2X SIZE", "6H EVENT", rotated with events | A permanent fake "2X"; "SALE!" or prices on the icon |
-| 13 | Don't run ads until the rating is 85% or higher | Wait for the rating to settle | Paying to show "66% Rating" (ad median is 79%; non-ad median 92%) |
-
-Rules 9 and 12 changed on 26 Nov 2026: since 3 Nov Roblox's Promotional Text beta takes status, update and event lines (Creator Hub ⟩ game details), and Roblox tests shortened names that drop bracket and emoji tags for some new users (DevForum /t/4973915, beta). Keep the name readable alone; put the live tag in Promotional Text (icons-thumbnails-and-store-page.md §10).
+The rules themselves are in `market-scan-2026-12.md` §Thumbnail and title playbook v3.
 
 Feed stats (coded from 72 + 177 tiles): [TAG] titles 53–64%, emoji 39–52%, giant number 22–37%, before → after 8–16%, "1 in X" 3–10%, no text at all 27–31%. Established games use a logo and moody art because the name is the hook; new format games use saturated colour, a giant number and a visible climb because the mechanic is the hook. 26 Nov 2026 re-count (60 chart games, 158 thumbnails; 386 titles across Top Playing Now, Top Trending, Up-and-Coming and Top Earning): any bracket tag 48–58% by sort (leading 38–51%), emoji 44–57%, a number on 11% of thumbnails (18% for games created since September, 3% for established games), before → after split 1%, "1 in X" 3%, no text 44%; 17 of 44 leading tags on Top Playing Now were a bare emoji.
-
-## Discovery facts that change design decisions `[VS]`
-
-- Since 15 Jun 2026 Recommended For You rewards: no bounce in the first 1–3 min, return days across 28 days (D1, D2–7, D8–28), long sessions (capped at 60 min per user per day), intentional co-play (joins, invites, private servers; matchmaking does not count), and repeat spending (spend days beat one big purchase). Only organic RFY arrivals count, averaged per user, so small games are not disadvantaged. Signals update within 24 h; impressions lag by days. Saturday is the weekly peak.
-- Roblox's Q3 2026 letter (29 Oct): RFY now weights age cohorts, and about 40% of its weekly top 100 by impressions were games created in the previous three months `[official]`. `inference`: a new game can reach the front page within weeks, and so can its clones.
-- New since 2026: deep play-through rate (9 Mar), "Not interested" feedback (26 Mar), a 7-day qualified-sessions version (26 Mar), the 12 Oct measurement change (creators report 26–40% PTR drops; do not compare across it).
-- Penalties: near-identical visuals, titles or place files (the first to add unique metadata wins); leading with giveaways or Robux; thumbnails that do not match the game; a custom thumbnail is required to appear at all.
-- Gameplay video autoplays in RFY since 29 Jul 2026 (up to +39% playtime); real gameplay only. Continue row: the 2 most recent games take the first 2 slots.
-- Accounts without an age check get a Kids-equivalent experience (no chat, nothing above Mild). 64% of daily users were age-checked at the end of Q3 2026, 80% in Australia, 75% in the US and UK, and over 80% of 13–17s `[official]`.
-- The new-game gate: 100 unique plays (250 until 19 Nov 2026) from highly engaged, age-checked 16+ players within 60 days before Kids (5–8) and Select (9–15) can see the game `[official]`; creator verified with 2FA; all-ages publishing needs Plus/Premium for 2 consecutive months or a refundable fee; expedited review is a refundable 50,000 R$. Plan to bring older players first (Discord, TikTok).
-- Standout Games picks 4 per row, mostly small or mid-sized games, on D1/D7, growth, originality, monthly updates and experience events; spending does not count; owners can nominate before launch.
-- Benchmarks (GameAnalytics 2025, third-party): median session 6.6 min; sessions of 19–24 min show median D1 11.5% (top 2% 32.3%) and D7 1.6% (top 2% 8.5%). Daily playtime median 16.8 min, top 10% 64.9 min. Use these, not the unsourced 20–35% D1 figures.
-
-## Launch checklist from the v2 report
-
-- [ ] 3–5 distinct thumbnails with personalization on, kept 7+ days, plus a real gameplay video.
-- [ ] Unique title, art and place file; no Robux or giveaway lead.
-- [ ] Core fun inside 60 s; first number-go-up moment before 180 s. (The report's line. The house target is stricter: first reward under 30 s, first upgrade under 2 min; core-loop-tuning.md.)
-- [ ] Average session 19+ min; D1 above 11%, 20–30% as a stretch.
-- [ ] Daily return reasons: timers, offline earnings, restocks (no streak-loss anxiety).
-- [ ] Core players near the 60 min/day playtime cap.
-- [ ] Rewards for friend joins and private servers.
-- [ ] Cheap repeatable dev products beside game passes.
-- [ ] 100 engaged 16+ plays within 60 days (250 until 19 Nov 2026); monthly-or-faster updates logged as Experience Events; a Standout nomination.
-- [ ] Launch on a Saturday or holiday; the December window first.
 
 ## Gap ranking (1–5 each, 35 max; the report's 7 Nov scores, re-scored 26 Nov 2026)
 
@@ -180,9 +114,9 @@ Scores: demand (D), competition (C, 5 = empty), buildability (B), money (M), thu
 |---|---|---|---|---|---|
 | 1 | Ragdoll launch incremental | 30 | 29 (D5 C4 B4 M4 T5 Ti5 Du2) | 2–4 weeks | The strongest new wave is 4–6 weeks old, so the window stays open to about mid-December; the only progression hybrid above 1K is Defeat Ragdolls for Powers! (6.0K). The bar rose: Hyper Realistic Ragdoll reacts per limb. Stay Mild (no blood) to keep under-13s; 1–4 month life; shelved |
 | 2 | Co-op anomaly fishing | 30 | 29 (D4 C5 B3 M4 T5 Ti3 Du5) | 6–8 weeks | Fishing holds (Fish It 68K, Fisch 56K) and co-op journeys rise, but liminal horror faded (DONT SPLASH −85%): frame it as a night-by-night journey. Longest expected life; shelved |
-| 3 | +1 Snowball Size For Eggs (the owner's chosen December game) | 31 | 28 (D3 C4 B5 M5 T5 Ti4 Du2) | — | The +1 and egg-journey formats it rides fell 65–95% since 7 Nov, but snowball still has no leader and it is the fastest December build: ship around 10 Dec to clear the 100-play gate before the holiday window. Option: borrow the rising verb, so the Stage-lane roll ends where Size carries you and the landing zone sets the egg's luck |
+| 3 | +1 Snowball Size For Eggs | 31 | 28 (D3 C4 B5 M5 T5 Ti4 Du2) | — | The +1 and egg-journey formats it rides fell 65–95% since 7 Nov, but snowball still has no leader and it is the fastest December build: ship around 10 Dec to clear the 100-play gate before the holiday window. Option: borrow the rising verb, so the Stage-lane roll ends where Size carries you and the landing zone sets the egg's luck |
 | 4 | Steal-a-tower TD | 27 | 24 (D4 C4 B2 M5 T4 Ti2 Du3) | 8–12 weeks | TD is durable (Anime Crusaders X 115K peak this week), but steal is contracting (3 of 40 above 10K) |
-| 5 | Warehouse: hands-on fulfilment + drawn routes (the owner's next idea) | 24 | 23 (D3 C4 B2 M4 T4 Ti3 Du3) | 8–12 weeks | The 7 Nov competition faded (My Small Business −95%, Sell a Million Sushi −69%), and so did the proof of demand; LINE UP!'s toy map held best. Test the loop at December scope first (Idea bank #12) |
+| 5 | Warehouse: hands-on fulfilment + drawn routes | 24 | 23 (D3 C4 B2 M4 T4 Ti3 Du3) | 8–12 weeks | The 7 Nov competition faded (My Small Business −95%, Sell a Million Sushi −69%), and so did the proof of demand; LINE UP!'s toy map held best. Test the loop at December scope first (Idea bank #12) |
 
 ## Idea bank (26 Nov 2026)
 
@@ -202,21 +136,9 @@ Original concepts, not recreations: each takes a rising or open format and adds 
 12. **Gift-Wrap Express** — 27 (D4 C5 B3 M4 T4 Ti4 Du3); MVP 4–6 weeks; Luck: no. *Pitch:* wrap and load presents by hand, then hire elves and draw sleigh routes on a toy map. *Loop:* wrap (fold, tape, bow in three taps) → load the sleigh → draw a route between rooftops → deliveries pay → hire 1/5/25 elves → a bigger workshop. *Verb:* wrap. *Why now:* the owner's warehouse loop at December scope; craft-verb job sims lead cozy management (Warnetopia 12.4K, Barber Empire 11.5K, Run a Christmas Tree Lot 37.6K peak); the best wrapping game has 727. *Risk:* the 26 Dec cliff; keep the depot theme-neutral and reskin in January. *Thumbnail:* an avatar buried in gifts, "1 → 1,000,000 PRESENTS".
 13. **Snowfort Siege** — 26 (D4 C5 B2 M5 T4 Ti2 Du4); MVP 8–12 weeks; Luck: only if units are rolled. *Pitch:* build a snow fort with friends, sculpt snowman defenders and throw snowballs yourself at waves of critters. *Loop:* a wave → snow → sculpt and merge snowmen (3 into 1) → you throw too → a boss every 5 waves → new forts. *Verb:* pack and throw (the player is a tower). *Why now:* tower defense is durable (Anime Crusaders X 115K peak this week, Anime Adventures 68K); "snow fort" is empty. *Risk:* TD scope misses December; reskin for January. *Thumbnail:* a giant snowman holding a breach against a horde, "WAVE 100".
 
-## Review gate
-
-- [ ] The concept names its one new action or visible journey, not only a theme.
-- [ ] The loop is hands-on in 3D before it is a menu; any map or route layer plays like a toy.
-- [ ] Collection, merge tiers, timers, offline income, friend bonus and a fixed weekly update day are in the plan.
-- [ ] Product plan leans on cheap repeatable dev products; passes are the convenience layer.
-- [ ] Title and art are distinct from the nearest hit; names avoid "Sell a Million" and "Run a".
-- [ ] Thumbnail plan follows rules 1–13; no ads until the rating is 85%+.
-- [ ] The 16+ first plan for the 100-play gate exists; launch date sits on a Saturday or in a seasonal window.
-- [ ] The wave's age is checked: the parent is 2–8 weeks into its rise, judged by 24 h and 7-day peaks at a fixed UTC hour, not one snapshot.
-- [ ] A seasonal theme outlives its holiday (winter, not only Christmas).
-
 ## Sources
 
-- The owner's research vault, 2026-11-07 snapshot: `Delta Vault/Roblox Research/2026-11 Market Scan/` (bundle `roblox-market-research-2026-11.zip`, identical to the vault's `_raw/` folder), and the v2 report "Roblox Market Research v2 — Nov 2026 (Detailed)" (https://claude.ai/artifact/WkBA2wVEVauiMCHgy1CSKA). The converted report is `references/market-research-v2-raw.md`; the vault-sourced sections of `references/knowledge-base.md` are marked "(Delta Vault: …)".
+- The owner's research, 2026-11-07 snapshot: the v2 report "Roblox Market Research v2 — Nov 2026 (Detailed)", converted to `references/market-research-v2-raw.md`; the vault-sourced sections of `references/knowledge-base.md` are marked "(Delta Vault: …)".
 - Third-party figures quoted through the report (GameAnalytics 2025 benchmarks, creator reports on the 12 Oct 2026 measurement change) were not re-opened for this file; treat them as `[VS]`.
 - 26 Nov refresh, all accessed 2026-11-26:
   - Roblox explore API, `https://apis.roblox.com/explore-api/v1/get-sorts` and `.../get-sort-content` (device=all, country=all), pulled 10:02 and 11:00 UTC. It returned 26 game sorts: top-trending (Top Trending), up-and-coming (Up-and-Coming), top-playing-now, top-earning, top-rated, top-revisited, most-popular, fun-with-friends, top-paid-access, more-when-you-subscribe, learning-and-explore, trending-music-experiences and 14 trending-in-<genre> sorts (action, adventure, entertainment, obby-and-platformer, party-and-casual, puzzle, roleplay-and-avatar-sim, rpg, shooter, shopping, simulation, sports-and-racing, strategy, survival), plus filters_v5 and music-top-100 (songs): 931 games in all.

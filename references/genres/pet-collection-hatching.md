@@ -14,8 +14,8 @@ Terms: *paid random item* = any random reward bought with Robux or with currency
 
 ## Snapshot
 
-- Market position: pets and eggs are **peaked but dominant** (vault, 7 Nov). On 26 Nov 2026 (10:00 UTC): Adopt Me! 167K → 125K (about $60M a year; CCU roughly triples on updates), Pet Simulator 99 46–48K → 86–92K in its Turkey update week. The 7 Nov rising pocket, Throw Food For Animals (311–324K, up 388% in 30 days), reached a 2.45M tracker peak on its 21–22 Nov event and stood at 164K; it is now its own format with its own file: `throw-for-distance.md`.
-- Egg journeys were **crowded; only journey games broke out** (vault, 7 Nov), and by 26 Nov the whole cluster was **fading**: Bike For Egg! 38K → 6.3K (peak 149K on 24 Oct), Climb For Animals Eggs 27K → 9.5K (peak 167K on 17 Oct), Ride An Egg 15K → 1.4K, Hike For Eggs 11.5K → 4.1K (Rolimons; G-26). The audience moved to throw-for-distance, where the trip is a throw instead of a ride. Stat-only "+1 ___ For Eggs" sit at 27–1.5K and about ten "Dive for Eggs" at 0–213. Ride A Pet peaked at 1.55M on 3 Oct 2026 and left the top 10 within weeks.
+- Market position (28 Dec 2026, 07:28 UTC): **the holiday's safest genre**. Since 26 Nov: Adopt Me! 125K → 386K (December tracker peak 2.08M), Bee Swarm Simulator 45K → 203K, Pet Simulator 99 about 90K, Grow a Garden 60K. Pets with history and trading keep their players through every fad.
+- **Eggs are now a reward layer, not a format.** The two egg hits of the period hang them on a physical job: Chop a Tree and Grow an Egg 199K (chop fruit trees, run the fruit home, feed your egg; created 4 Nov, peak 612K, 98% likes) and Throw An Egg Into Space 56K (peak 478K). Riding or climbing for eggs is finished: Bike For Egg! 6.3K → 3.4K, Climb For Animals Eggs 9.5K → 1.1K. "Egg" has 4 results above 10K and 20 at 1–10K.
 - Pattern (vault #4, #5): the collection is the multiplier, 4–5 items per egg with the top one about 0.1%; merge or fuse tiers (3 into 1, 4 into 1) reuse the same assets for more rarity levels.
 - Audience: the youngest on the platform; collectors and traders skew older. Sessions are hatch bursts (minutes) wrapped in a longer earn loop.
 - Compliance weight is the highest of any genre: every Robux-linked egg is a paid random item `[official]`.
@@ -166,6 +166,7 @@ Closest sections of `references/gameplay-systems-cookbook.md`: §4 Pets, eggs an
 
 Accessed 2026-11-10.
 
+- 28 Dec 2026 refresh (accessed 2026-12-28): Roblox explore, games, votes and search endpoints at 07:28–07:45 UTC on a Monday of the holiday week; tracker peaks are RoWatcher's (highest reading since it began following each game). Method, dataset and full source list: `references/market-scan-2026-12.md`.
 - Owner's vault distillation: `references/market-scan-2026-11.md`, `references/market-research-v2-raw.md` (read; 2026-11-07 snapshot).
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/monetization/paid-random-items.md (read)
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/promotion/content-ratings.md (read; questionnaire item on `ArePaidRandomItemsRestricted`)

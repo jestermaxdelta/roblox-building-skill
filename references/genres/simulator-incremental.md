@@ -14,8 +14,8 @@ Terms: *rebirth* (prestige) = resetting soft progress for a permanent multiplier
 
 ## Snapshot
 
-- Market position: **crowded with a long tail** (vault, 7 Nov). Figures are 7 Nov → 26 Nov 2026 at 10:00 UTC, when games created before 2026 stood at a median 0.63× of 7 Nov. "X Incremental": Depth Incremental 19.8K → 7.7K (32-min sessions, 96.7%) and Noob Incremental 5.5K → 3.1K; 25 of the first 40 results are under 1K. Standalone RNG is **winner-take-most**: Sol's RNG 41K → 40K, Anime Dice 30K → 7.1K, then a fast drop under 3K. Clicker/collect: Tap Simulator REBORN 36–37K → 45K (68-min average playtime), Bee Swarm Simulator 32K → 45K, Cut a Rock 26K → 3.6K. Fishing is **durable**: Fisch 79K → 56K, Fish It 63K → 68K, Net a Fish 14K → 12K. The deep, long-session simulators held or grew while the 2026 format games fell (Rolimons; G-26).
-- Rising since 7 Nov: **clear-the-world incrementals**, where the number is how much of a place you have cleaned, swept or flattened (Clean The Ballpit! 16.7K, created 31 Oct, a new map every day in its first week, 20.5 min sessions; Clean The Bugs 6.4K; Flat the Mountain 6.1K; Sweep The Moon 4.3K after a 48.5K peak; a squishy-stacking ASMR game 8.7K), and **throw-for-distance collection**, which has its own file (`throw-for-distance.md`).
+- Market position (28 Dec 2026, 07:28 UTC): **menus lose, hands win**. The old collector is the one that grew: Bee Swarm Simulator 45K → 203K since 26 Nov. Number-first games emptied: Tap Simulator REBORN 45K → 2.7K, Depth Incremental 7.7K → 2.9K, Noob Incremental 1.9K, Cut a Rock 1.6K. RNG and fishing have their own files.
+- Rising: **do it by hand, then carry it home**. Chop a Tree and Grow an Egg 199K (created 4 Nov; peak 612K; 98% likes; 17 zones; other players can knock the fruit out of your arms), with 36 of 40 "chop a tree" results still under 1K. **Close-up care and ASMR**: PorePop! 24K (15 Dec), Cut To Fit 16K (14 Dec; 65%), Clean a Pool! 16K (3 Nov), Stack A Butter Squishy 11K. Cleaning maps are short waves: Clean The Ballpit! 16.7K → 6.8K, Clean The Bugs 6.4K → 1.6K. Throwing and sniping for distance: `throw-for-distance.md`.
 - Simulators overall cooled from 55% to 35% of top-10 CCU between September and October 2026 (vault). A third-party tracker reports 189 new simulator launches in one quarter with average CCU per game down 20% `[community]`.
 - The leaders add a visible journey: Depth Incremental digs down a pit ("Day 1 → Day 100, +$23/s → +$23,382,465/s"); menu-only incrementals sit under 2K.
 - Audience: young, casual, plays one-handed on a phone; session 14–34 min in comparable games (vault). Server size is flexible: shared lobbies of 12–30 work because players do not compete for space `[house]`.
@@ -159,6 +159,7 @@ Closest sections of `references/gameplay-systems-cookbook.md`: §1 Currency and 
 
 Accessed 2026-11-10.
 
+- 28 Dec 2026 refresh (accessed 2026-12-28): Roblox explore, games, votes and search endpoints at 07:28–07:45 UTC on a Monday of the holiday week; tracker peaks are RoWatcher's (highest reading since it began following each game). Method, dataset and full source list: `references/market-scan-2026-12.md`.
 - Owner's vault distillation: `references/market-scan-2026-11.md`, `references/market-research-v2-raw.md` (read; 2026-11-07 snapshot).
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/promotion/rewarded-video-playbooks/incremental-sim.md (read)
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/monetization/paid-random-items.md (read)

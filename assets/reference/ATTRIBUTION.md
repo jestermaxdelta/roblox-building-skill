@@ -2,7 +2,7 @@
 
 ## Original reference sheets (`NN-*.png`, sources in `src/`)
 
-- 22 diagrams designed and drawn for the roblox-dev skill on 2026-11-11. Each is an HTML and inline-SVG page in `src/` rendered to PNG by `src/render.js` (Playwright, 800 CSS px wide at device scale factor 2, then palette-quantised with Pillow when it is installed).
+- 24 diagrams designed and drawn for the roblox-dev skill: 01–22 on 2026-11-11, 23 and 24 on 2026-12-28. Each is an HTML and inline-SVG page in `src/` rendered to PNG by `src/render.js` (Playwright, 800 CSS px wide at device scale factor 2, then palette-quantised with Pillow when it is installed).
 - They contain no third-party artwork, logos, screenshots or textures. Mock game screens, icons, characters and effects are original vector drawings. They are distributed with the skill under the same terms as the rest of the repository.
 - Numbers on the sheets come from the skill's own guides (the file and section are printed on each sheet). Guide content tagged `[lihfolk]` is adapted from LihFolk Vault V2 (CC BY 4.0), credited in the repository's `CREDITS.md`.
 - Method credits: colour-vision simulation uses the matrices of Machado, Oliveira and Fernandes (2009); lightness values use Björn Ottosson's Oklab; contrast ratios use the WCAG 2 relative-luminance formula. Text is rendered in Inter where installed, falling back to the system sans-serif; no font file is bundled.

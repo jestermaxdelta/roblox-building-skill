@@ -14,7 +14,8 @@ Terms: *judged round* = a round whose winner is decided by other players' rating
 
 ## Snapshot
 
-- Market position: **established, past its peak, still large**. Dress To Impress 67K CCU on 7 Nov (vault) and 35K on 26 Nov 2026 at 10:00 UTC (launched Nov 2023; 651K after a pop-star collaboration in Aug 2024, then its all-time 1.74M on 14 Dec 2024, Rolimons); Catalog Avatar Creator 52K → 37K. A second tier of avatar games holds 10K each on 26 Nov: Catalog Avatar Runway 9.8K (created May 2026; 33K peak in early Nov) and My Avatar! 10.2K. No new judged-creation format broke out between 7 and 26 Nov. Evergreens in this space swing with collaborations and seasonal drops.
+- Market position (28 Dec 2026, 07:28 UTC): **a new leader with a new rule**. Thrift Off! 87K CCU (created 29 Nov; tracker peak 125K; 95% likes; 12-player servers): you pull clothes off a shared thrift-shop rail in first person, compete for the best outfit board, win rounds for cash and grow a wardrobe you keep. Since 26 Nov, Catalog Avatar Creator went 37K → 63K and Dress To Impress 35K → 35.5K (all-time 1.74M on 14 Dec 2024, Rolimons). Slay or Nay, judged by AI instead of peers, holds 17.8K (created 22 Oct, 80% likes).
+- What changed (inference): the runway vote is no longer the whole genre. A shared rail makes dressing up a draft with rivals, and the kept wardrobe carries progress between rounds. The lane is thin: "thrift" has one real rival above 10K and 31 of its first 40 results are under 1K.
 - LihFolk's case study `[lihfolk]` `[VS]`: 13-player servers; dashboard genre Roleplay & avatar sim › Dress Up; all-time peak 1,743,147 on 14 Dec 2024 (Rolimons, read 26 Nov 2026; earlier only reported by trackers). Its 2025 collaborations landed during a long decline: collaborations bring press and new audiences but do not by themselves fix a shrinking base.
 - Why the format works `[lihfolk]`: the theme is a creative constraint (no blank page), the timer forces a finished result, and distributed judging produces winners and stories every few minutes. The first reward is social: real people voted on your look.
 - The same loop fits building, drawing, cooking and decorating. Drawing or writing shown to others is free-form user creation and makes the game 16+ `[official]` `[VS]`; assembling outfits or builds from 3D assets does not.
@@ -153,6 +154,7 @@ Closest sections of `references/gameplay-systems-cookbook.md`: §10 Rounds, matc
 
 Accessed 2026-11-10.
 
+- 28 Dec 2026 refresh (accessed 2026-12-28): Roblox explore, games, votes and search endpoints at 07:28–07:45 UTC on a Monday of the holiday week; tracker peaks are RoWatcher's (highest reading since it began following each game). Method, dataset and full source list: `references/market-scan-2026-12.md`.
 - Owner's vault distillation: `references/market-scan-2026-11.md`, `references/market-research-v2-raw.md` §Shared DNA, §Trend lifecycle (read; 2026-11-07 snapshot).
 - LihFolk Vault V2 (CC BY 4.0, https://github.com/lihfolk-cy/v2-vault): `32 Case Studies of Top Roblox Games/Case Study - Dress to Impress.md` (read)
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/promotion/content-ratings.md (read; free-form user creation, romantic themes)

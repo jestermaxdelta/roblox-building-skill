@@ -14,11 +14,11 @@ Terms: *Wins* = the soft currency paid by lane gates; *World* = a themed lane wi
 
 ## Snapshot
 
-- Market position: a **healthy middle tier on 7 Nov** (vault) that was **fading fast by 26 Nov 2026** (10:00 UTC; evergreens then stood at about 0.63× of 7 Nov): +1 Venom Evolution 46K → 8.6K (peak 102K about 12 Nov), +1 Spider Arm 30K → 2.2K (peak 63.9K, 97.6% approval), Bug Evolution 29K → 1.9K, +1 Anime Eyes 17K → 1.1K, +1 Power Fruit Evolution 14K → 3.4K, +1 Gun Forge 8.1K → 2.8K (Rolimons; parallel market pull). New +1 entries since 7 Nov sit at 2–6K (+1 Arise a Shadow 5.7K, +1 Ghoul Evolution 2.6K, +1 Leviathan Evolution 2.2K). The one evolution riser has a body, PvP bites, a boss and rebirth: Ant Evolution 12.9K (created 28 Oct, peak 65.9K, 21.7 min sessions). Most of the first 40 "evolution" results are under 1K.
-- Where the audience went: throw-for-distance games kept the +1 training stat but made it a visible distance that sets your luck (`throw-for-distance.md`), which is this file's own rule that a stat must become a trip.
-- +1 obbies are **over as a wave**: +1 Speed Keyboard Escape 33K (7 Nov) → 13K (26 Nov), from a 4.04M peak (V-7; Rolimons 7.26M on 18 Jul 2026), with dozens of "+1 ___ Escape" clones.
+- Market position (28 Dec 2026, 07:28 UTC): **a long tail, useful only as a layer**. The November leaders are gone: +1 Venom Evolution 46K (7 Nov) → 1.9K, Ant Evolution 12.9K → 1.3K, +1 Power Fruit Evolution 14K → 1.1K, +1 Spider Arm 30K → 0.4K. In the first 40 "+1" results one is above 10K and 24 are at 1–10K; "evolution" has none above 10K. The one new entry that charted gives the number a body that breaks things: +1 Animal Rampage 23K (created 4 Dec; 77% likes; peak 29K).
+- Where the audience went: to games that keep the training stat but spend it on a physical job, first throw-for-distance (`throw-for-distance.md`), now chopping and carrying (Chop a Tree trains Strength to open new zones). That is this file's own rule: a stat must become a trip.
+- +1 obbies are **over as a wave**: +1 Speed Keyboard Escape 33K (7 Nov) → 9.3K, from a 7.26M peak on 18 Jul 2026 (Rolimons), with dozens of "+1 ___ Escape" clones.
 - "+1 ___ For Eggs" without a journey fails: +1 Strength 1.5K, +1 Wings 606, +1 Muscle 339, +1 Speed 27 (vault).
-- The owner's gap: snowball Size plus eggs on a Stage lane; nearest rival is an ad-driven game at a 66% rating with almost no players. Still open on 26 Nov 2026: the snowball titles in the first 40 search results had 18–197 players, one of them already borrowing the throw-for-animals title pattern (Roll Snowballs for Animals!, 27).
+- The snowball gap never became demand: no "snowball" title passed 300 players in December. An empty search page can mean no one is looking; check that the parent format is still rising first.
 - Audience: young, idle-tolerant, phone-first. Sessions: Venom 14.0 min, Gun Forge 33.8 min (longest found); aim for 19+. Larger shared lobbies suit the format (players watch each other's stat).
 - Lifecycle: format hits peak at 0.5–4M and lose 90%+ within 1–4 months; a clone after the parent's peak settles at 4–32K (vault). In November 2026 it ran faster: +1 Spider Arm was created 19 Oct, peaked about 12 Nov and kept 3% of that peak by 26 Nov. Ship into a seasonal window and have the next World and the next verb ready before week 3.
 - LihFolk's teardown of the +1 obby leader `[lihfolk]`: its twist is that more speed makes the course harder to control, so progress raises power and difficulty together and the game stays a skill test. It read the hook as the shortest on the platform (you get stronger even while failing) with a concrete, sensory theme (a keyboard you can hear).
@@ -162,6 +162,7 @@ Closest sections of `references/gameplay-systems-cookbook.md`: §1 Currency and 
 
 Accessed 2026-11-10.
 
+- 28 Dec 2026 refresh (accessed 2026-12-28): Roblox explore, games, votes and search endpoints at 07:28–07:45 UTC on a Monday of the holiday week; tracker peaks are RoWatcher's (highest reading since it began following each game). Method, dataset and full source list: `references/market-scan-2026-12.md`.
 - Owner's vault distillation: `references/market-scan-2026-11.md`, `references/market-research-v2-raw.md` §Genre deep dives, §Our games (read; 2026-11-07 snapshot; underlying mechanics from fan guides and Rotrends).
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/promotion/rewarded-video-playbooks/incremental-sim.md (read)
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/projects/server-authority/index.md (read)
